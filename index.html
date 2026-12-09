@@ -18,15 +18,26 @@ font:14px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#5C6B82
 <div id="boot">正在加载最新版本…</div>
 <script>
 (function(){
-  var url = 'app.html?t=' + Date.now();
-  fetch(url, {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-    .then(function(html){ document.open(); document.write(html); document.close(); })
-    .catch(function(e){
-      document.getElementById('boot').innerHTML =
-        '加载失败：' + e.message + '<br><br>' +
-        '<a href="app.html?t=' + Date.now() + '">点这里直接打开</a>';
-    });
+  var EXPECTED = "20261209-2041";     // 构建时写入：本次发布应有的版本号
+  var tries = 0, MAX = 3;
+  function load(){
+    tries++;
+    var url = 'app.html?v=' + EXPECTED + '&t=' + Date.now() + '&r=' + Math.random().toString(36).slice(2);
+    fetch(url, {cache:'reload', headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function(html){
+        var got = (html.match(/window\.__APP_BUILD__\s*=\s*"([^"]+)"/) || [])[1];
+        // 拿到的是旧版本（CDN 忽略了查询串）→ 换参数再取一次
+        if (got && got !== EXPECTED && tries < MAX){ load(); return; }
+        document.open(); document.write(html); document.close();
+      })
+      .catch(function(e){
+        document.getElementById('boot').innerHTML =
+          '加载失败：' + e.message + '<br><br>' +
+          '<a href="app.html?v=' + Date.now() + '">点这里直接打开</a>';
+      });
+  }
+  load();
 })();
 </script>
 </body>
