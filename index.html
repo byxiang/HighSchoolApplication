@@ -258,6 +258,21 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
   <div class="card">
     <h2>⑥ 12 个平行志愿 <span class="tag" id="cnt">—</span></h2>
     <div id="planWarn"></div>
+    <div class="rowbar" style="margin-bottom:8px">
+      <button class="wbtn ghost" style="height:28px;font-size:12px" onclick="toggleCustom()">＋ 添加池外学校</button>
+      <span class="meta">2027 年新增校、或不在库里但你确定要填的学校，可手动加入</span>
+    </div>
+    <div id="customForm" style="display:none;background:#F8FAFD;border-radius:10px;padding:10px;margin-bottom:10px">
+      <div class="ctrl" style="grid-template-columns:2fr 1fr 1fr;gap:8px">
+        <div><label style="font-size:11px">学校名称</label><input id="cName" type="text" placeholder="如：XX 中学 2027 新校区"></div>
+        <div><label style="font-size:11px">预估线（2026 口径）</label><input id="cLine" type="number" placeholder="480"></div>
+        <div><label style="font-size:11px">指标控制线（可空）</label><input id="cCtrl" type="number" placeholder="留空按 线−20"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="wbtn" style="height:30px;font-size:12px" onclick="doAddCustom()">确认加入</button>
+        <button class="wbtn ghost" style="height:30px;font-size:12px" onclick="toggleCustom()">取消</button>
+      </div>
+    </div>
     <div class="tscroll"><table><thead><tr>
       <th style="width:34px">#</th><th>学校（点击可换）</th><th style="width:60px">住宿线</th>
       <th style="width:50px">分差</th><th style="width:54px">概率</th>
@@ -529,6 +544,35 @@ const state = {vols: [], walk: new Set(), est: 590, sigma: 9, rank: 7, ind: null
 
 function toggleRent(v){
   state.rent = v;
+  render();
+}
+
+// 手动加入池外学校（2027 新校 / 库里没有的学校）——用行内表单，不用 prompt（微信内可能被拦）
+function toggleCustom(){
+  const f = document.getElementById('customForm');
+  f.style.display = (f.style.display === 'none' ? 'block' : 'none');
+  if (f.style.display === 'block') document.getElementById('cName').focus();
+}
+function doAddCustom(){
+  const nameEl = document.getElementById('cName');
+  const name = (nameEl.value || '').trim();
+  if (!name){ nameEl.focus(); return; }
+  const line = Math.max(300, Math.min(630, parseInt(document.getElementById('cLine').value, 10) || 480));
+  const cRaw = parseInt(document.getElementById('cCtrl').value, 10);
+  const ctrl = Number.isFinite(cRaw) ? cRaw : line - 20;
+  insertCustom(name, line, ctrl);
+  nameEl.value = ''; document.getElementById('cLine').value = ''; document.getElementById('cCtrl').value = '';
+  toggleCustom();
+}
+function insertCustom(name, line, ctrl){
+  if (state.vols.length >= 12) state.vols.pop();      // 满了就顶掉末位
+  // [0]名 [1]排名 [2]线 [3]走读线 [4]AC走读占比 [5]控制线 [6]AC名额 [7]D名额
+  // [8]走读人数 [9]AC计划 [10]D线 [11]D走读线 [12]σ [13]累计位次 [14][15] [16]D走读占比
+  // [17]26排名 [18]25排名 [19]AC计划 [20]D计划
+  const row = [name, 999, line, 0, 0.065, ctrl, 4, 1, 0, 500,
+               line + 18, 0, 10, 0, 0, 0, 0.065, 999, 999, 500, 120];
+  const idx = state.vols.findIndex(v => v[2] < line);
+  if (idx < 0) state.vols.push(row); else state.vols.splice(idx, 0, row);
   render();
 }
 
@@ -984,6 +1028,14 @@ function renderSupply(){
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="wbtn" style="height:32px;font-size:12.5px" onclick="applyShift()">把预估分下修 ${Math.max(1, Math.round(dy||3))} 分，按 2027 竞争度重算</button>
       <span class="meta">等效做法：2027 线整体上移，你的 590 分只相当于 2026 的 ${590- Math.max(1, Math.round(dy||3))} 分</span>
+    </div>
+    <div class="note" style="margin-top:10px;background:#FFFDF5;border-left:3px solid #F5C77E;padding:10px 12px;border-radius:8px">
+      <b>2027 年新增 / 扩招的学校，目前不在推荐池里。</b><br>
+      2027 年招生计划通常要到 <b>2027 年 5 月</b>才随中考报名一起公布，现在没有任何官方名单。已知的变化是：
+      <br>· <b>4 所学校永久校区启用</b>（深大附中盐田、深理工附中、曙光中学、创新高级）——2026 年已在借址招生，2027 年搬入新校区后大概率扩招
+      <br>· <b>3 所改扩建各 +900 学位</b>（二高、七高、科高），合计 +2700
+      <br>· 全市 2027 年新增公办学位约 <b>9900 个</b>（即上方默认值）
+      <br><b>怎么处理</b>：新校第一年没有历史分数线，通常线偏低、适合放兜底位。等 2027 年 5 月计划公布后，点 ⑥ 卡片的「＋ 添加池外学校」手动补进去，填上你估的线即可。
     </div>
     <div class="note" style="margin-top:8px">
       <b>对 A+（前 5%）</b>：按当前参数，校排 ${iAp.rk}（全市 ${iAp.a} → ${iAp.b} 名）落在 ${iAp.y.sch?iAp.y.sch[0]:'—'}，<b>${word(iAp)}</b>。头部学位是绝对数，位次后移几百名仍在四大/八大名额内，所以 A+ 的<b>冲稳段几乎不受影响</b>；要盯的是<b>保底段</b>——中段被抬高后，原本 98% 的兜底会掉档，保底建议再往下压 3–5 分。<br>
