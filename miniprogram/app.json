@@ -1,0 +1,14 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "深圳中考志愿参谋",
+    "navigationBarBackgroundColor": "#1F4DD8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F2F5FA",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

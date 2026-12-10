@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>学科诊断 · 失分池与提分路径</title><style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+     background:#E7ECF4;display:flex;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:812px;flex:0 0 375px;max-width:375px;background:var(--bg);position:relative;overflow:hidden;
+       display:flex;flex-direction:column;color:var(--ink)}
+.phone.on{border-radius:0}
+:root{--bg:#F2F5FA;--card:#FFFFFF;--ink:#101828;--ink2:#5C6B82;--ink3:#93A0B4;
+--line:#EBEFF6;--primary:#1F4DD8;--primary2:#3F7BFF;--soft:#EAF0FF;
+--rush:#F6484F;--rushbg:#FFF0F0;--steady:#2E7BF6;--steadybg:#EDF4FF;
+--safe:#0FA97B;--safebg:#E8F8F1;--fallback:#7A8AA3;--fallbackbg:#F1F4F8;
+--warn:#F79009;--warnbg:#FFF7E6}
+/* ---- 状态栏 ---- */
+.sb{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 15px 0 26px;font-size:13px;font-weight:600;letter-spacing:.2px}
+.sb .r{display:flex;align-items:center;gap:4px}
+.sb .bar{width:14px;height:9px;border:1px solid currentColor;border-radius:2.5px;position:relative;opacity:.9}
+.sb .bar:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:8px;background:currentColor;border-radius:1px}
+.sb .dot{width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.85}
+/* ---- 导航栏 ---- */
+.nav{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav h1{font-size:17px;font-weight:600;letter-spacing:.3px}
+.nav .back{position:absolute;left:14px;top:12px}
+.nav .act{position:absolute;right:14px;top:12px;font-size:13px;color:var(--primary);font-weight:500}
+/* ---- 内容 ---- */
+.body{flex:1;overflow:hidden;padding:4px 16px 0}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+.pad{padding:14px}
+.mb8{margin-bottom:8px}.mb10{margin-bottom:10px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.t15{font-size:15px}.t17{font-size:17px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}
+.c2{color:var(--ink2)}.c3{color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:6px;
+      font-size:11px;font-weight:600;background:var(--soft);color:var(--primary)}
+.chip.g{background:var(--safebg);color:var(--safe)}
+.chip.o{background:var(--warnbg);color:#B45309}
+.chip.r{background:var(--rushbg);color:var(--rush)}
+.chip.n{background:var(--fallbackbg);color:var(--fallback)}
+.pill{height:24px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:600;
+      display:inline-flex;align-items:center}
+.pill.r{background:var(--rushbg);color:var(--rush)}
+.pill.s{background:var(--steadybg);color:var(--steady)}
+.pill.g{background:var(--safebg);color:var(--safe)}
+.pill.n{background:var(--fallbackbg);color:var(--fallback)}
+.hr{height:1px;background:var(--line)}
+/* ---- 底部 tabbar ---- */
+.tab{flex:0 0 86px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+     display:flex;padding-bottom:24px}
+.tab .it{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+         color:#A6B0C2;font-size:10px;font-weight:500;padding-top:6px}
+.tab .it.on{color:var(--primary)}
+.tab .bt{width:24px;height:24px}
+/* ---- 通用 ---- */
+.hero{background:linear-gradient(135deg,#1B3FA8 0%,#2C63E8 52%,#4B8BFF 100%);border-radius:16px;
+      color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden;
+      box-shadow:0 8px 22px rgba(31,77,216,.28)}
+.hero:after{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%)}
+.hero .big{font-size:38px;font-weight:700;line-height:1;letter-spacing:-1px}
+.hero .unit{font-size:13px;font-weight:500;opacity:.85;margin-left:3px}
+.hero .sub{font-size:11.5px;opacity:.82}
+.pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:3px;background:#fff}
+.track{height:6px;border-radius:3px;background:#EFF2F8;overflow:hidden}
+.track>i{display:block;height:100%;border-radius:3px}
+.grid3{display:flex;gap:8px}
+.grid3>div{flex:1;background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;
+           box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.04)}
+.grid3 .v{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.grid3 .k{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.schoolrow{padding:11px 12px;display:flex;align-items:center;gap:10px}
+.schoolrow+.schoolrow{border-top:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;flex:0 0 34px}
+.slot{display:flex;align-items:center;gap:10px;padding:0 12px;height:47px}
+.slot+.slot{border-top:1px solid var(--line)}
+.slot .no{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+          font-size:11.5px;font-weight:700;flex:0 0 22px}
+.slot .nm{font-size:14px;font-weight:600;line-height:1.15}
+.slot .meta{font-size:10.5px;color:var(--ink3);margin-top:2px}
+.grab{width:16px;display:flex;flex-direction:column;gap:2px;align-items:center;opacity:.35}
+.grab i{width:12px;height:1.6px;background:var(--ink2);border-radius:1px}
+.searchbar{height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:7px;
+           padding:0 12px;font-size:13px;color:var(--ink3);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chips .c{height:26px;padding:0 11px;border-radius:13px;background:#fff;color:var(--ink2);
+          font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap;
+          border:1px solid transparent}
+.chips .c.on{background:var(--primary);color:#fff;font-weight:600}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:8px;width:1.5px;background:var(--line)}
+.tl .n{position:relative;padding-bottom:14px}
+.tl .n:before{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;
+              background:#fff;border:2px solid var(--primary)}
+.tl .n.dim:before{border-color:#CBD5E4}
+.footbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:9px 16px 10px;display:flex;gap:10px}
+.btn{flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+     font-size:14.5px;font-weight:600}
+.btn.p{background:linear-gradient(135deg,#2C63E8,#4B8BFF);color:#fff;box-shadow:0 6px 16px rgba(44,99,232,.3)}
+.btn.g{background:#F1F4FA;color:var(--ink2)}
+.dash{border:1.2px dashed #C9D5E8;border-radius:12px;background:linear-gradient(180deg,#FBFDFF,#F6F9FF)}
+.legend{display:flex;gap:10px;font-size:10.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.note{font-size:10px;color:var(--ink3);line-height:1.5}
+.radar-lab{font-size:9.5px;fill:#5C6B82}
+.tick{font-size:9px;fill:#93A0B4}
+</style><style>html,body{margin:0;padding:0;background:#F2F5FA;display:block;overflow:hidden}.phone{position:absolute;left:0;top:0}</style></head><body><div class="phone on">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>学科诊断</h1><div class="act">设置目标</div></div>
+<div class="body">
+  <div class="card pad mb12">
+    <div class="row" style="gap:4px">
+      <div><svg width="180" height="180" viewBox="0 0 180 180"><polygon points="94.0,78.0 106.5,84.0 109.6,97.6 100.9,108.4 87.1,108.4 78.4,97.6 81.5,84.0" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,62.0 119.0,74.0 125.2,101.1 107.9,122.8 80.1,122.8 62.8,101.1 69.0,74.0" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,46.0 131.5,64.1 140.8,104.7 114.8,137.2 73.2,137.2 47.2,104.7 56.5,64.1" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,30.0 144.0,54.1 156.4,108.2 121.8,151.7 66.2,151.7 31.6,108.2 44.0,54.1" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="94.0" y2="30.0" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="144.0" y2="54.1" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="156.4" y2="108.2" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="121.8" y2="151.7" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="66.2" y2="151.7" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="31.6" y2="108.2" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="44.0" y2="54.1" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,34.4 140.6,56.8 152.1,107.3 119.9,147.7 68.1,147.7 35.9,107.3 47.4,56.8" fill="none" stroke="#FFB84D" stroke-width="1" stroke-dasharray="3 3"/><polygon points="94.0,40.9 138.7,58.3 152.4,107.3 118.9,145.8 68.5,147.0 35.3,107.4 45.9,55.7" fill="rgba(46,107,240,.16)" stroke="#2E6BF0" stroke-width="1.8"/><circle cx="94.0" cy="40.9" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="94.0" y="18.0" text-anchor="middle">语文</text><circle cx="138.7" cy="58.3" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="155.8" y="47.7" text-anchor="start">数学</text><circle cx="152.4" cy="107.3" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="171.0" y="114.6" text-anchor="start">英语</text><circle cx="118.9" cy="145.8" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="128.3" y="168.2" text-anchor="start">历史</text><circle cx="68.5" cy="147.0" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="59.7" y="168.2" text-anchor="end">道法</text><circle cx="35.3" cy="107.4" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="17.0" y="114.6" text-anchor="end">物理</text><circle cx="45.9" cy="55.7" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="32.2" y="47.7" text-anchor="end">化学</text></svg></div>
+      <div style="flex:1">
+        <div class="t11 c3">七科得分率</div>
+        <div class="t12" style="margin-top:7px"><span class="c3">最强</span>
+          <div class="t13 w6">化学 98.0%</div></div>
+        <div class="t12" style="margin-top:8px"><span class="c3">最弱</span>
+          <div class="t13 w6" style="color:var(--rush)">语文 84.7%</div></div>
+        <div class="t12" style="margin-top:8px"><span class="c3">最不稳</span>
+          <div class="t13 w6" style="color:var(--warn)">语文 σ 4.1</div></div>
+        <div class="t11 c3" style="margin-top:9px">虚线为目标 95%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8"><span class="t13 w6">失分池排行（相对 95% 目标）</span></div>
+    <svg width="311" height="189" viewBox="0 0 311 189"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6484F"/><stop offset="1" stop-color="#FF9A6B"/></linearGradient></defs><text x="0" y="13" font-size="11.5" fill="#101828">语文</text><rect x="38" y="4" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="4" width="172.0" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="13" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">12.4</text><text x="311" y="23" font-size="9" fill="#93A0B4" text-anchor="end">得分率 84.7% · 波动最大</text><text x="0" y="40" font-size="11.5" fill="#101828">数学</text><rect x="38" y="31" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="31" width="52.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="40" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">3.8</text><text x="311" y="50" font-size="9" fill="#93A0B4" text-anchor="end">得分率 91.2%</text><text x="0" y="67" font-size="11.5" fill="#101828">历史</text><rect x="38" y="58" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="58" width="33.3" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="67" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">2.4</text><text x="311" y="77" font-size="9" fill="#93A0B4" text-anchor="end">得分率 91.6%</text><text x="0" y="94" font-size="11.5" fill="#101828">道法</text><rect x="38" y="85" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="85" width="9.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="94" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">0.7</text><text x="311" y="104" font-size="9" fill="#93A0B4" text-anchor="end">得分率 93.7%</text><text x="0" y="121" font-size="11.5" fill="#101828">英语</text><rect x="38" y="112" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="112" width="-6.9" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="121" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-0.5</text><text x="311" y="131" font-size="9" fill="#93A0B4" text-anchor="end">得分率 95.5%</text><text x="0" y="148" font-size="11.5" fill="#101828">物理</text><rect x="38" y="139" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="139" width="-9.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="148" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-0.7</text><text x="311" y="158" font-size="9" fill="#93A0B4" text-anchor="end">得分率 96.0%</text><text x="0" y="175" font-size="11.5" fill="#101828">化学</text><rect x="38" y="166" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="166" width="-20.8" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="175" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-1.5</text><text x="311" y="185" font-size="9" fill="#93A0B4" text-anchor="end">得分率 98.0%</text></svg>
+  </div>
+
+  <div class="card pad">
+    <div class="t13 w6 mb8">提分路径</div>
+    <div class="row between t12"><span class="c2">语文回到 89.6%</span>
+      <span class="w6" style="color:var(--safe)">+5.9 分</span></div>
+    <div class="row between t12" style="margin-top:7px"><span class="c2">历史回到 97.1%</span>
+      <span class="w6" style="color:var(--safe)">+2.4 分</span></div>
+    <div class="row between t12" style="margin-top:7px"><span class="c2">数学守住 91%（不下滑）</span>
+      <span class="w6" style="color:var(--ink3)">0.0 分</span></div>
+    <div class="hr" style="margin:10px 0"></div>
+    <div class="row between"><span class="t12 c2">合计可达</span>
+      <span class="t13 w7" style="color:var(--primary)">592 分 · 与位次法吻合</span></div>
+  </div>
+</div>
+<div class="tab"><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></body></html>

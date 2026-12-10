@@ -1,0 +1,281 @@
+<!-- 深圳中考志愿参谋 · 小程序版 -->
+<view class="wrap" wx:if="{{v}}">
+
+  <!-- ================= ① 输入 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">① 输入</text>
+      <text class="tag">改数字即时重算</text>
+    </view>
+
+    <view class="seg">
+      <view class="s {{v.cat==='AC'?'on':''}}" bindtap="onCat" data-cat="AC">AC 类（深户）</view>
+      <view class="s {{v.cat==='D'?'on':''}}" bindtap="onCat" data-cat="D">D 类（非深户）</view>
+    </view>
+
+    <view class="ctrl" style="margin-top:18rpx">
+      <view class="field">
+        <label>校排名</label>
+        <input type="number" value="{{v.rank}}" bindinput="onRankInput" />
+      </view>
+      <view class="field">
+        <label>年级人数</label>
+        <input type="number" value="{{v.size}}" bindinput="onSizeInput" />
+      </view>
+      <view class="field">
+        <label>预估分</label>
+        <input type="number" value="{{v.estRaw}}" bindinput="onEstInput" />
+      </view>
+      <view class="field">
+        <label>不确定度 σ{{v.sigmaAuto?'（按档位自动）':'（已手改）'}}</label>
+        <input type="number" value="{{v.sigma}}" bindinput="onSigmaInput" />
+      </view>
+    </view>
+
+    <view class="hero">
+      <view>
+        <view class="kv">预估中考总分</view>
+        <view class="big">{{v.estRaw}}<text class="u">/630</text></view>
+      </view>
+      <view>
+        <view class="kv">预测区间</view>
+        <view style="font-size:26rpx;font-weight:700">{{v.range}}</view>
+      </view>
+      <view>
+        <view class="kv">校内百分位</view>
+        <view style="font-size:26rpx;font-weight:700">{{v.pIn}}</view>
+      </view>
+      <view>
+        <view class="kv">全市位次</view>
+        <view style="font-size:26rpx;font-weight:700">{{v.pCity}}</view>
+      </view>
+    </view>
+
+    <view class="row" style="margin-top:18rpx">
+      <text class="tag soft">{{v.tier}} 档 · {{v.tierRange}}</text>
+      <text class="meta">下修 {{v.shift}} 分（2027 竞争度）</text>
+    </view>
+
+    <view class="check-line">
+      <switch checked="{{v.rent}}" bindchange="toggleRent" style="transform:scale(.7)" />
+      <text>愿意租房，通勤不设限</text>
+    </view>
+    <view class="check-line">
+      <switch checked="{{v.noVoc}}" bindchange="toggleVoc" style="transform:scale(.7)" />
+      <text>排除中职 / 艺体校</text>
+    </view>
+    <view class="check-line">
+      <switch checked="{{v.shiftOn}}" bindchange="toggleShift" style="transform:scale(.7)" />
+      <text>按 2027 竞争度下修预估分</text>
+    </view>
+  </view>
+
+  <!-- ================= ② 2027 供需冲击 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">② 2027 供需冲击</text>
+      <text class="tag">按 19.3 万考生测算</text>
+    </view>
+    <view class="pgrid">
+      <view class="pcell" wx:for="{{v.supply.cells}}" wx:key="k">
+        <view class="k">{{item.k}}</view>
+        <view class="v">{{item.v}}</view>
+      </view>
+    </view>
+    <view class="meta" style="margin-top:16rpx;line-height:1.7">{{v.supply.note}}</view>
+    <view class="tscroll" style="margin-top:16rpx">
+      <view class="tab">
+        <view class="tr">
+          <view class="th c1" wx:for="{{v.supplyTable.heads}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="tr" wx:for="{{v.supplyTable.rows}}" wx:key="index" wx:for-item="row">
+          <view class="td {{index===0?'c1':index===1?'c2':'c3'}}" wx:for="{{row}}" wx:key="idx" wx:for-item="cell">{{cell}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= ③ 指标生志愿 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">③ 指标生志愿</text>
+      <text class="tag">只能填 1 个 · 录取即锁定</text>
+    </view>
+
+    <view wx:if="{{v.ind}}" class="pcell" style="background:#FFFBEB;border:1px solid #FDE68A">
+      <view class="row">
+        <text style="font-size:30rpx;font-weight:800">{{v.ind.name}}</text>
+        <text class="pill soft">指标生</text>
+        <view style="flex:1"></view>
+        <text class="btn mini plain" bindtap="openPicker" data-type="ind" data-i="0">换</text>
+      </view>
+      <view class="meta" style="margin-top:8rpx;line-height:1.7">{{v.ind.meta}}</view>
+    </view>
+    <view wx:else class="empty">本分数段没有可填的指标生学校（控制线均高于预估分）</view>
+
+    <view class="meta" style="margin-top:16rpx">建议选择的学校（按住宿录取分数线排列）</view>
+    <view class="row" style="margin-top:10rpx">
+      <view wx:for="{{v.indCands}}" wx:key="name"
+            class="pill {{item.sel?'soft':'fb'}}"
+            bindtap="pickInd" data-name="{{item.name}}"
+            style="margin:0 10rpx 10rpx 0">{{item.name}} {{item.line}}</view>
+    </view>
+  </view>
+
+  <!-- ================= ④ 12 个平行志愿 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">④ 12 个平行志愿</text>
+      <text class="tag">{{v.cnt}}</text>
+    </view>
+
+    <view class="vol" wx:for="{{v.vols}}" wx:key="idx">
+      <view class="vol-top">
+        <view class="no {{item.cls}}">{{item.no}}</view>
+        <view class="vol-name" bindtap="openPicker" data-type="vol" data-i="{{item.idx}}">{{item.name}} ▾</view>
+        <view>
+          <view class="vol-line">{{item.lineLabel}} {{item.line}}</view>
+          <view class="vol-diff" style="color:{{item.diffColor}}">{{item.diffTxt}}</view>
+        </view>
+        <view class="pill {{item.cls}}" style="margin-left:10rpx">{{item.tag}}</view>
+      </view>
+
+      <view class="vol-meta">
+        住宿 {{item.acLine}}<text wx:if="{{item.acWalk}}"> / 走读 {{item.acWalk}}</text> · 招生 {{item.planLabel}} {{item.catPlan}} 人<text wx:if="{{item.noSplit}}">（中职/国际班，不分户籍）</text>
+      </view>
+      <view class="vol-meta" wx:if="{{item.hasWalk}}">
+        走读占比 {{item.wr}}%{{item.wrEst?'（估）':''}} · 26年第{{item.r26}} · 25年第{{item.r25}}
+      </view>
+      <view class="vol-meta" wx:else>
+        无走读 · 26年第{{item.r26}} · 25年第{{item.r25}}
+      </view>
+
+      <view class="vol-walk">
+        <view class="wchk {{item.walkOn?'on':''}}" bindtap="onWalkTap" data-i="{{item.idx}}">
+          {{item.walkOn?'✓':''}}
+        </view>
+        <text wx:if="{{item.hasWalk}}">
+          {{item.allWalk?'全走读':('走读低 '+item.walkGap+' 分')}}{{item.rent?' · 需租房':''}}{{item.reach?'':' · 太远'}}
+        </text>
+        <text wx:else>无走读计划</text>
+        <view style="flex:1"></view>
+        <text class="btn mini plain" bindtap="moveUp" data-i="{{item.idx}}">↑</text>
+        <text class="btn mini plain" bindtap="moveDown" data-i="{{item.idx}}">↓</text>
+      </view>
+    </view>
+
+    <view class="row" style="margin-top:18rpx">
+      <text class="btn primary" bindtap="saveFinal">保存定稿</text>
+      <text class="btn" bindtap="restoreFinal">恢复定稿</text>
+      <text class="meta">{{finalTip}}</text>
+    </view>
+
+    <view class="warnbar" wx:for="{{v.warns}}" wx:key="index">{{item}}</view>
+  </view>
+
+  <!-- ================= ⑤ 走读增益排名 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">⑤ 走读增益排名</text>
+      <text class="tag">该勾哪 4 个</text>
+    </view>
+    <view class="tscroll">
+      <view class="tab">
+        <view class="tr">
+          <view class="th c1" wx:for="{{v.gain.heads}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="tr" wx:for="{{v.gain.rows}}" wx:key="index" wx:for-item="row">
+          <view class="td {{index===0?'c1':index===1?'c2':'c3'}}" wx:for="{{row}}" wx:key="idx" wx:for-item="cell">{{cell}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="meta" style="margin-top:14rpx;line-height:1.7">
+      走读占比取自 2026 年招生计划表的「总人数 / 住宿生 / 走读生」。「勾了多赚」= 勾上走读后多出的命中概率，值越大越值得勾。政策上限 4 个。
+    </view>
+  </view>
+
+  <!-- ================= ⑥ 志愿体检 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">⑥ 志愿体检</text>
+      <text class="tag {{v.checks.badN?'warn':''}}">{{v.checks.badN?v.checks.badN+' 项提示':'全部通过'}}</text>
+    </view>
+    <view class="meta" style="font-weight:700;color:{{v.checks.badN?'#B45309':'#0FA97B'}};margin-bottom:8rpx">
+      {{v.checks.summary}}
+    </view>
+    <view class="chk" wx:for="{{v.checks.rows}}" wx:key="index">
+      <view class="dot {{item.ok?'ok':'no'}}">{{item.icon}}</view>
+      <view style="flex:1">
+        <view class="chk-t">{{item.title}}</view>
+        <view class="chk-d" wx:if="{{item.desc}}">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= ⑦ 本档填报详解 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">⑦ 本档填报详解</text>
+      <text class="tag">{{v.tier}} 档 · {{v.tierRange}}</text>
+    </view>
+    <view wx:for="{{v.guide}}" wx:key="title" wx:for-item="sec">
+      <view class="psec">{{sec.title}}</view>
+      <view class="pgrid" wx:if="{{sec.cells.length}}">
+        <view class="pcell" wx:for="{{sec.cells}}" wx:key="k">
+          <view class="k">{{item.k}}</view>
+          <view class="v">{{item.v}}</view>
+        </view>
+      </view>
+      <view wx:if="{{sec.rows.length}}">
+        <view class="prow" wx:for="{{sec.rows}}" wx:key="k">
+          <view class="k">{{item.k}}</view>
+          <view class="v">{{item.v}}</view>
+        </view>
+      </view>
+      <view class="meta" wx:if="{{sec.text}}" style="line-height:1.7">{{sec.text}}</view>
+    </view>
+  </view>
+
+  <!-- ================= ⑧ 情景模拟 ================= -->
+  <view class="card">
+    <view class="card-h">
+      <text class="t">⑧ 情景模拟</text>
+      <text class="tag">给定分数，看落到哪</text>
+    </view>
+    <view class="row">
+      <text class="meta">假如考到</text>
+      <input type="number" value="{{simScore}}" bindinput="onSimInput"
+             style="width:140rpx;height:64rpx;border:1px solid #EBEFF6;border-radius:12rpx;text-align:center;font-weight:700" />
+      <text class="meta">分</text>
+    </view>
+    <view class="pcell" wx:if="{{simResult}}" style="margin-top:12rpx">{{simResult}}</view>
+    <view class="meta" wx:for="{{v.sim}}" wx:key="index" style="margin-top:10rpx;line-height:1.7">{{item}}</view>
+  </view>
+
+  <view class="meta" style="text-align:center;margin-top:28rpx;line-height:1.8">
+    <view>本工具非官方，录取结果以教育局公布为准。</view>
+    <view>位次法锚点取自海湾中学 2026 届分段表，其他学校请用自己的校排与预估分。</view>
+  </view>
+</view>
+
+<!-- ================= 学校选择弹层 ================= -->
+<view wx:if="{{sheet}}">
+  <view class="mask" bindtap="closeSheet"></view>
+  <view class="sheet">
+    <view class="sheet-h">
+      <text class="t">{{sheet.type==='ind'?'选择指标生学校':'选择第 '+(sheet.idx+1)+' 志愿'}}</text>
+      <text class="btn mini" bindtap="closeSheet">关闭</text>
+    </view>
+    <input class="sheet-search" placeholder="搜索学校名" value="{{sheet.q}}" bindinput="onSearch" />
+    <scroll-view class="sheet-list" scroll-y>
+      <view class="srow {{item.sel?'on':''}}" wx:for="{{sheet.list}}" wx:key="name"
+            bindtap="pickSchool" data-name="{{item.name}}">
+        <view class="n">{{item.name}}</view>
+        <view class="l">{{item.line}} 分</view>
+        <view wx:if="{{item.voc}}" class="pill fb">中职</view>
+        <view wx:if="{{item.sel}}" class="pill soft">已选</view>
+      </view>
+      <view wx:if="{{!sheet.list.length}}" class="empty">没有匹配的学校</view>
+    </scroll-view>
+  </view>
+</view>

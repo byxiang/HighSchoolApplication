@@ -1,0 +1,551 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+     background:#E7ECF4;display:flex;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:812px;flex:0 0 375px;max-width:375px;background:var(--bg);position:relative;overflow:hidden;
+       display:flex;flex-direction:column;color:var(--ink)}
+.phone.on{border-radius:0}
+:root{--bg:#F2F5FA;--card:#FFFFFF;--ink:#101828;--ink2:#5C6B82;--ink3:#93A0B4;
+--line:#EBEFF6;--primary:#1F4DD8;--primary2:#3F7BFF;--soft:#EAF0FF;
+--rush:#F6484F;--rushbg:#FFF0F0;--steady:#2E7BF6;--steadybg:#EDF4FF;
+--safe:#0FA97B;--safebg:#E8F8F1;--fallback:#7A8AA3;--fallbackbg:#F1F4F8;
+--warn:#F79009;--warnbg:#FFF7E6}
+/* ---- 状态栏 ---- */
+.sb{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 15px 0 26px;font-size:13px;font-weight:600;letter-spacing:.2px}
+.sb .r{display:flex;align-items:center;gap:4px}
+.sb .bar{width:14px;height:9px;border:1px solid currentColor;border-radius:2.5px;position:relative;opacity:.9}
+.sb .bar:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:8px;background:currentColor;border-radius:1px}
+.sb .dot{width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.85}
+/* ---- 导航栏 ---- */
+.nav{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav h1{font-size:17px;font-weight:600;letter-spacing:.3px}
+.nav .back{position:absolute;left:14px;top:12px}
+.nav .act{position:absolute;right:14px;top:12px;font-size:13px;color:var(--primary);font-weight:500}
+/* ---- 内容 ---- */
+.body{flex:1;overflow:hidden;padding:4px 16px 0}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+.pad{padding:14px}
+.mb8{margin-bottom:8px}.mb10{margin-bottom:10px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.t15{font-size:15px}.t17{font-size:17px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}
+.c2{color:var(--ink2)}.c3{color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:6px;
+      font-size:11px;font-weight:600;background:var(--soft);color:var(--primary)}
+.chip.g{background:var(--safebg);color:var(--safe)}
+.chip.o{background:var(--warnbg);color:#B45309}
+.chip.r{background:var(--rushbg);color:var(--rush)}
+.chip.n{background:var(--fallbackbg);color:var(--fallback)}
+.pill{height:24px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:600;
+      display:inline-flex;align-items:center}
+.pill.r{background:var(--rushbg);color:var(--rush)}
+.pill.s{background:var(--steadybg);color:var(--steady)}
+.pill.g{background:var(--safebg);color:var(--safe)}
+.pill.n{background:var(--fallbackbg);color:var(--fallback)}
+.hr{height:1px;background:var(--line)}
+/* ---- 底部 tabbar ---- */
+.tab{flex:0 0 86px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+     display:flex;padding-bottom:24px}
+.tab .it{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+         color:#A6B0C2;font-size:10px;font-weight:500;padding-top:6px}
+.tab .it.on{color:var(--primary)}
+.tab .bt{width:24px;height:24px}
+/* ---- 通用 ---- */
+.hero{background:linear-gradient(135deg,#1B3FA8 0%,#2C63E8 52%,#4B8BFF 100%);border-radius:16px;
+      color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden;
+      box-shadow:0 8px 22px rgba(31,77,216,.28)}
+.hero:after{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%)}
+.hero .big{font-size:38px;font-weight:700;line-height:1;letter-spacing:-1px}
+.hero .unit{font-size:13px;font-weight:500;opacity:.85;margin-left:3px}
+.hero .sub{font-size:11.5px;opacity:.82}
+.pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:3px;background:#fff}
+.track{height:6px;border-radius:3px;background:#EFF2F8;overflow:hidden}
+.track>i{display:block;height:100%;border-radius:3px}
+.grid3{display:flex;gap:8px}
+.grid3>div{flex:1;background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;
+           box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.04)}
+.grid3 .v{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.grid3 .k{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.schoolrow{padding:11px 12px;display:flex;align-items:center;gap:10px}
+.schoolrow+.schoolrow{border-top:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;flex:0 0 34px}
+.slot{display:flex;align-items:center;gap:10px;padding:0 12px;height:47px}
+.slot+.slot{border-top:1px solid var(--line)}
+.slot .no{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+          font-size:11.5px;font-weight:700;flex:0 0 22px}
+.slot .nm{font-size:14px;font-weight:600;line-height:1.15}
+.slot .meta{font-size:10.5px;color:var(--ink3);margin-top:2px}
+.grab{width:16px;display:flex;flex-direction:column;gap:2px;align-items:center;opacity:.35}
+.grab i{width:12px;height:1.6px;background:var(--ink2);border-radius:1px}
+.searchbar{height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:7px;
+           padding:0 12px;font-size:13px;color:var(--ink3);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chips .c{height:26px;padding:0 11px;border-radius:13px;background:#fff;color:var(--ink2);
+          font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap;
+          border:1px solid transparent}
+.chips .c.on{background:var(--primary);color:#fff;font-weight:600}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:8px;width:1.5px;background:var(--line)}
+.tl .n{position:relative;padding-bottom:14px}
+.tl .n:before{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;
+              background:#fff;border:2px solid var(--primary)}
+.tl .n.dim:before{border-color:#CBD5E4}
+.footbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:9px 16px 10px;display:flex;gap:10px}
+.btn{flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+     font-size:14.5px;font-weight:600}
+.btn.p{background:linear-gradient(135deg,#2C63E8,#4B8BFF);color:#fff;box-shadow:0 6px 16px rgba(44,99,232,.3)}
+.btn.g{background:#F1F4FA;color:var(--ink2)}
+.dash{border:1.2px dashed #C9D5E8;border-radius:12px;background:linear-gradient(180deg,#FBFDFF,#F6F9FF)}
+.legend{display:flex;gap:10px;font-size:10.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.note{font-size:10px;color:var(--ink3);line-height:1.5}
+.radar-lab{font-size:9.5px;fill:#5C6B82}
+.tick{font-size:9px;fill:#93A0B4}
+
+html,body{display:block}
+body{background:#E7ECF4;padding:26px;font-family:"Microsoft YaHei",sans-serif}
+.wrap{display:grid;grid-template-columns:repeat(4,375px);gap:22px;justify-content:center}
+.frame{background:#fff;border-radius:20px;padding:10px;box-shadow:0 10px 30px rgba(16,24,40,.10)}
+.cap{font-size:13px;font-weight:600;color:#334155;padding:2px 4px 10px}
+h2{text-align:center;font-size:22px;color:#0F1B33;margin:0 0 4px;letter-spacing:.5px}
+p.sub{text-align:center;font-size:13px;color:#64748B;margin:0 0 22px}
+.phone{border-radius:12px;box-shadow:inset 0 0 0 1px #E2E8F0}
+</style></head><body><h2>深圳中考志愿参谋 · 高保真界面原型</h2><p class="sub">海湾中学版 ｜ 375×812 ｜ 8 屏核心流程</p><div class="wrap"><div class="frame"><div class="cap">Tab 1｜首页</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>中考参谋</h1></div>
+<div class="body">
+  <div class="hero mb12">
+    <div class="row between">
+      <div class="row" style="gap:9px">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);
+             display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">轩</div>
+        <div>
+          <div class="t15 w6">向轩灿</div>
+          <div style="font-size:10.5px;opacity:.78;margin-top:1px">海湾中学 · 初三(2)班</div>
+        </div>
+      </div>
+      <span class="chip" style="background:rgba(255,255,255,.2);color:#fff">AC类</span>
+    </div>
+    <div class="row between" style="margin-top:14px;align-items:flex-end">
+      <div><div class="sub">预估中考总分 / 630</div>
+        <div style="margin-top:2px"><span class="big">590</span><span class="unit">分</span></div></div>
+      <div style="text-align:right;padding-bottom:4px">
+        <div style="font-size:11px;opacity:.78">预测区间</div>
+        <div class="t13 w6" style="margin-top:1px">582 – 598</div>
+      </div>
+    </div>
+    <div style="margin-top:13px">
+      <div class="row between" style="font-size:10.5px;opacity:.82;margin-bottom:5px">
+        <span>全市 AC 类位次（校排 7 / 900）</span><span>前 1.2%</span></div>
+      <div class="pbar"><i style="width:15%"></i></div>
+    </div>
+  </div>
+
+  <div class="grid3 mb12">
+    <div><div class="v">7<span style="font-size:11px;color:var(--ink3);font-weight:500">/900</span></div>
+      <div class="k">年级排名</div></div>
+    <div><div class="v">91.8<span style="font-size:11px;color:var(--ink3);font-weight:500">%</span></div>
+      <div class="k">七科得分率</div></div>
+    <div><div class="v">4.9<span style="font-size:11px;color:var(--ink3);font-weight:500">%</span></div>
+      <div class="k">四大达线概率</div></div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8">
+      <span class="t13 w6">三段定位建议</span>
+      <span class="t11 c3">按 2026 AC 线测算 ›</span>
+    </div>
+    <div class="schoolrow" style="padding:9px 0"><div class="sq" style="background:var(--rushbg);color:var(--rush)">冲</div><div style="flex:1"><div class="t13 w6">深圳中学</div><div class="t11 c3" style="margin-top:2px">2026 AC 线 592</div></div><div class="t17 w7" style="color:var(--rush)">41%</div></div><div class="schoolrow" style="padding:9px 0"><div class="sq" style="background:var(--steadybg);color:var(--steady)">稳</div><div style="flex:1"><div class="t13 w6">红岭中学</div><div class="t11 c3" style="margin-top:2px">2026 AC 线 584</div></div><div class="t17 w7" style="color:var(--steady)">75%</div></div><div class="schoolrow" style="padding:9px 0"><div class="sq" style="background:var(--safebg);color:var(--safe)">保</div><div style="flex:1"><div class="t13 w6">新安中学（集团）</div><div class="t11 c3" style="margin-top:2px">2026 AC 线 570</div></div><div class="t17 w7" style="color:var(--safe)">98%</div></div>
+  </div>
+
+  <div class="card pad">
+    <div class="row between mb8"><span class="t13 w6">近期待办与优势</span>
+      <span class="t11 c3">2 项</span></div>
+    <div class="row" style="gap:8px"><span class="chip o">待录入</span>
+      <span class="t12 c2">12月25日 初三上学期期末成绩</span></div>
+    <div class="row" style="gap:8px;margin-top:8px"><span class="chip">倒计时</span>
+      <span class="t12 c2">中考志愿填报还有 <b style="color:var(--ink)">176</b> 天</span></div>
+    <div class="row" style="gap:8px;margin-top:8px"><span class="chip g">同分优势</span>
+      <span class="t12 c2">生地会考 <b style="color:var(--ink)">99</b> 分 · A+ · 同分比较第 1 顺位</span></div>
+  </div>
+</div>
+<div class="tab"><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></div><div class="frame"><div class="cap">Tab 2｜成绩</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>成绩跟踪</h1><div class="act">＋ 录入</div></div>
+<div class="body">
+  <div class="card pad mb12">
+    <div class="row between mb8">
+      <div><div class="t13 w6">中考七科得分率</div>
+        <div class="t11 c3" style="margin-top:2px">灰虚线为校内排名（右轴，数值越低越好）</div></div>
+      <div class="legend"><span><i style="background:#2E6BF0"></i>得分率</span>
+        <span><i style="background:#C3CEE0"></i>校排</span></div>
+    </div>
+    <svg width="311" height="128" viewBox="0 0 311 128"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F7BFF" stop-opacity=".26"/><stop offset="1" stop-color="#3F7BFF" stop-opacity="0"/></linearGradient></defs><line x1="26" y1="97.6" x2="281" y2="97.6" stroke="#EFF2F8" stroke-width="0.8"/><text class="tick" x="20" y="100.6" text-anchor="end">86%</text><line x1="26" y1="76.7" x2="281" y2="76.7" stroke="#EFF2F8" stroke-width="0.8"/><text class="tick" x="20" y="79.7" text-anchor="end">88%</text><line x1="26" y1="55.8" x2="281" y2="55.8" stroke="#EFF2F8" stroke-width="0.8"/><text class="tick" x="20" y="58.8" text-anchor="end">90%</text><line x1="26" y1="34.9" x2="281" y2="34.9" stroke="#EFF2F8" stroke-width="0.8"/><text class="tick" x="20" y="37.9" text-anchor="end">92%</text><line x1="26" y1="14.0" x2="281" y2="14.0" stroke="#EFF2F8" stroke-width="0.8"/><text class="tick" x="20" y="17.0" text-anchor="end">94%</text><polygon points="26.0,108.0 26.0,40.8 57.9,77.1 89.8,26.3 121.6,49.9 153.5,33.9 185.4,41.5 217.2,50.7 249.1,30.8 281.0,37.4 281.0,108.0" fill="url(#ga)"/><polyline points="26.0,47.6 57.9,40.9 89.8,54.3 121.6,94.6 153.5,81.1 185.4,67.7 217.2,74.4 249.1,74.4 281.0,61.0" fill="none" stroke="#C3CEE0" stroke-width="1.4" stroke-dasharray="3 3"/><polyline points="26.0,40.8 57.9,77.1 89.8,26.3 121.6,49.9 153.5,33.9 185.4,41.5 217.2,50.7 249.1,30.8 281.0,37.4" fill="none" stroke="#2E6BF0" stroke-width="2.2" stroke-linejoin="round"/><circle cx="26.0" cy="40.8" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="57.9" cy="77.1" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="89.8" cy="26.3" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="121.6" cy="49.9" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="153.5" cy="33.9" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="185.4" cy="41.5" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="217.2" cy="50.7" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="249.1" cy="30.8" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="281.0" cy="37.4" r="3" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><circle cx="281.0" cy="37.4" r="4.6" fill="#2E6BF0" opacity=".16"/><circle cx="26.0" cy="47.6" r="2.4" fill="#B7C4D8"/><text class="tick" x="26.0" y="41.6" text-anchor="middle" fill="#8D97A8">5</text><circle cx="57.9" cy="40.9" r="2.4" fill="#B7C4D8"/><text class="tick" x="57.9" y="34.9" text-anchor="middle" fill="#8D97A8">4</text><circle cx="89.8" cy="54.3" r="2.4" fill="#B7C4D8"/><text class="tick" x="89.8" y="48.3" text-anchor="middle" fill="#8D97A8">6</text><circle cx="121.6" cy="94.6" r="2.4" fill="#B7C4D8"/><text class="tick" x="121.6" y="88.6" text-anchor="middle" fill="#8D97A8">12</text><circle cx="153.5" cy="81.1" r="2.4" fill="#B7C4D8"/><text class="tick" x="153.5" y="75.1" text-anchor="middle" fill="#8D97A8">10</text><circle cx="185.4" cy="67.7" r="2.4" fill="#B7C4D8"/><text class="tick" x="185.4" y="61.7" text-anchor="middle" fill="#8D97A8">8</text><circle cx="217.2" cy="74.4" r="2.4" fill="#B7C4D8"/><text class="tick" x="217.2" y="68.4" text-anchor="middle" fill="#8D97A8">9</text><circle cx="249.1" cy="74.4" r="2.4" fill="#B7C4D8"/><text class="tick" x="249.1" y="68.4" text-anchor="middle" fill="#8D97A8">9</text><circle cx="281.0" cy="61.0" r="2.4" fill="#B7C4D8"/><text class="tick" x="281.0" y="55.0" text-anchor="middle" fill="#8D97A8">7</text><text class="tick" x="26.0" y="122" text-anchor="middle">初一期中</text><text class="tick" x="89.8" y="122" text-anchor="middle">初一下期中</text><text class="tick" x="153.5" y="122" text-anchor="middle">初二上期中</text><text class="tick" x="217.2" y="122" text-anchor="middle">初二下期中</text><text class="tick" x="281.0" y="122" text-anchor="middle">初三上期中</text></svg>
+    <div class="t11 c3" style="margin-top:4px">9 场考试 · 2024.11 – 2026.11</div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between">
+      <div><div class="t11 c3">校排波动带</div>
+        <div class="t17 w7" style="margin-top:3px">4 – 12 <span class="t11 c3 w5">名</span></div></div>
+      <div style="text-align:right"><div class="t11 c3">均值 / 标准差</div>
+        <div class="t15 w6" style="margin-top:3px">7.8 / 2.4</div></div>
+    </div>
+    <div class="track" style="margin-top:10px"><i style="width:56%;background:linear-gradient(90deg,#7FA9FF,#2E6BF0)"></i></div>
+    <div class="row between t11 c3" style="margin-top:4px"><span>0</span><span>校内位次 900</span></div>
+  </div>
+
+  <div class="card pad">
+    <div class="row between mb10"><span class="t13 w6">考试时间轴</span>
+      <span class="t11 c3">已录入 9 / 12 场</span></div>
+    <div class="tl"><div class="n"><div class="row between"><span class="t13 w6">初三上 · 期中</span><span class="t13 w6" style="color:var(--primary)">91.8%</span></div><div class="t11 c3" style="margin-top:2px">513.88 / 560 · 校排 7 · 班排 2</div></div><div class="n dim"><div class="row between"><span class="t13 c2">初二下 · 期末</span><span class="t13 w6" style="color:var(--primary)">92.4%</span></div><div class="t11 c3" style="margin-top:2px">471.20 / 510 · 校排 9 · 班排 3</div></div><div class="n dim"><div class="row between"><span class="t13 c2">初二下 · 期中</span><span class="t13 w6" style="color:#9DB3D8">90.5%</span></div><div class="t11 c3" style="margin-top:2px">461.52 / 510 · 校排 9 · 班排 2</div></div><div class="n dim"><div class="row between"><span class="t13 c2">初二上 · 期末</span><span class="t13 w6" style="color:#9DB3D8">91.4%</span></div><div class="t11 c3" style="margin-top:2px">466.00 / 510 · 校排 8 · 班排 3</div></div></div>
+  </div>
+</div>
+<div class="tab"><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></div><div class="frame"><div class="cap">Tab 2｜成绩 › 诊断</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>学科诊断</h1><div class="act">设置目标</div></div>
+<div class="body">
+  <div class="card pad mb12">
+    <div class="row" style="gap:4px">
+      <div><svg width="180" height="180" viewBox="0 0 180 180"><polygon points="94.0,78.0 106.5,84.0 109.6,97.6 100.9,108.4 87.1,108.4 78.4,97.6 81.5,84.0" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,62.0 119.0,74.0 125.2,101.1 107.9,122.8 80.1,122.8 62.8,101.1 69.0,74.0" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,46.0 131.5,64.1 140.8,104.7 114.8,137.2 73.2,137.2 47.2,104.7 56.5,64.1" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,30.0 144.0,54.1 156.4,108.2 121.8,151.7 66.2,151.7 31.6,108.2 44.0,54.1" fill="none" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="94.0" y2="30.0" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="144.0" y2="54.1" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="156.4" y2="108.2" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="121.8" y2="151.7" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="66.2" y2="151.7" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="31.6" y2="108.2" stroke="#EDF1F8" stroke-width="0.8"/><line x1="94.0" y1="94.0" x2="44.0" y2="54.1" stroke="#EDF1F8" stroke-width="0.8"/><polygon points="94.0,34.4 140.6,56.8 152.1,107.3 119.9,147.7 68.1,147.7 35.9,107.3 47.4,56.8" fill="none" stroke="#FFB84D" stroke-width="1" stroke-dasharray="3 3"/><polygon points="94.0,40.9 138.7,58.3 152.4,107.3 118.9,145.8 68.5,147.0 35.3,107.4 45.9,55.7" fill="rgba(46,107,240,.16)" stroke="#2E6BF0" stroke-width="1.8"/><circle cx="94.0" cy="40.9" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="94.0" y="18.0" text-anchor="middle">语文</text><circle cx="138.7" cy="58.3" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="155.8" y="47.7" text-anchor="start">数学</text><circle cx="152.4" cy="107.3" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="171.0" y="114.6" text-anchor="start">英语</text><circle cx="118.9" cy="145.8" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="128.3" y="168.2" text-anchor="start">历史</text><circle cx="68.5" cy="147.0" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="59.7" y="168.2" text-anchor="end">道法</text><circle cx="35.3" cy="107.4" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="17.0" y="114.6" text-anchor="end">物理</text><circle cx="45.9" cy="55.7" r="2.6" fill="#2E6BF0"/><text class="radar-lab" x="32.2" y="47.7" text-anchor="end">化学</text></svg></div>
+      <div style="flex:1">
+        <div class="t11 c3">七科得分率</div>
+        <div class="t12" style="margin-top:7px"><span class="c3">最强</span>
+          <div class="t13 w6">化学 98.0%</div></div>
+        <div class="t12" style="margin-top:8px"><span class="c3">最弱</span>
+          <div class="t13 w6" style="color:var(--rush)">语文 84.7%</div></div>
+        <div class="t12" style="margin-top:8px"><span class="c3">最不稳</span>
+          <div class="t13 w6" style="color:var(--warn)">语文 σ 4.1</div></div>
+        <div class="t11 c3" style="margin-top:9px">虚线为目标 95%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8"><span class="t13 w6">失分池排行（相对 95% 目标）</span></div>
+    <svg width="311" height="189" viewBox="0 0 311 189"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6484F"/><stop offset="1" stop-color="#FF9A6B"/></linearGradient></defs><text x="0" y="13" font-size="11.5" fill="#101828">语文</text><rect x="38" y="4" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="4" width="172.0" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="13" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">12.4</text><text x="311" y="23" font-size="9" fill="#93A0B4" text-anchor="end">得分率 84.7% · 波动最大</text><text x="0" y="40" font-size="11.5" fill="#101828">数学</text><rect x="38" y="31" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="31" width="52.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="40" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">3.8</text><text x="311" y="50" font-size="9" fill="#93A0B4" text-anchor="end">得分率 91.2%</text><text x="0" y="67" font-size="11.5" fill="#101828">历史</text><rect x="38" y="58" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="58" width="33.3" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="67" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">2.4</text><text x="311" y="77" font-size="9" fill="#93A0B4" text-anchor="end">得分率 91.6%</text><text x="0" y="94" font-size="11.5" fill="#101828">道法</text><rect x="38" y="85" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="85" width="9.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="94" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">0.7</text><text x="311" y="104" font-size="9" fill="#93A0B4" text-anchor="end">得分率 93.7%</text><text x="0" y="121" font-size="11.5" fill="#101828">英语</text><rect x="38" y="112" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="112" width="-6.9" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="121" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-0.5</text><text x="311" y="131" font-size="9" fill="#93A0B4" text-anchor="end">得分率 95.5%</text><text x="0" y="148" font-size="11.5" fill="#101828">物理</text><rect x="38" y="139" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="139" width="-9.7" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="148" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-0.7</text><text x="311" y="158" font-size="9" fill="#93A0B4" text-anchor="end">得分率 96.0%</text><text x="0" y="175" font-size="11.5" fill="#101828">化学</text><rect x="38" y="166" width="215" height="11" rx="5.5" fill="#F1F4FA"/><rect x="38" y="166" width="-20.8" height="11" rx="5.5" fill="url(#bg1)"/><text x="311" y="175" font-size="11.5" font-weight="700" fill="#101828" text-anchor="end">-1.5</text><text x="311" y="185" font-size="9" fill="#93A0B4" text-anchor="end">得分率 98.0%</text></svg>
+  </div>
+
+  <div class="card pad">
+    <div class="t13 w6 mb8">提分路径</div>
+    <div class="row between t12"><span class="c2">语文回到 89.6%</span>
+      <span class="w6" style="color:var(--safe)">+5.9 分</span></div>
+    <div class="row between t12" style="margin-top:7px"><span class="c2">历史回到 97.1%</span>
+      <span class="w6" style="color:var(--safe)">+2.4 分</span></div>
+    <div class="row between t12" style="margin-top:7px"><span class="c2">数学守住 91%（不下滑）</span>
+      <span class="w6" style="color:var(--ink3)">0.0 分</span></div>
+    <div class="hr" style="margin:10px 0"></div>
+    <div class="row between"><span class="t12 c2">合计可达</span>
+      <span class="t13 w7" style="color:var(--primary)">592 分 · 与位次法吻合</span></div>
+  </div>
+</div>
+<div class="tab"><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></div><div class="frame"><div class="cap">Tab 3｜择校</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>择校库</h1></div>
+<div class="body">
+  <div class="searchbar mb10"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#93A0B4" stroke-width="1.8"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/></svg>搜索学校 / 区域</div>
+  <div class="chips mb10"><span class="c on">我的分数带</span><span class="c">全部 89</span>
+    <span class="c">宝安</span><span class="c">公办</span><span class="c">可住宿</span></div>
+  <div class="row between t11 c3 mb10"><span>按 2026 AC 类线降序</span>
+    <span>已收藏 6 所 · 对比 2 所</span></div>
+  
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">深中</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳中学</div>
+          <div class="t11 c3" style="margin-top:3px">罗湖 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--rushbg);color:var(--rush)">41%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">592</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">指标 8 · 控制线 570</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">实验</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳实验学校（高中部）</div>
+          <div class="t11 c3" style="margin-top:3px">福田 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--steadybg);color:var(--steady)">50%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">590</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">指标 2 · 控制线 568</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">深外</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳外国语学校</div>
+          <div class="t11 c3" style="margin-top:3px">盐田 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--steadybg);color:var(--steady)">63%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">587</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">指标 3 · 控制线 566</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">深高</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">红岭中学</div>
+          <div class="t11 c3" style="margin-top:3px">福田 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--steadybg);color:var(--steady)">75%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">584</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">指标 5 · 控制线 562</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">红岭</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">宝安中学（集团）高中部</div>
+          <div class="t11 c3" style="margin-top:3px">宝安 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--steadybg);color:var(--steady)">78%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">583</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">指标 4 · 控制线 561</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">宝中</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳大学附属中学</div>
+          <div class="t11 c3" style="margin-top:3px">南山 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--safebg);color:var(--safe)">81%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">582</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">无本校指标名额</div>
+      </div>
+    </div>
+    <div class="card mb10" style="padding:11px 12px">
+      <div class="row" style="gap:9px">
+        <div class="sq" style="background:var(--soft);color:var(--primary);font-size:10.5px">育才</div>
+        <div style="flex:1;min-width:0">
+          <div class="t13 w6" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">南山外国语学校（集团）高级中学</div>
+          <div class="t11 c3" style="margin-top:3px">南山 · 公办 · 寄宿</div>
+        </div>
+        <span class="pill" style="background:var(--safebg);color:var(--safe)">89%</span>
+      </div>
+      <div class="row between" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+        <div><span class="t11 c3">AC线 </span><span class="t15 w7">579</span>
+          <span class="t11 c3" style="margin-left:4px">630制</span></div>
+        <div class="t11 c3">无本校指标名额</div>
+      </div>
+    </div>
+</div>
+<div class="tab"><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></div><div class="frame"><div class="cap">Tab 3｜择校 › 详情</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><div class="back"><svg width="11" height="19" viewBox="0 0 11 19" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></div><h1></h1></div>
+<div class="body" style="padding-top:0">
+  <div style="padding:2px 0 10px">
+    <div class="t17 w7">深圳中学（泥岗校区）</div>
+    <div class="row" style="gap:5px;margin-top:6px">
+      <span class="chip">罗湖</span><span class="chip n">公办</span>
+      <span class="chip n">寄宿</span><span class="chip r">四大</span></div>
+  </div>
+
+  <div class="card pad mb10" style="padding:11px 12px">
+    <div class="row" style="gap:12px">
+      <svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42.0" cy="42.0" r="35.0" fill="none" stroke="#EFF2F8" stroke-width="7"/><circle cx="42.0" cy="42.0" r="35.0" fill="none" stroke="#F6484F" stroke-width="7" stroke-linecap="round" stroke-dasharray="90.2 219.9" transform="rotate(-90 42.0 42.0)"/><text x="42.0" y="44.0" text-anchor="middle" font-size="19" font-weight="700" fill="#101828">41%</text><text x="42.0" y="58.0" text-anchor="middle" font-size="9" fill="#93A0B4">录取概率</text></svg>
+      <div style="flex:1">
+        <div class="row between"><span class="t12 c2">预估分</span><span class="t15 w7">590</span></div>
+        <div class="row between" style="margin-top:4px"><span class="t12 c2">2026 AC 线</span><span class="t15 w7">592</span></div>
+        <div class="row between" style="margin-top:3px"><span class="t12 c2">2026 走读线</span>
+          <span class="t12 w6" style="color:var(--ink3)">586 <span style="font-size:9.5px">· 通勤不可达</span></span></div>
+        <div class="row between" style="margin-top:4px"><span class="t12 c2">分差</span>
+          <span class="t13 w6" style="color:var(--rush)">−2</span></div>
+        <div class="t11 c3" style="margin-top:6px;line-height:1.45">冲刺档：适合放在志愿 1，用指标生兜底</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad mb10" style="padding:11px 12px">
+    <div class="row between mb6"><span class="t13 w6">近 5 年 AC 类录取线</span>
+      <span class="t11 c3">已折算 630</span></div>
+    <svg width="311" height="96" viewBox="0 0 311 96"><line x1="30" y1="14.0" x2="281" y2="14.0" stroke="#F2F5FA"/><line x1="30" y1="46.0" x2="281" y2="46.0" stroke="#F2F5FA"/><line x1="30" y1="78.0" x2="281" y2="78.0" stroke="#F2F5FA"/><polyline points="30.0,39.6 92.8,31.1 155.5,60.9 218.2,31.1 281.0,35.3" fill="none" stroke="#2E6BF0" stroke-width="2"/><circle cx="30.0" cy="39.6" r="3.4" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><text x="30.0" y="31.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4DD8">591</text><circle cx="92.8" cy="31.1" r="3.4" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><text x="92.8" y="23.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4DD8">593</text><circle cx="155.5" cy="60.9" r="3.4" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><text x="155.5" y="52.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4DD8">586</text><circle cx="218.2" cy="31.1" r="3.4" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><text x="218.2" y="23.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4DD8">593</text><circle cx="281.0" cy="35.3" r="3.4" fill="#fff" stroke="#2E6BF0" stroke-width="2"/><text x="281.0" y="27.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4DD8">592</text><text class="tick" x="30.0" y="93" text-anchor="middle">2022</text><text class="tick" x="92.8" y="93" text-anchor="middle">2023</text><text class="tick" x="155.5" y="93" text-anchor="middle">2024</text><text class="tick" x="218.2" y="93" text-anchor="middle">2025</text><text class="tick" x="281.0" y="93" text-anchor="middle">2026</text></svg>
+    <div class="t11 c3" style="margin-top:2px">2022–2025 为 610 分制，按 ×630/610 折算后同口径比较</div>
+  </div>
+
+  <div class="card pad mb10" style="padding:11px 12px">
+    <div class="row between mb8"><span class="t13 w6">名额分配（指标生）</span>
+      <span class="chip g">本校 8 个名额</span></div>
+    <div class="row" style="gap:8px">
+      <div style="flex:1;background:var(--safebg);border-radius:10px;padding:8px 10px">
+        <div class="t11" style="color:#0B7A59">控制线</div>
+        <div class="t15 w7" style="margin-top:2px;color:#0B7A59">570</div></div>
+      <div style="flex:1;background:var(--soft);border-radius:10px;padding:8px 10px">
+        <div class="t11" style="color:#1F4DD8">校内竞争位次</div>
+        <div class="t15 w7" style="margin-top:2px;color:#1F4DD8">前 8 名</div></div>
+    </div>
+    <div class="t11 c3" style="margin-top:8px">控制线 = 前三年 AC 线（折算 630）均值 − 20 分；校内按分数排序投档</div>
+  </div>
+
+  <div class="card pad" style="padding:11px 12px;margin-bottom:10px">
+    <div class="t13 w6 mb8">学校概况</div>
+    <div class="row between t12" style="padding:4px 0"><span class="c3">学费</span><span>公办 · 免学费</span></div>
+    <div class="row between t12" style="padding:4px 0"><span class="c3">住宿</span><span>可寄宿 · 优先高一新生</span></div>
+    <div class="row between t12" style="padding:4px 0"><span class="c3">2025 计划</span><span>1970 人 · AC 类 1712</span></div>
+    <div class="row between t12" style="padding:4px 0"><span class="c3">数据来源</span>
+      <span style="color:var(--primary)">市招考办公告 ›</span></div>
+  </div>
+</div>
+<div class="footbar"><div class="btn g">加入对比</div><div class="btn p">加入志愿</div></div></div></div><div class="frame"><div class="cap">Tab 4｜志愿</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>志愿组卷</h1><div class="act">保存方案</div></div>
+<div class="body" style="padding:0 16px">
+  <div class="card pad mb10" style="padding:11px 12px">
+    <div class="row between">
+      <div><span class="t11 c3">预估分 </span><span class="t17 w7">590</span>
+        <span class="t11 c3" style="margin-left:6px">区间 582–598</span></div>
+      <span class="chip o">体检 2 项提示</span>
+    </div>
+    <div class="row" style="gap:6px;margin-top:9px">
+      <span class="pill r" style="height:22px;font-size:11px">冲 1</span>
+      <span class="pill s" style="height:22px;font-size:11px">稳 4</span>
+      <span class="pill g" style="height:22px;font-size:11px">保 4</span>
+      <span class="pill n" style="height:22px;font-size:11px">兜 3</span>
+      <span class="t11 c3" style="margin-left:auto">走读勾选 <b style="color:#B45309">4 / 4</b></span></div>
+  </div>
+
+  <div class="dash mb10" style="padding:9px 12px">
+    <div class="row between">
+      <div class="row" style="gap:7px">
+        <span class="chip r" style="background:#fff;color:var(--rush);border:1px solid #FFD9DB">指标生</span>
+        <div><div class="t13 w6">深圳中学（泥岗校区）</div>
+          <div class="t11 c3" style="margin-top:1px">控制线 570 · 本校指标 8 个</div></div>
+      </div>
+      <div style="text-align:right"><div class="t13 w7" style="color:var(--rush)">45%</div>
+        <div class="t11 c3">预估</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="overflow:hidden"><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--rushbg);color:var(--rush)">1</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳中学（泥岗校区）</div><div class="meta">冲 · AC 592 · 2026</div></div><div class="t12 w6" style="color:var(--rush);margin-left:6px">41%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">2</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳实验学校</div><div class="meta">稳 · AC 590 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">50%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">3</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳外国语学校</div><div class="meta">稳 · AC 587 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">63%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">4</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">红岭中学</div><div class="meta">稳 · AC 584 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">75%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">5</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">宝安中学（集团）</div><div class="meta">稳 · AC 583 / 走读 581 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--steady);margin-left:6px">78%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">6</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳大学附属中学</div><div class="meta">保 · AC 582 / 走读 579 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">81%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">7</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">南山外国语</div><div class="meta">保 · AC 579 / 走读 577 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">89%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">8</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深二高</div><div class="meta">保 · AC 575 / 走读 573 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">95%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">9</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深实验光明</div><div class="meta">保 · AC 571 · 2026</div></div><div class="t12 w6" style="color:var(--safe);margin-left:6px">98%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">10</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">省实深圳</div><div class="meta">兜 · AC 565 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">99%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">11</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">华附龙岗</div><div class="meta">兜 · AC 561 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">100%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">12</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">燕川中学</div><div class="meta">兜 · AC 546 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">100%</div></div></div>
+  <div style="position:absolute;left:16px;right:16px;bottom:0;height:34px;
+       background:linear-gradient(180deg,rgba(242,245,250,0),#F2F5FA 78%)"></div>
+</div>
+<div class="footbar"><div class="btn g">智能组卷</div><div class="btn p">志愿体检</div></div></div></div><div class="frame"><div class="cap">Tab 4｜志愿 › 体检</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>志愿体检</h1><div class="act">重新模拟</div></div>
+<div class="body">
+  <div class="card pad mb12" style="background:linear-gradient(135deg,#FFF8EC,#FFFDF8);border:1px solid #FDE9C8">
+    <div class="row" style="gap:10px">
+      <div style="width:38px;height:38px;border-radius:12px;background:#FFF0D6;display:flex;
+           align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#B45309">2</div>
+      <div><div class="t15 w6">发现 2 项可优化</div>
+        <div class="t11 c2" style="margin-top:3px;line-height:1.45">前 10 名只占 6 席，末位落差收窄到 13 分；走读已勾 4 个。</div></div>
+    </div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8"><span class="t13 w6">志愿梯度 vs 预估分</span>
+      <div class="legend"><span><i style="background:#F6484F"></i>冲</span>
+        <span><i style="background:#2E7BF6"></i>稳</span><span><i style="background:#0FA97B"></i>保</span>
+        <span><i style="background:#7A8AA3"></i>兜</span></div></div>
+    <svg width="311" height="112" viewBox="0 0 311 112"><rect x="26" y="27.7" width="277" height="12" fill="rgba(46,107,240,.07)"/><line x1="26" y1="27.7" x2="303" y2="27.7" stroke="#2E6BF0" stroke-width="1.2" stroke-dasharray="4 3"/><text x="303" y="23.7" font-size="9" fill="#2E6BF0" text-anchor="end">预估 590</text><line x1="26.0" y1="25.4" x2="26.0" y2="98" stroke="#F6484F" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="26.0" cy="25.4" r="3.2" fill="#F6484F"/><text class="tick" x="26.0" y="109" text-anchor="middle">1</text><line x1="51.2" y1="27.7" x2="51.2" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="51.2" cy="27.7" r="3.2" fill="#2E7BF6"/><text class="tick" x="51.2" y="109" text-anchor="middle">2</text><line x1="76.4" y1="31.2" x2="76.4" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="76.4" cy="31.2" r="3.2" fill="#2E7BF6"/><text class="tick" x="76.4" y="109" text-anchor="middle">3</text><line x1="101.5" y1="34.7" x2="101.5" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="101.5" cy="34.7" r="3.2" fill="#2E7BF6"/><text class="tick" x="101.5" y="109" text-anchor="middle">4</text><line x1="126.7" y1="35.9" x2="126.7" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="126.7" cy="35.9" r="3.2" fill="#2E7BF6"/><text class="tick" x="126.7" y="109" text-anchor="middle">5</text><line x1="151.9" y1="37.1" x2="151.9" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="151.9" cy="37.1" r="3.2" fill="#0FA97B"/><text class="tick" x="151.9" y="109" text-anchor="middle">6</text><line x1="177.1" y1="40.6" x2="177.1" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="177.1" cy="40.6" r="3.2" fill="#0FA97B"/><text class="tick" x="177.1" y="109" text-anchor="middle">7</text><line x1="202.3" y1="45.3" x2="202.3" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="202.3" cy="45.3" r="3.2" fill="#0FA97B"/><text class="tick" x="202.3" y="109" text-anchor="middle">8</text><line x1="227.5" y1="50.0" x2="227.5" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="227.5" cy="50.0" r="3.2" fill="#0FA97B"/><text class="tick" x="227.5" y="109" text-anchor="middle">9</text><line x1="252.6" y1="57.0" x2="252.6" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="252.6" cy="57.0" r="3.2" fill="#7A8AA3"/><text class="tick" x="252.6" y="109" text-anchor="middle">10</text><line x1="277.8" y1="61.7" x2="277.8" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="277.8" cy="61.7" r="3.2" fill="#7A8AA3"/><text class="tick" x="277.8" y="109" text-anchor="middle">11</text><line x1="303.0" y1="79.3" x2="303.0" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="303.0" cy="79.3" r="3.2" fill="#7A8AA3"/><text class="tick" x="303.0" y="109" text-anchor="middle">12</text></svg>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="t13 w6 mb8">体检明细（5 条规则）</div>
+    <div class="row" style="gap:9px;padding:10px 0;">
+      <span class="chip" style="background:var(--safebg);color:var(--safe);flex:0 0 auto">通过</span>
+      <span class="t12 c2" style="line-height:1.45">梯度单调：前 10 名只占 6 席、后段每 1–6 分一所，密度随风险递增</span></div><div class="row" style="gap:9px;padding:10px 0;border-top:1px solid var(--line)">
+      <span class="chip" style="background:var(--safebg);color:var(--safe);flex:0 0 auto">提示</span>
+      <span class="t12 c2" style="line-height:1.45">志愿 11 → 12 落差 13 分（559 → 546），末位兜底余量充足</span></div><div class="row" style="gap:9px;padding:10px 0;border-top:1px solid var(--line)">
+      <span class="chip" style="background:var(--warnbg);color:var(--warn);flex:0 0 auto">提示</span>
+      <span class="t12 c2" style="line-height:1.45">冲档仅 1 所（深中 41%）—— 高分段常态，不必强凑</span></div>
+  </div>
+
+  <div class="card pad">
+    <div class="t13 w6 mb10">录取模拟（平行志愿 + 名额分配）</div>
+    <div class="row between" style="background:var(--soft);border-radius:11px;padding:11px 12px">
+      <div><div class="t11" style="color:#1F4DD8">最可能录取</div>
+        <div class="t15 w7" style="margin-top:3px;color:#1F4DD8">志愿 2 · 深圳实验学校</div></div>
+      <div style="text-align:right"><div class="t17 w7" style="color:#1F4DD8">29%</div>
+        <div class="t11" style="color:#5B7AD0">第 2 志愿命中</div></div>
+    </div>
+    <div class="t11 c3" style="margin-top:8px;line-height:1.5">
+      2 万次模拟：志愿 1 命中 41%，前 4 合计 85%，前 8 达 99.9%（已含走读）。</div>
+  </div>
+</div>
+<div class="footbar"><div class="btn g">调整配比</div><div class="btn p">一键优化</div></div></div></div><div class="frame"><div class="cap">Tab 4｜志愿 › 指标生</div><div class="phone">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>指标生策略</h1></div>
+<div class="body">
+  <div class="card pad mb12" style="background:linear-gradient(135deg,#F3F8FF,#FBFDFF);border:1px solid #E1EBFB">
+    <div class="t13 w6 mb8">规则速览（名额分配，俗称指标生）</div>
+    <div class="t12 c2" style="line-height:1.6">
+      公办普高 <b style="color:var(--ink)">50%</b> 计划分配到校 ·
+      控制线 = 前三年 AC 线均值 <b style="color:var(--ink)">−20 分</b> ·
+      按 <b style="color:var(--ink)">本校 AC 类考生</b> 排序投档，录满为止。</div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8"><span class="t13 w6">本校可填学校与命中概率</span>
+      <span class="t11 c3">2026 分配表</span></div>
+    <div class="row" style="padding:9px 0;">
+      <div style="flex:1;min-width:0">
+        <div class="t12 w5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳中学（泥岗校区）</div>
+        <div class="t11 c3" style="margin-top:2px">名额 8 个 · 控制线 570</div></div>
+      <div class="t13 w7" style="color:var(--rush)">45%</div></div><div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
+      <div style="flex:1;min-width:0">
+        <div class="t12 w5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳市高级中学（中心校区）</div>
+        <div class="t11 c3" style="margin-top:2px">名额 4 个 · 控制线 566</div></div>
+      <div class="t13 w7" style="color:var(--steady)">62%</div></div><div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
+      <div style="flex:1;min-width:0">
+        <div class="t12 w5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳外国语学校</div>
+        <div class="t11 c3" style="margin-top:2px">名额 3 个 · 控制线 566</div></div>
+      <div class="t13 w7" style="color:var(--ink3)">16%</div></div><div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
+      <div style="flex:1;min-width:0">
+        <div class="t12 w5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">新安中学（集团）高中部</div>
+        <div class="t11 c3" style="margin-top:2px">名额 6 个 · 控制线 549</div></div>
+      <div class="t13 w7" style="color:var(--safe)">99%</div></div>
+  </div>
+
+  <div class="card pad mb12" style="border:1px solid #D9E7FF">
+    <div class="row between mb8"><span class="t13 w6">建议：填深圳中学</span>
+      <span class="chip">策略</span></div>
+    <div class="t15 w7" style="color:var(--primary)">指标生 → 深圳中学（泥岗校区）</div>
+    <div class="t12 c2" style="margin-top:8px;line-height:1.6">
+      ① 你校排 7，深中指标 8 个（本届 900 人，估算 8–10 个），<b style="color:var(--ink)">恰好卡在名额边缘</b>；<br>
+      ② 预估 590 高于控制线 570 达 20 分，达线无忧，胜负只在校内前 8 名；<br>
+      ③ 深中已是最高一档，无需再"跳档"，直接锁定最优解。</div>
+    <div class="row" style="gap:6px;margin-top:9px">
+      <span class="chip g">已双填：第一批志愿 1 也是深中</span>
+    </div>
+  </div>
+
+  <div class="card pad" style="background:var(--warnbg);border:1px solid #FDE9C8">
+    <div class="row" style="gap:8px">
+      <span class="chip o" style="background:#fff">注意</span>
+      <span class="t12 c2" style="line-height:1.5">指标生一经录取，后续 12 个普通志愿全部作废；不退档、不转录。</span>
+    </div>
+  </div>
+</div>
+<div class="tab"><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.4l8.8 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.4H8.1V21H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></svg>首页</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>成绩</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>择校</div><div class="it on"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>志愿</div><div class="it"><svg class="bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>我的</div></div></div></div></div></body></html>

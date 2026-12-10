@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙岗区高中情报站 · 2026中考版（大胖出品）</title>
+<style>
+
+
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1f2430; --sub:#5c6470; --line:#e6e9ef;
+  --red:#0f5c72; --red-bg:#f4fafb; --gold:#b8860b; --blue:#2563eb; --blue-bg:#eef4ff;
+  --green:#1a7f4b; --green-bg:#eefaf3; --warn-bg:#fff8e6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 60px;}
+/* header */
+.hero{background:linear-gradient(118deg,#103a52 0%,#0f5c72 58%,#117a6d 100%);color:#fff;border-radius:0 0 18px 18px;padding:34px 20px 26px;text-align:center;}
+.hero h1{font-size:26px;letter-spacing:1px;}
+  .series-line{font-size:14px;letter-spacing:2px;opacity:.85;margin-bottom:6px}
+.hero p{opacity:.92;font-size:13px;margin-top:8px;}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 12px;font-size:12px;margin:4px 3px 0;}
+.hero-flex{display:flex;align-items:center;gap:18px;max-width:1080px;margin:0 auto;text-align:left;flex-wrap:wrap;}
+.brand{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);flex:0 0 auto;}
+.hero-txt{flex:1 1 260px;min-width:230px;}
+.qrside{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;margin-left:auto;}
+.qrbox{width:112px;height:112px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+.qrbox img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated;}
+.qrtxt{font-size:12px;font-weight:700;color:#fff;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap;}
+@media(max-width:640px){.hero-flex{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;text-align:center;}
+.brand{width:64px;height:64px;border-radius:14px;padding:5px;}
+.hero-txt{min-width:0;flex:none;}
+.series-line{letter-spacing:1px;line-height:1.7;}
+.hero h1{font-size:22px;letter-spacing:.5px;}
+.hero p{font-size:12.5px;line-height:1.7;}
+.qrside{margin-left:0;}
+.qrbox{width:112px;height:112px;}.qrside{margin-left:0;}}
+/* nav */
+/* nav 醒目导航 v2（2026-10-11）：红底白胶囊 + 金色选中 */
+.nav{position:sticky;top:0;z-index:50;background:linear-gradient(118deg,#103a52 0%,#0f5c72 100%);border-bottom:none;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;justify-content:flex-start;box-shadow:0 3px 12px rgba(16,58,82,,.30);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.nav::-webkit-scrollbar{display:none;}
+.nav::before{content:"📑 目录";flex-shrink:0;align-self:center;font-size:12.5px;font-weight:800;color:#ffd54a;letter-spacing:.5px;padding-right:2px;white-space:nowrap;}
+.nav a{flex-shrink:0;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);text-decoration:none;padding:6px 14px;border-radius:99px;white-space:nowrap;transition:background .16s,color .16s,border-color .16s;}
+.nav a:hover{background:rgba(255,255,255,.34);color:#fff;border-color:#fff;}
+.nav a.on{background:#ffd54a;color:#103a52;border-color:#ffd54a;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.22);}
+section[id]{scroll-margin-top:68px;}
+/* sections */
+section{margin-top:34px;}
+h2.sec{font-size:20px;border-left:5px solid var(--red);padding-left:10px;margin-bottom:6px;}
+.secnote{font-size:12px;color:var(--sub);margin-bottom:14px;}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--sub);margin-bottom:12px;}
+.legend span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;}
+.dot-new{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:4px;vertical-align:middle;}
+.dot-warn{display:none;}
+/* table */
+.tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:1080px;}
+th{background:#fafbfc;color:var(--sub);font-weight:600;padding:9px 8px;border-bottom:2px solid var(--line);white-space:nowrap;text-align:left;}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fafcff;}
+.rank1{color:var(--red);font-weight:700;}
+.badge-new{background:var(--red);color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap;}
+.badge-gov{background:var(--blue-bg);color:var(--blue);font-size:10px;border-radius:4px;padding:1px 5px;white-space:nowrap;}
+.badge-qu{background:var(--green-bg);color:var(--green);font-size:10px;border-radius:4px;padding:1px 5px;white-space:nowrap;}
+/* filter chips */
+.chips{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;}
+.chip{font-size:13px;padding:5px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;}
+.card summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.card summary::-webkit-details-marker{display:none;}
+.card summary .nm{font-size:17px;font-weight:700;}
+.card summary .meta{font-size:12px;color:var(--sub);}
+.card summary .arrow{margin-left:auto;color:#b0b6c0;transition:.2s;font-size:12px;}
+.card[open] summary .arrow{transform:rotate(180deg);}
+.card summary:hover{background:#fafbfc;}
+.cardbody{padding:0 16px 16px;border-top:1px dashed var(--line);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+@media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+.blk{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;}
+.blk h4{font-size:13px;color:var(--red);margin-bottom:6px;}
+.blk p{margin:3px 0;color:#33383f;}
+.blk .dim{color:var(--sub);}
+.kv{font-size:12.5px;margin:2px 0;}
+.kv b{color:var(--ink);}
+.chg{background:var(--red-bg);border-left:3px solid var(--red);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12.5px;}
+.warn{background:var(--warn-bg);border-left:3px solid #eab308;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12.5px;}
+.gap{display:none;}
+/* 推荐星级 */
+.ratingbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--sub);}
+.ratingbar b{color:var(--red);}
+.btn-star{font-size:12.5px;padding:5px 14px;border-radius:99px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer;}
+.btn-star:hover{background:var(--red-bg);}
+.btn-star.ghost{border-color:var(--line);color:var(--sub);}
+.star-cell{white-space:nowrap;}
+.star-cell{white-space:normal;max-width:190px;}
+.cmt{font-size:11px;color:var(--gold);margin-top:3px;line-height:1.45;white-space:normal;}
+.cmt b{color:#8a6508;}
+  .pend{font-size:11px;color:#9aa3ad;margin-top:3px;}
+.stars{display:inline-flex;gap:1px;}
+.star{position:relative;display:inline-block;font-size:17px;line-height:1;color:#d5d9df;cursor:default;user-select:none;}
+.star .fill{position:absolute;left:0;top:0;height:100%;overflow:hidden;color:#f5a623;pointer-events:none;white-space:nowrap;}
+.star-note{font-size:11.5px;color:var(--sub);margin-left:6px;}
+.starnum{display:inline-block;margin-left:5px;font-size:12.5px;font-weight:800;color:#f5a623;vertical-align:2px;letter-spacing:.2px;}
+.src{font-size:11px;color:#9aa1ab;}
+/* longcheng special */
+#longcheng .hero2{background:linear-gradient(118deg,#0a2f45 0%,#103a52 100%);color:#fff;border-radius:14px;padding:22px 18px;}
+#longcheng .hero2 h3{font-size:20px;}
+#longcheng .hero2 p{font-size:12.5px;opacity:.9;margin-top:6px;}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.stat .v{font-size:20px;font-weight:800;color:var(--red);}
+.stat .k{font-size:11.5px;color:var(--sub);margin-top:2px;}
+.tl{margin-top:12px;border-left:2px solid var(--red);padding-left:16px;}
+.tl .ti{position:relative;padding-bottom:14px;}
+.tl .ti::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red);}
+.tl .ti .d{font-size:12px;color:var(--red);font-weight:700;}
+.tl .ti .t{font-size:13px;}
+/* schedule */
+.tabs{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap;}
+.tab{font-size:13px;padding:6px 16px;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:none;background:#eef0f4;cursor:pointer;color:var(--sub);}
+.tab.on{background:#fff;color:var(--red);font-weight:700;}
+.sched{display:none;background:#fff;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:6px 10px;}
+.sched.on{display:block;}
+.sched table{min-width:0;font-size:12.5px;}
+.sched td:first-child{white-space:nowrap;color:var(--sub);width:90px;}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);}
+/* district switch bar */
+
+  /* ===== 数据口径说明（逐行标签式，与系列三统一） ===== */
+  .srcinfo{background:#fff;border:1px solid #dbe7f2;border-left:4px solid #1668c7;border-radius:10px;padding:15px 20px 6px}
+  .srcinfo-t{font-size:15px;font-weight:800;color:#0a4a9e;letter-spacing:1px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .srcinfo-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d7e5f2,transparent)}
+  .srcinfo-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed #dbe7f2;font-size:12.5px;line-height:1.7;color:#4a6076}
+  .srcinfo-row:last-child{border-bottom:none}
+  .srcinfo-k{flex-shrink:0;min-width:78px;text-align:center;background:#f2f8fe;border:1px solid #d7e5f2;color:#0a4a9e;font-weight:800;font-size:12px;border-radius:6px;padding:1px 7px;margin-top:3px}
+  .srcinfo-v{flex:1;min-width:0}
+  .srcinfo-v b{color:#14293e}
+  @media (max-width:700px){
+    .srcinfo{padding:12px 13px 3px}
+    .srcinfo-row{gap:8px;padding:7px 0;font-size:12px;line-height:1.65}
+    .srcinfo-k{min-width:62px;font-size:11px;border-radius:5px}
+  }
+.gk23{display:inline-block;font-size:11px;line-height:1.6;background:#eef5ff;border:1px solid #cfe2ff;color:#1668c7;border-radius:4px;padding:0 5px;margin-bottom:3px;white-space:nowrap;font-weight:600}
+
+/* 宿舍列（表格倒数第二列）：保证房型/床型/洗浴三行的阅读宽度 */
+.tblwrap th:nth-last-child(2){min-width:88px;}
+.tblwrap td:nth-last-child(2){min-width:88px;line-height:1.5;font-size:12px;}
+.tblwrap td:nth-last-child(2) .src{color:var(--muted);font-size:11px;white-space:nowrap;}
+</style>
+<style id="pz-mtype">
+/* === mobile-type-a11y (auto) === */
+@media(max-width:820px){
+  .badge-new,.badge-gov,.badge-qu{font-size:12px;}
+  .cmt,.pend,.star-note,.src{font-size:12.5px;}
+  .stat .k,footer,.srcinfo-k,.gk23{font-size:12.5px;}
+  .tblwrap td:nth-last-child(2) .src,#qrLb p.sub{font-size:12.5px;}
+  .hero p,.hero .tag,.qrtxt,.nav::before{font-size:13.2px;}
+  .secnote,.legend,.card summary .meta,.card summary .arrow{font-size:13.2px;}
+  .kv,.chg,.warn,.ratingbar{font-size:13.2px;}
+  .btn-star,.starnum,#longcheng .hero2 p,.tl .ti .d{font-size:13.2px;}
+  .sched table,.srcinfo-row,.tblwrap td:nth-last-child(2),#qrLb .qrLb-tip{font-size:13.2px;}
+  .nav a,table,.chip,.blk{font-size:14px;}
+  .blk h4,.tl .ti .t,.tab{font-size:14px;}
+}
+/* === /mobile-type-a11y === */
+</style>
+<style id="pz-brand-20261111">
+/* 子系列页 logo 放大（PC 92 / 手机 80），2026-11-11 */
+.brand{width:92px!important;height:92px!important}
+@media(max-width:820px){.brand{width:80px!important;height:80px!important}}
+</style>
+<link rel="stylesheet" href="/assets/title-std.css?v=20261206">
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-flex">
+    <img class="brand"  src="/assets/brand.webp" alt="胖说深圳中考">
+    <div class="hero-txt">
+      <div class="series-line">胖说深圳中考 · 2027届家长科普系列《二》</div>
+      <h1>🏫 龙岗区高中情报站</h1>
+      <p>2026 深圳中考 · 18 所高中全维度盘点 + 双专题深度拆解</p>
+      <span class="tag">数据截止 2026-11-04</span>
+    </div>
+    <div class="qrside">
+      <div class="qrbox"><picture><source type="image/webp" srcset="/assets/qr3.webp?v=20261118b"><img src="/assets/qr3.png?v=20261118b" alt="扫码进群·问大胖"></picture></div>
+      <div class="qrtxt">扫码进群<br>降分捡漏</div>
+    </div>
+  </div>
+</div>
+
+<div class="pznav-host" data-cur="二" data-area="longgang"></div>
+<script src="../series.js"></script>
+<script src="../nav.js"></script>
+
+<div class="nav">
+  <a href="#overview">总览</a>
+  <a href="#schools">18校档案</a>
+  <a href="#kegao">⭐ 科高专题</a>
+  <a href="#longcheng">🔥 龙城高级专题</a>
+  <a href="#disclaimer">免责说明</a>
+</div>
+
+<div class="wrap">
+
+<!-- ===================== 总览 ===================== -->
+<section id="overview">
+  <h2 class="sec">一、龙岗区 18 所高中总览（按 2026 AC 类排位）</h2>
+  <p class="secnote">分数与排名来自大胖《2026年深圳中考各高中排位变化2.0》；<span class="dot-new"></span>= 近一年（2025.9–2026.9）校领导层有变动。</p>
+  <div class="legend">
+    <span>🏷️ <span class="badge-qu">区属</span> 龙岗区教育局主管（8所）</span>
+    <span>🏷️ <span class="badge-gov">市属</span> 市教育局直属、校址在龙岗（10所）</span>
+    
+  </div>
+  <div class="ratingbar">
+    <span><b>⭐ 推荐星级</b>：大胖综合管理风格、硬件、口碑等维度给出的主观评定，仅供参考；星星右边的数字即星级读数（如 <b>4.5星</b>＝四星半）。</span>
+  </div>
+  <div class="tblwrap">
+  <table>
+    <thead><tr>
+      <th>26排名</th><th>学校</th><th>属性</th><th>26 AC线</th><th>26 D线</th><th>占地</th><th>2026 高考</th><th>规模</th><th>师生比</th><th>食堂</th><th>宿舍</th><th>领导班子</th>
+    </tr></thead>
+    <tbody>
+    <tr><td class="rank1">11</td><td><b>深圳科学高中</b><span class="badge-new">⭐专题</span><br><span class="src">（科高 · 坂田校本部）</span></td><td><span class="badge-gov">市属</span></td><td>579</td><td>579</td><td>12万余㎡<br><span class="src">另有龙岗分校 7.8万㎡</span></td><td><span class="gk23">2023入口 AC 9位</span><br><b>600分人数 413人（率39.5%）｜综合特控率90.27%</b><br><span class="src">尖刀班均分640｜荣誉班特控100%｜物理最高681（省322名）</span></td><td>2026招1177人<br><span class="src">住宿1100＋走读77；D类260</span></td><td>985/211硕士70%+<br><span class="src">专任教师数未公开</span></td><td>近5000㎡4大餐厅<br>全天超100种菜品</td><td>6人间<br>上下铺·铁架床<br><span class="src">独立卫浴</span></td><td>2026.6李震宇任校长（原深圳实验学校高中园总校长）；书记罗诚</td></tr>
+    <tr><td>13</td><td><b>龙城高级中学</b><span class="badge-new">🔥专题</span></td><td><span class="badge-qu">区属</span></td><td>576</td><td>576</td><td>15.87万㎡<br><span class="src">深圳单体面积最大高中</span></td><td><span class="gk23">2023入口 AC 14位</span><br><b>特控≈87.6%</b><br><span class="src">600分人数 300余人｜7个火箭班特控100%</span></td><td>60班 / 3036人</td><td>≈10.5:1</td><td>2食堂<br>省A级</td><td>6人间<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2026.3张小妮任校长（原副校长，物理高级教师）；党委书记姚亮</td></tr>
+    <tr><td>24</td><td><b>科学高中龙岗分校</b></td><td><span class="badge-gov">市属</span></td><td>567</td><td>567</td><td>7.8万㎡<br><span class="src">含足球场17.5万㎡</span></td><td><span class="gk23">2023入口 AC 24位</span><br><b>特控≈68%</b>（物理70%）<br><span class="src">600分人数 105人｜最高663</span></td><td>十二年一贯66班<br>在校约1300人</td><td>≈8.7:1<span class="dot-warn"></span></td><td>4大餐厅<br>A级</td><td>4人间<br>上下铺<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2026.6李震宇任校长（与本部一体化管理）；书记罗诚</td></tr>
+    <tr><td>28</td><td><b>广东实验中学深圳学校</b></td><td><span class="badge-gov">市属</span></td><td>565</td><td>570</td><td>7.03万㎡</td><td><span class="gk23">2023入口 AC 21位</span><br><b>600分人数 70人</b>（率10.4%）<br><span class="src">校方未发详版喜报</span></td><td>十二年一贯96班<br>高中学位2100</td><td>未公开</td><td>智慧餐厅<br>A级未公开</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2026.7刘立雄任党总支书记、执行校长（原省实本部，化学正高级教师）</td></tr>
+    <tr><td>30</td><td><b>深北莫附中</b></td><td><span class="badge-gov">市属</span></td><td>563</td><td>566</td><td>4万余㎡</td><td><span class="gk23">2023入口 AC 30位</span><br><b>特控75%｜本科98%</b><br><span class="src">首届｜物理特控82%、历史40%｜英才班610+</span></td><td>36班1800人规模<br>在校1890人</td><td>≈11.7:1</td><td>自营千人饭堂<br>A级未公开</td><td>4人间<br>上下铺<br><span class="src">独立卫浴</span></td><td>无变动（校长朱全民、党支部书记焦玉萍）</td></tr>
+    <tr><td>32</td><td><b>华中师大龙岗附中</b></td><td><span class="badge-qu">区属</span></td><td>561</td><td>562</td><td>10.3万㎡</td><td><span class="gk23">2023入口 AC 25位</span><br><b>特控≈63%</b><br><span class="src">600分人数 111人｜最高674（区物理第一）</span></td><td>61班 / 3050人</td><td>≈11.5:1</td><td>两层餐厅+特色餐厅<br>市A级</td><td>6人间<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2025年闫斌任党委书记、殷希群任校长（2025.10党委换届确认）</td></tr>
+    <tr><td>36</td><td><b>龙岗区实验高级中学</b><br><span class="src">（龙实高，原平湖中学高中部）</span></td><td><span class="badge-qu">区属</span></td><td>559</td><td>560</td><td>6.22万㎡</td><td><span class="gk23">2023入口 AC 45位</span><br><b>特控≈41%｜本科96%</b><br><span class="src">600分以上人数增长78%</span></td><td>78班(54初中+24高中)<br>全校3700人</td><td>未公开<span class="dot-warn"></span></td><td>星级食堂<br>档口未公开</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>无变动（党总支书记谢瑞、执行校长高健；行政负责人姚亮）</td></tr>
+    <tr><td>41</td><td><b>深圳市高级中学创新高中</b><br><span class="src">（深高高中园四校之一 · 师资最优）</span></td><td><span class="badge-gov">市属</span></td><td>557</td><td>558</td><td>园区约20万㎡<br><span class="src">162班·8100学位</span></td><td><span class="gk23">2023入口 AC 35位</span><br><b>特控率超50%｜本科率97%</b><br><span class="src">600分人数 48人｜物理最高646、历史最高614</span></td><td>2026招880人<br><span class="src">住宿800＋走读80；D类202</span></td><td>园区统一师资<br><span class="src">深高集团派驻</span></td><td>园区3食堂互通<br>刷脸选餐·容5000人</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>总校长郭峰；创新高中执行校长邹翔</td></tr>
+    <tr><td>48</td><td><b>深圳市高级中学理慧高中</b><br><span class="src">（深高高中园四校之一 · 偏理科）</span></td><td><span class="badge-gov">市属</span></td><td>550</td><td>550</td><td>园区约20万㎡<br><span class="src">162班·8100学位</span></td><td><span class="gk23">2023入口 AC 44位</span><br><b>特控率超36%｜本科率93%</b><br><span class="src">600分人数 29人｜物理最高644、历史最高613</span></td><td>2026招990人<br><span class="src">住宿900＋走读90；D类229</span></td><td>园区统一师资<br><span class="src">深高集团派驻</span></td><td>园区3食堂互通<br>刷脸选餐·容5000人</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>总校长郭峰；理慧高中执行校长钟早鸣</td></tr>
+    <tr><td>51</td><td><b>深圳市高级中学有为高中</b><br><span class="src">（深高高中园四校之一 · 偏理工科创）</span></td><td><span class="badge-gov">市属</span></td><td>546</td><td>546</td><td>园区约20万㎡<br><span class="src">162班·8100学位</span></td><td><span class="gk23">2023入口 AC 58位</span><br><b>特控率超15%｜本科率72%</b><br><span class="src">600分人数 超10人｜物理最高615、历史最高602</span></td><td>2026招550人<br><span class="src">住宿500＋走读50；D类130</span></td><td>园区统一师资<br><span class="src">深高集团派驻</span></td><td>园区3食堂互通<br>刷脸选餐·容5000人</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>总校长郭峰；有为高中执行校长李易</td></tr>
+    <tr><td>54</td><td><b>深圳市第三高级中学</b><br><span class="src">（国内高考班）</span></td><td><span class="badge-gov">市属</span></td><td>544</td><td>540</td><td>高中部10.07万㎡</td><td><span class="gk23">2023入口 AC 46位</span><br><b>纯文化特控30.2%</b><br><span class="src">本科93%｜600分人数 16人｜最高645</span></td><td>高中部60班</td><td>≈1:13<span class="dot-warn"></span></td><td>国家A级<br>省示范食堂</td><td>5-6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td>无变动（校长宾华在任，2020.12起）</td></tr>
+    <tr><td>56</td><td><b>平冈中学</b></td><td><span class="badge-qu">区属</span></td><td>540</td><td>546</td><td>约6万㎡</td><td><span class="gk23">2023入口 AC 53位</span><br><b>未公布</b><br><span class="src">校方称突破"三九"、创历史新高</span></td><td>60班 / 2970人</td><td>未公开<br><span class="src">教职工近430人</span></td><td>1食堂3层<br>省示范+A级</td><td>含走读；4-6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2026.3洪泽猛任校长（原副校长）；党委书记彭小朋</td></tr>
+    <tr><td>61</td><td><b>深圳市高级中学文博高中</b><br><span class="src">（深高高中园四校之一 · 偏文科）</span></td><td><span class="badge-gov">市属</span></td><td>537</td><td>539</td><td>园区约20万㎡<br><span class="src">162班·8100学位</span></td><td><span class="gk23">2023入口 AC 51位</span><br><b>特控率超27%｜本科率90%</b><br><span class="src">600分人数 超17人｜物理最高627、历史最高593</span></td><td>2026招1100人<br><span class="src">住宿1000＋走读100；D类265</span></td><td>园区统一师资<br><span class="src">深高集团派驻</span></td><td>园区3食堂互通<br>刷脸选餐·容5000人</td><td>4人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>总校长郭峰；文博高中执行校长孙立志（2025.7到任）</td></tr>
+    <tr><td>82</td><td><b>深圳启元中学</b><span class="badge-new">🆕首届</span><br><span class="src">（市二十九高 · 2026借址办学）</span></td><td><span class="badge-gov">市属</span></td><td>510</td><td>529</td><td>永久校区在建<br><span class="src">36班1800学位</span></td><td><span class="gk23">2023入口 AC 新建校</span><br><b>首届招生，暂无高考数据</b><br><span class="src">2026首届招660人（AC548＋D112）</span></td><td>2026招660人<br><span class="src">住宿600＋走读60</span></td><td>待公开<br><span class="src">网传深二外托管</span></td><td>借址期未公开<br><span class="src">2027迁入永久校区</span></td><td>4-6人间<br>上下铺·上床下桌<br><span class="src">独立卫浴</span></td><td>2026.9首届招生；筹备组组长林良展（深二外副校长，正高级、特级教师）</td></tr>
+    <tr><td>83</td><td><b>横岗高级中学</b></td><td><span class="badge-qu">区属</span></td><td>510</td><td>525</td><td>约6万㎡</td><td><span class="gk23">2023入口 AC 79位</span><br><b>本科80.1%</b>（纯文化74.9%）<br><span class="src">特控14.48%｜艺体本科100%</span></td><td>约2500人<br><span class="src">精确数未公开</span></td><td>≈11.7:1<span class="dot-warn"></span></td><td>2食堂<br>深圳"双A"</td><td>8人间<br>上下铺<br><span class="src">独立+部分公共</span></td><td><span class="dot-new"></span>2026.3马建明任校长（原副校长）；党委书记毛展煜（2025.6转任）</td></tr>
+    <tr><td>88</td><td><b>平湖外国语学校</b></td><td><span class="badge-qu">区属</span></td><td>506</td><td>524</td><td>3.8万㎡<span class="dot-warn"></span></td><td><span class="gk23">2023入口 AC 81位</span><br><b>本科 82%</b><br><span class="src">2026届含艺体｜2023 为 66%</span></td><td>十二年一贯54班<br>全校2800人</td><td>未公开</td><td>1食堂自营<br>A级未核实</td><td>4-8人间<br>上下铺·上床下桌<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>陈旭东任党总支书记；校长胡云东</td></tr>
+    <tr><td>89</td><td><b>龙岗区第二高级中学</b><br><span class="src">（原布吉高级中学，2025.9更名）</span></td><td><span class="badge-qu">区属</span></td><td>504</td><td>522</td><td>5.9-6.05万㎡<span class="dot-warn"></span></td><td><span class="gk23">2023入口 AC 80位</span><br><b>未公布</b><br><span class="src">2024：特控72人、本科602人（70.8%）</span></td><td>60班 / 3050人</td><td>≈12.1:1</td><td>A级食堂<br>每周70+菜品</td><td>4-10人间<br>上下铺<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>2026.3刘俊杰任校长（原副校长）；党委书记李勇</td></tr>
+    <tr><td>97</td><td><b>布吉中学</b></td><td><span class="badge-qu">区属</span></td><td>492</td><td>515</td><td>4.65万㎡</td><td><span class="gk23">2023入口 AC 88位</span><br><b>未公布</b><br><span class="src">家长流传本科≈56%｜表演班98%、日语班85%</span></td><td>完全中学66-68班<br>高中24班</td><td>≈1:10-12<span class="dot-warn"></span></td><td>1食堂<br>深圳首批A级</td><td><b style="color:var(--red)">无宿舍·全走读</b></td><td><span class="dot-new"></span>蔡金海任党委书记、李秀珍任校长</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn" style="margin-top:10px">📌 <b>重要更名提醒：</b>原「布吉高级中学」已于 <b>2025年9月正式更名</b>为「深圳市龙岗区第二高级中学」。网上大量标注"布吉中学宿舍条件"的内容，实为布吉高级（现龙岗二高）的数据，两所是不同学校，查资料时务必区分。</div>
+</section>
+
+<!-- ===================== 18校档案 ===================== -->
+<section id="schools">
+  <h2 class="sec">二、18 校逐所档案（点开卡片查看）</h2>
+  <p class="secnote">每张卡片含：基本盘 / 领导班子（人事变动高亮）/ 食堂 / 宿舍 / 师资与师生比 / 2026 高考 / 特色与近一年动态。师生比 = 在校学生 ÷ 专任教师（专任教师未公开的用教职工总数或推算值）。</p>
+
+  <div class="chips">
+    <button class="chip on" onclick="f('all',this)">全部 18 所</button>
+    <button class="chip" onclick="f('qu',this)">区属 8 所</button>
+    <button class="chip" onclick="f('gov',this)">市属（龙岗校址）10 所</button>
+  </div>
+
+  <!-- 0 科高（十大 · 专题） -->
+  <details class="card s-gov">
+    <summary><span class="nm">深圳科学高中（科高）</span><span class="badge-new">⭐专题</span><span class="meta">市属 · 2026排位11 · AC 579</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区坂田街道（环城东路1号／龙颈坳路128号），地铁5号线<b>杨美站</b>C出口步行10-15分钟</p>
+          <p class="kv"><b>占地：</b>12万余㎡（坂田校本部）</p>
+          <p class="kv"><b>规模：</b>校本部＋<b>龙岗分校</b>（坪地，2021.9开校，7.8万㎡）双校区；2026年校本部招<b>1177人</b>（住宿1100＋走读77）</p>
+          <p class="kv"><b>沿革：</b>2012年9月1日开校，<b>深圳市教育局直属公办全寄宿制高中</b>；全国第一所以"科学"命名的高中</p>
+        </div>
+        <div class="blk"><h4>领导班子（无变动）</h4>
+          <p class="kv">2026.6李震宇任校长（原深圳实验学校高中园总校长）；书记罗诚</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>规模：</b>食堂近5000㎡，<b>中餐、西餐、友谊餐、艺术餐4大餐厅</b>，早中晚＋夜宵全天<b>超100种菜品</b></p>
+          <p class="kv"><b>招牌：</b>煲仔饭（腊味/窝蛋牛肉/排骨，排队王）、"土豪餐"鸡扒牛扒牛仔骨约20元、甜品窗口</p>
+          <p class="kv"><b>管理：</b><b>2017年即获深圳市食品安全A级食堂</b>（校园食堂标杆）；校领导陪餐制、校长每日巡查、三楼可提前一天点炒菜、<b>禁外卖</b>；三个年级错峰10分钟</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b><b>6人间、上下铺铁架床</b>（高一高二6人、高三4人）；床具、储物柜、教室实木课桌椅已全部更换</p>
+          <p class="kv"><b>配置：</b>每间<b>独立卫生间＋冲凉房</b>、空调、24小时热水；<b>宿舍配齐洗衣机</b>、每层楼配备电吹风</p>
+          <p class="kv"><b>管理：</b><b>全寄宿</b>；迟到早退与违纪累计到一定次数<b>停宿</b>（纪律偏严）</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">来自"985/211"重点高校的<b>硕士占比70%以上</b>，另有一批省市级名师</p>
+          <p class="kv">设物理、化学、生物<b>3个博士创新工作站</b>；数理化生与信息学<b>5支竞赛教练团队</b></p>
+          <p class="kv dim">专任教师总数未公开 → 师生比无法精确计算</p>
+        </div>
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>600分以上 413人（600分率39.5%）｜综合特控率90.27%</b></p>
+          <p class="kv"><b>尖刀班</b>平均分640；<b>荣誉班</b>特控率100%；实验班特控率最高93.62%、近70%的实验班超85%</p>
+          <p class="kv">物理类尖子：681（省322名）、679（省410名）、676（省549名）；历史类：648（省119名）、637（省298名）</p>
+          <p class="kv dim">历年600分人数：2024年296人 → 2025年349人 → 2026年413人（连年上台阶）</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 班型：<b>尖刀班 / 荣誉班 / 实验班 / 平行班</b>，按中考成绩＋签约分班</p>
+          <p class="kv">· <b>科创特色</b>：科创中心统筹，创客实践基地超2000㎡，22个科技创新社团；2025年牵头成立全国首个<b>"科学高中联盟"</b>（18所科学高中）</p>
+          <p class="kv">· 2025年三大运动主题公园启用，形成"一场一馆三园"布局（400米田径场、体育馆、篮球/排羽/足球公园）</p>
+          <p class="kv">· 2025年深圳市高中增值性评价：<b>科高龙岗分校全市第1、本部全市第3</b>（校方口径）</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：专任教师总数、住宿费标准、2026级新高一班型安排未公开。</div>
+    </div>
+  </details>
+
+  <!-- 1 龙城 -->
+  <details class="card s-qu">
+    <summary><span class="nm">龙城高级中学</span><span class="badge-new">🔥重点</span><span class="meta">区属 · 2026排位13 · AC 576</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区中心城黄阁路154号（16号线愉园站/黄阁坑站）</p>
+          <p class="kv"><b>占地：</b>15.87万㎡，深圳市单体面积最大的高中</p>
+          <p class="kv"><b>规模：</b>60个班，在校学生3036人；广东省首批国家级示范性高中</p>
+          <p class="kv"><b>沿革：</b>1995年创办（原龙城中学），2004年高中部独立，2017年成立龙高教育集团（现为"一本部十二校区"、深圳最大基础教育集团之一）</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2026.3 ⚠️</b> 张小妮（原副校长，44岁，物理高级教师，市级名师）经龙岗区任命出任<b>校长</b>；姚亮（深中奥数金牌教练出身，曾培养IMO金牌得主）专任<b>党委书记</b>，落实书记校长分设。</div>
+          <p class="kv">2026.3张小妮任校长（原副校长，物理高级教师）；党委书记姚亮</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>2个（品园 + 味园茶餐厅），均为广东省A级餐厅，可容纳3500人</p>
+          <p class="kv"><b>特色：</b>品园自选餐/面食/小吃，味园西餐/点心/饮品；每周更新菜品、支持线上订餐；另有学生服务中心2个+时光广场奶茶店</p>
+          <p class="kv"><b>餐费：</b>人均约13-18元/餐 <span class="dot-warn"></span>（自媒体口径）</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>5栋花园式公寓，<b>6人间</b>，全实木家具、独立阳台、空调、直饮水机</p>
+          <p class="kv"><b>洗浴：</b>每间宿舍<b>2-3个独立卫浴</b>；太阳能热水供应</p>
+          <p class="kv"><b>洗衣：</b>每层设<b>洗衣房</b>（无独立洗衣机）</p>
+          <p class="kv"><b>熄灯：</b>高一高二22:50、<b>高三23:00</b>（宿舍关门：高一高二22:30 / 高三22:50）；宿管24小时值班、每小时巡查</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv"><b>专任教师 288 人</b> ÷ 在校 3036 人 → <b>师生比 ≈ 10.5 : 1</b></p>
+          <p class="kv">正高级4人、特级7人、高级126人；国际金牌教练2人、奥赛金牌教练5人、竞赛教练22人；硕博/双学士120人</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>特控率约87.6%</b>（物理类88%）；600分以上300余人，600分率约31%</p>
+          <p class="kv">物理类<b>7个火箭班特控率100%</b>；火箭班均分620+、前50名均分640+；竞赛班均分近640</p>
+          <p class="kv">国际融合班29人全部获QS前35录取</p>
+        </div>
+        <div class="blk"><h4>近一年动态</h4>
+          <p class="kv">· 2025.9.21 建校30周年，区委书记出席，启动"高中-高校-高新企业"合作</p>
+          <p class="kv">· 2026暑假 实验室装修（约96.9万）+宿舍接待区升级</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：建筑面积两口径（11.7万 vs 7.9万㎡）待核；高二高三各年级班数、2026级新高一班型未公布；住宿率、热水时段未公开。</div>
+    </div>
+  </details>
+
+  <!-- 2 科高龙岗 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深圳科学高中龙岗分校</span><span class="meta">市属 · 2026排位24 · AC 567</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区坪地街道龙岗大道惠岭二路32号（毗邻国际低碳城）</p>
+          <p class="kv"><b>占地：</b>使用面积7.8万余㎡（项目总占地约17.5万㎡，含14.2万㎡足球训练区）</p>
+          <p class="kv"><b>规模：</b>十二年一贯制66班、3300学位；2021年开办；与科高本部同一法人、一体化管理（"五统一"）</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2026.6 ⚠️</b> <b>李震宇</b>（原深圳实验学校高中园联合党委副书记、总校长）出任科学高中<b>校长</b>，覆盖龙岗分校；原校长吴昊调任二外校长。</div>
+          <p class="kv">2026.6李震宇任校长（与本部一体化管理）；书记罗诚</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>4大餐厅（中餐/西餐/友谊/艺术），自办自营不盈利，A级食堂</p>
+          <p class="kv"><b>特色：</b>早中晚+夜宵全天候、100+菜品；家长膳食委员会+教师膳食委员会+第三方三位一体监管；进口超声波洗碗机；校领导陪餐</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>2栋（18层/16层）每栋6部电梯（可直达食堂），<b>4人间上下铺</b></p>
+          <p class="kv"><b>洗浴：</b>独立卫生间+冲凉房（双卫浴）、独立阳台、4个洗漱台、空气能24小时热水</p>
+          <p class="kv"><b>洗衣：</b>楼层洗衣机+电吹风全覆盖（2024年新装）</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">教职工150余人（高中专职教师近100人）；在校约1308人（2025.2口径⚠️）</p>
+          <p class="kv"><b>师生比 ≈ 8.7 : 1</b>（含小初高，推算值）</p>
+          <p class="kv">正高3+、特级2+；硕博占比超70%，教师平均年龄仅31.6岁</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>特控率约68%</b>（物理类70%）；600分以上105人，600分率20%</p>
+          <p class="kv">物理类最高663；尖刀班均分624</p>
+          <p class="kv">2024首届特控率65%</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 科创+足球（拜仁深圳足球学校）双特色；牵头全国首个"科学高中联盟"</p>
+          <p class="kv">· 小学部2026年缩招（5班→2班）</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：食堂档口数、餐费、住宿率未公开；高中部单独在校生数未公开。</div>
+    </div>
+  </details>
+
+  <!-- 3 省实深圳 -->
+  <details class="card s-gov">
+    <summary><span class="nm">广东实验中学深圳学校</span><span class="meta">市属 · 2026排位28 · AC 565</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区坂田街道岗头社区象塘路63号（坂雪岗科技城，毗邻华为总部）</p>
+          <p class="kv"><b>占地：</b>7.03万㎡，建筑面积12.65万㎡</p>
+          <p class="kv"><b>规模：</b>十二年一贯制96班、4620学位（高中2100个）；2021年开办，市教育局直属、广东实验中学全面管理</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2026.7 ⚠️</b> <b>刘立雄</b>（华中师大化学教育硕士，高中化学正高级教师，两届广东省名师工作室主持人，原省实课程与教师发展中心副主任）任<b>党总支书记、执行校长</b>；创校执行校长张培军卸任（去向未公开）。</div>
+        <p class="kv">2026.7刘立雄任党总支书记、执行校长（原省实本部，化学正高级教师）</p></div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>统称"智慧餐厅"（数量/档口未公开），A级认定未公开</p>
+          <p class="kv"><b>特色：</b>全木桌椅现代风，菜式丰富搭配科学，<b>晚间供应宵夜</b></p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>公寓呈"大鹏展翅"状男女分两翼，<b>4人间、上床下桌</b></p>
+          <p class="kv"><b>洗浴：</b>独立浴室+独立洗手间、干湿分离，独立阳台，24小时热水，空调+电扇</p>
+          <p class="kv"><b>洗衣：</b>男女<b>各配1个洗衣房</b>；每层电吹风+24小时直饮水</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">专任教师225人（高中部155人，副高以上占32.9%）；正高4人（高中3人）、省特级4人</p>
+          <p class="kv">在校生总数未公开 → 师生比无法计算</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">600分以上70人，600分率约10.4%</p>
+          <p class="kv">校方未发布详版喜报，特控率/本科率整体数据暂缺</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 院士文化为主线（围绕省实7位院士建主题园）；班型：南山班（钟南山科学人才培养班）/创新班/博雅班</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：在校生数、师生比、食堂档口/餐费/A级、住宿率均未公开；张培军去向未公开。</div>
+    </div>
+  </details>
+
+  <!-- 4 深北莫 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深北莫附中（深圳市第三十三高级中学）</span><span class="meta">市属 · 2026排位30 · AC 563</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区园山街道广达路53号（近横岗地铁站）</p>
+          <p class="kv"><b>占地：</b>逾4万㎡，建筑面积7万㎡</p>
+          <p class="kv"><b>规模：</b>36班1800人建设规模；在校<b>1890人、37个班</b>；2023年借址大学开办，2025年4月搬入独立校区</p>
+        </div>
+        <div class="blk"><h4>领导班子（无变动）</h4>
+          <p class="kv">无变动（校长朱全民、党支部书记焦玉萍）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>自营"千人饭堂"，A级认定未公开</p>
+          <p class="kv"><b>特色：</b>全国菜色自选餐+套餐/盖浇饭/麻辣烫/汤粉面/肠粉；<b>菜品由学生投票推荐</b>；"数智食堂一体机"留言有回复；晚自习课间供宵夜</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>男女各1栋13层公寓共450+间，按大学研究生公寓标准建设、刷卡进门；<b>4人间上下铺</b>，每人4个柜子</p>
+          <p class="kv"><b>洗浴：</b>双洗漱台+<b>双淋浴间</b>（两漱两浴），独立阳台，空调</p>
+          <p class="kv"><b>洗衣：</b>每层配<b>洗衣房</b>+电话+饮水机</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">教职员工162人（含大学选派名师7人）÷ 在校1890人 → <b>师生比 ≈ 11.7 : 1</b></p>
+          <p class="kv">正高5人、特级7人、高级34人；国际奥赛金牌教练2人、万人计划名师1人、博士4人</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">首届高考 · <b>全校特控率75%</b>（物理类82%、历史类40%）</p>
+          <p class="kv">本科率98%（物理类98.7%、历史类97.6%）</p>
+          <p class="kv">英才班均分超610（600分率100%）；物理类600分率29%</p>
+          <p class="kv">历史类最高621分（全省959名）</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· "一体两翼"：拔尖创新人才高校高中一体化培养（双导师制、大学实验室搬进校园）+ 中英俄三语（英俄双外语）</p>
+          <p class="kv">· 五科奥赛齐上阵：信息学/生物/数学已有5人全国联赛一等奖</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：食堂档口/餐费、住宿率、专任教师精确数未公开；2026高考无官方详版。</div>
+    </div>
+  </details>
+
+  <!-- 5 华附龙岗 -->
+  <details class="card s-qu">
+    <summary><span class="nm">华中师范大学龙岗附属中学</span><span class="meta">区属 · 2026排位32 · AC 561</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区大运新城飞扬路99号</p>
+          <p class="kv"><b>占地：</b>10.3万㎡，建筑面积约6.4万㎡<span class="dot-warn"></span></p>
+          <p class="kv"><b>规模：</b>61个班、3050人；2013年创办，龙岗区政府与华中师大合作的全寄宿公办高中</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2025.6 ⚠️</b> <b>闫斌</b>（华东师大化学系，平冈任教20年，历任龙高副校长、龙城初中校长、龙高集团常务副校长，原布吉高级中学党委书记）调任<b>党委书记</b>，与龙岗二高形成"干部对流"。</div>
+          <p class="kv">2025年闫斌任党委书记、殷希群任校长（2025.10党委换届确认）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>两层学生餐厅（容3000人）+ 2025-2026年<b>新建特色餐厅</b>；深圳市A级食堂</p>
+          <p class="kv"><b>特色：</b>每天四餐（含夜宵），粤/川/北方菜系+营养定制餐；值日校长陪餐、家长义工进食堂</p>
+          <p class="kv"><b>餐费：</b>人均约15-20元/餐 <span class="dot-warn"></span></p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>8栋宿舍楼约3000床位，<b>6人间</b>为主，全寄宿</p>
+          <p class="kv"><b>洗浴：</b>独立卫浴+独立阳台；24小时热水、<b>水电免费</b>、空调、电梯</p>
+          <p class="kv"><b>洗衣：</b>每层洗衣房+吹风机</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">专任教师253人（旧口径）/266人（2026第三方口径<span class="dot-warn"></span>）÷ 3050人 → <b>师生比 ≈ 11.5 : 1</b></p>
+          <p class="kv">正高5人、特级7人；硕博占比近60%；名师工作室28-30个</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>特控率63%</b>（文化类63.01%）；600分以上111人，600分率约12.7%</p>
+          <p class="kv">最高674分——<b>龙岗区物理类第一</b></p>
+          <p class="kv">强基班均分621-630</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 与华师一附中结成"卓越联盟"，名师常驻；班型：强基/英才班—实验班—超越班三层（强基班20人/班、一生一策+高校导师）</p>
+          <p class="kv">· 2018年起连续获深圳市高考"卓越奖"；2026.9华附（集团）崇雅学校揭牌（第8所成员校）</p>
+          <p class="kv">· 近一年新建特色餐厅、AI实验室、风雨篮球棚，宿舍完成改造</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：建筑面积待官方确认；档口数、专任教师口径（253 vs 266）需核实。</div>
+    </div>
+  </details>
+
+  <!-- 6 龙实高 -->
+  <details class="card s-qu">
+    <summary><span class="nm">龙岗区实验高级中学（龙实高）</span><span class="meta">区属 · 2026排位36 · AC 559</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区平湖街道凤凰大道297号</p>
+          <p class="kv"><b>占地：</b>6.22万㎡，建筑面积10.54万㎡</p>
+          <p class="kv"><b>规模：</b>78个班（54初中+24高中）、全校3700人；前身1956年平湖中学，<b>2022年开办高中部</b>，2023年4月加入龙城高级中学（教育集团），龙岗区重点培育的三所"卓越高中"之一</p>
+          <p class="kv"><b>硬件：</b>400米运动场、50米室内恒温泳池、9个室内篮球场</p>
+        </div>
+        <div class="blk"><h4>领导班子（无公开变动）</h4>
+          <p class="kv">无变动（党总支书记谢瑞、执行校长高健；行政负责人姚亮）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量/档口：</b>未公开（官方称"星级餐厅"）</p>
+          <p class="kv"><b>特色：</b>四星级厨师团队主理+营养师配餐；人脸识别自动扣费减少排队</p>
+          <p class="kv">A级认定：<span class="dot-warn"></span> 未查到权威公示</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b><b>4人间、上床下桌</b>（12年级一贯设计）</p>
+          <p class="kv"><b>洗浴：</b>每间<b>2个独立卫浴</b>（双独卫）+阳台；24小时热水、空调、电梯</p>
+          <p class="kv"><b>洗衣：</b>每层配洗衣房；住宿费450元/学期（市统一定价）</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">教职工近400人（含初中部）；正高4人、特级1人、高级49人；高三把关教师占比近50%；青年教师硕博为主（复旦/港中大/中科大/哈工大等）</p>
+          <p class="kv">专任教师数未公开 → 师生比无法精确计算（高中部按24班推算约1:11-13<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>特控率41%、本科率96%</b></p>
+          <p class="kv">600分以上人数增长78%</p>
+          <p class="kv">火箭班全员超特控线47分</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· "理科见长、人文厚重"科创高中；与科大讯飞（深圳首家签约）、中科先进院、深北莫合作"科创贯通培养"；"六会课程"（游泳/急救/书法等）</p>
+          <p class="kv">· 中招排位三连涨：2022年第47名→2024年第39名→<b>2026年第36名</b></p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：食堂数量/档口/餐费、A级认定、专任教师数、高中部在校生数均未公开；2025首届高考两口径冲突（91%/28% vs 80%/15%）。</div>
+    </div>
+  </details>
+
+  <!-- 深高高中园四校（合并） -->
+  <details class="card s-gov">
+    <summary><span class="nm">深高高中园四校（创新 · 理慧 · 有为 · 文博）</span><span class="badge-new">🏫一园四校</span><span class="meta">市属 · 2026排位41/48/51/61 · 共招3520人</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="blk" style="margin-bottom:12px"><h4>园区基本盘（四校共用）</h4>
+        <p class="kv"><b>地址：</b>龙岗区坪地街道坪西社区荟英路1号；距地铁3号线<b>低碳城站</b>直线1.3公里，园区配<b>150余条公交专线</b></p>
+        <p class="kv"><b>规模：</b>占地约20万㎡、建筑面积30万㎡（总投资24.2亿元），内设<b>四所寄宿制高中、共162个教学班、8100个学位</b>；2022年9月首招，被称为"<b>深圳最美森林高中</b>"</p>
+        <p class="kv"><b>属性：</b>深圳市教育局直属，由<b>深圳市高级中学（集团）</b>承办管理，"紫堡新府"视觉体系；高中园<b>总校长郭峰</b>（深高高中园联合党委副书记）</p>
+        <p class="kv"><b>设施：</b>400米田径场、体育馆、<b>游泳馆</b>、图书馆、容1000人演艺中心；建筑以和创楼（高端创客实验室）为核心</p>
+      </div>
+      <div class="grid2">
+        <div class="blk"><h4>创新高中｜排位41 · AC 557 / D 558</h4>
+          <p class="kv"><b>2026高考：特控率超50%、本科率97%，600分人数 48人</b>（四校唯一特控过半）</p>
+          <p class="kv">物理类最高646、历史类最高614；2026招880人（住宿800＋走读80，D类202）</p>
+          <p class="kv">班型：<b>未来班</b>（深高核心师资及省市名师培养）／卓越班／实验班／乐学班；共54个教学班，<b>拥有四校中最优质教师资源</b></p>
+        </div>
+        <div class="blk"><h4>理慧高中｜排位48 · AC 550 / D 550</h4>
+          <p class="kv"><b>2026高考：特控率超36%、本科率93%，600分人数 29人</b></p>
+          <p class="kv">物理类最高644、历史类最高613；2026招990人（住宿900＋走读90，D类229）</p>
+          <p class="kv">培养方向<b>偏理科</b>（科学素养＋技术素养）；班型：卓越班／实验班／乐学班</p>
+        </div>
+        <div class="blk"><h4>有为高中｜排位51 · AC 546 / D 546</h4>
+          <p class="kv"><b>2026高考：特控率超15%、本科率72%，600分人数 超10人</b></p>
+          <p class="kv">物理类最高615、历史类最高602；2026招550人（住宿500＋走读50，D类130），<b>四校中体量最小</b></p>
+          <p class="kv">卓越工程人才培养体系，方向<b>偏理工、科创</b>；班型：卓越班／实验班／乐学班</p>
+        </div>
+        <div class="blk"><h4>文博高中｜排位61 · AC 537 / D 539</h4>
+          <p class="kv"><b>2026高考：特控率超27%、本科率90%，600分人数 超17人</b></p>
+          <p class="kv">物理类最高627、历史类最高593；2026招1100人（住宿1000＋走读100，D类265），<b>四校中体量最大</b></p>
+          <p class="kv">文明先导人才培养，方向<b>偏文科</b>（文哲底蕴＋全球思维）；班型：卓越班／实验班／乐学班</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚（四校互通）</h4>
+          <p class="kv">园区<b>3个学生食堂均可跨校用餐</b>，容5000人同餐；自营＋第三方食安监管</p>
+          <p class="kv">自选餐＋粉面档＋套餐＋煲仔饭＋夜宵；招牌：牛腩粉、猪杂粉、热干面、麻辣烫、螺蛳粉、广式蒸点</p>
+          <p class="kv">刷脸付款，<b>家长可在智慧系统后台查看每日菜单和孩子的饮食消费</b>；创新餐厅薄荷绿、理慧餐厅珊瑚红</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️（四校条件相同）</h4>
+          <p class="kv"><b>4人间、上床下桌</b>（写字台／书柜／衣柜／睡床一体），<b>双套独立卫浴＋风景小阳台</b>、空调、洗衣房</p>
+          <p class="kv">以班级为单位随机分配；提供<b>校服洗衣服务</b>；身高特高学生有2.4米加长床位，身体不便可申请下铺</p>
+          <p class="kv dim">四校仅"办学方向与班型"不同，食宿、运动、艺术等公共资源全部共享</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：四校各自专任教师数、住宿费标准、园内四校宿舍楼分配规则未公开；高考数据为校方/网传口径。</div>
+    </div>
+  </details>
+
+  <!-- 7 三高 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深圳市第三高级中学（国内高考班）</span><span class="meta">市属 · 2026排位54 · AC 544</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>高中部龙岗区中心城如意路500号（背靠龙城公园、前接大运中心）</p>
+          <p class="kv"><b>占地：</b>高中部10.07万㎡，建筑面积8.82万㎡</p>
+          <p class="kv"><b>规模：</b>一校两部90班约4500人，高中部60班；1996年创办，省一级+首批省国家级示范性高中</p>
+          <p class="kv dim">⚠️ 国内高考班与国际部（学费5万/学期起）分列校园东西两侧，报志愿别混淆。</p>
+        </div>
+        <div class="blk"><h4>领导班子（无变动）</h4>
+          <p class="kv">无变动（校长宾华在任，2020.12起）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>等级：</b><b>国家A级食堂</b> + 广东省食品安全示范学校食堂 + 省餐饮服务食品安全示范单位 + ISO22000认证</p>
+          <p class="kv"><b>规模：</b>可容3000+人同时用餐；明厨亮灶+第三方机构每餐检验</p>
+          <p class="kv"><b>餐费：</b>2荤1素约15元内（2022口径<span class="dot-warn"></span>），家长可手机充值查消费</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4><p class="kv">房型：5-6人间、上下铺（2栋5层独立宿舍楼、约3000床位）；洗浴：每间独立卫生间，部分楼层另设公共浴室（已翻修）；其他：冷热水冲凉房、空调＋电扇、免费固定电话、储物柜、24小时直饮水；校内洗衣房，宿舍水电费全免</p>
+          <p class="kv"><b>配置：</b>冷热水冲凉房、空调+电扇、免费固定座机、储物柜、24小时温热直饮水</p>
+          <p class="kv"><b>洗衣：</b>校内洗衣房（两种洗衣模式）；宿舍水电费全免</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">高中部专任教师210人（2026招生问答口径）；正高5人、特级7人、高级126人、骨干65人</p>
+          <p class="kv"><b>师生比 ≈ 1 : 13</b>（推算值<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>纯文化特控率30.2%、纯文化本科率93%</b></p>
+          <p class="kv">600分以上16人（600分率约2.6%）；最高645分</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· "低进优出"标杆；班型：鹏程班（特优）/重点班/平行班，按成绩动态调整</p>
+          <p class="kv">· 连续18年市高中教育教学先进单位、连续获市高考"卓越奖"；2026年新开攀岩墙、开设近40门选修课+日语课程</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：食堂数量/档口、最新餐费、高中部在校生精确数未公开。</div>
+    </div>
+  </details>
+
+  <!-- 8 平冈 -->
+  <details class="card s-qu">
+    <summary><span class="nm">平冈中学</span><span class="meta">区属 · 2026排位56 · AC 540</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区龙平东路252号（16号线龙园站/3号线双龙站）</p>
+          <p class="kv"><b>占地：</b>约6万㎡（建筑面积未公开）</p>
+          <p class="kv"><b>规模：</b>60个班、2970余人；<b>1930年创办</b>，深圳办学历史最悠久的3所中学之一，"深东文化摇篮"，2007年省国家级示范性高中</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2026.3 ⚠️</b> <b>洪泽猛</b>（原平冈副校长，管安全后勤与膳食监督，市高考先进个人、化学竞赛优秀教练）升任<b>校长</b>。</div>
+          <p class="kv">2026.3洪泽猛任校长（原副校长）；党委书记彭小朋</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>1个三层主食堂（学生戏称"平冈大饭店"），容3000+人错峰就餐</p>
+          <p class="kv"><b>等级：</b>第一批广东省餐饮服务食品安全示范单位 + A级认定，明厨亮灶</p>
+          <p class="kv"><b>特色：</b>40余道特色菜品（煲仔饭/咖喱鱼丸/紫苏焖鸭…）、<b>深夜食堂夜宵</b>、支持提前订餐</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4><p class="kv">房型：4人间为主，另有6-8人间、上下铺；洗浴：每间独立卫生间，太阳能＋电辅热水，走廊配吹风机、男女生分设吹发间；其他：部分楼栋为实木床＋书桌连柜，男女生分区洗衣房；走读生提供午休床位。2026.4校园品质提升工程招标（约2.79亿元，2028年竣工）</p>
+          <p class="kv"><b>洗浴：</b>每间<b>独立卫生间</b>；太阳能+电辅热水；走廊电吹风、男女独立吹发间</p>
+          <p class="kv"><b>洗衣：</b>男女生分区<b>大型洗衣房</b>；走读生提供午休床位</p>
+          <p class="kv dim">2026.4校园品质提升工程招标（约2.79亿元，2028年竣工），宿舍食堂将升级。</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">教职工近430人；正高2人、特级2人、高级77人、硕博79人</p>
+          <p class="kv">专任教师数未公开 → 师生比无法精确计算（按教职工口径约1:6.9，仅上限参考<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">校方表述"突破'三九'目标、再创历史新高"，具体数字未公开</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 体育/美术/音乐传媒/航空航天四大特色（全国首家民航总局认证模拟飞行实验室）；精英班/奋进班/超越班分层+日语班</p>
+          <p class="kv">· 2025.12省青教赛"一校双冠"（数学、化学双省一等奖第一名）；2026年刘依雨获中科大"郭沫若奖学金"（深圳唯一）</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：建筑面积、专任教师数、食堂档口/餐费、2026高考数据均未公开。</div>
+    </div>
+  </details>
+
+  <!-- 启元中学 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深圳启元中学（市二十九高）</span><span class="badge-new">🆕2026首届</span><span class="meta">市属 · 2026排位82 · AC 510</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>现状校址：</b>2026-2027学年在<b>龙岗区宝龙街道鸿基路29号借址办学</b>（民办学校校区）</p>
+          <p class="kv"><b>永久校区：</b>龙岗区龙城街道<b>回龙埔社区盐龙大道辅道</b>（博深高速东侧）；<b>36班寄宿制高中、1800个学位</b>，2026年5月主体结构封顶，<b>2027年秋季整体迁入</b></p>
+          <p class="kv"><b>规模：</b>2026年首届招生<b>660人</b>（AC类548＋D类112；住宿600＋走读60）</p>
+          <p class="kv"><b>定位：</b>深圳市第二十九高级中学，主打<b>人工智能特色</b>办学；校园"航空母舰"造型</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">待官宣</span></h4>
+          <p class="kv">2026.9首届招生；筹备组组长林良展（深二外副校长，正高级、特级教师）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚 / 宿舍 🛏️</h4>
+          <p class="kv"><b>借址期未公开</b>：2026-2027学年借用他校（民办）校舍，食宿条件随借址校区</p>
+          <p class="kv">永久校区为<b>寄宿制高中</b>（36班1800学位），食宿硬件按新建校标准配置，具体规格待学校公布</p>
+          <p class="kv dim">※ 2026年新校信息空白属正常现象，不代表条件不好</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">新校首年师资构成未公开；市直属新校通常由所属集团派驻骨干＋全国招聘教师</p>
+          <p class="kv dim">专任教师数未公开 → 师生比无法计算</p>
+        </div>
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>首届2026级，暂无高考数据</b>（2029年首届高考）</p>
+          <p class="kv">自招方向：<b>AI科创、应用数学</b>（无二类自招）；2026自招控制线507分口径见学校简章</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· 2026年首次招生即遇"新校扎堆"年，AC线510分处于新校中下游 → <b>中等偏下分数段的捡漏机会</b></p>
+          <p class="kv">· 借址办学一年、2027迁入永久校区，<b>报考前要接受"过渡期"的现实</b></p>
+          <p class="kv">· 二期改扩建已列入市教育局可研招标（新增学位数未公布）</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：校长人选、师资构成、借址校区食宿条件、永久校区建筑面积均未公开；"深二外托管"为网传口径。</div>
+    </div>
+  </details>
+
+  <!-- 9 横岗 -->
+  <details class="card s-qu">
+    <summary><span class="nm">横岗高级中学</span><span class="meta">区属 · 2026排位83 · AC 510</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区横岗街道六约社区梧桐路28号（3号线六约站约100米）</p>
+          <p class="kv"><b>占地：</b>约6万㎡（建筑面积未公开）；2011年创办，省一级学校</p>
+          <p class="kv"><b>规模：</b>约2500人（"2700余名师生"倒推，精确数未公开<span class="dot-warn"></span>）；2026年招生856人</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2025.6 ⚠️</b> <b>毛展煜</b>（2022.2起任校长，龙岗区"创客校长"、市十佳校长）由校长转任<b>党委书记</b>；<b>2026.3 ⚠️</b> <b>马建明</b>（原副校长，1976年生，物理高级教师，曾任龙高教学处主任、龙外副校长）正式任<b>校长</b>。</div>
+        <p class="kv">2026.3马建明任校长（原副校长）；党委书记毛展煜（2025.6转任）</p></div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>2个自营学生食堂（两层，容2500+人）</p>
+          <p class="kv"><b>等级：</b>广东省校园食品安全示范食堂 + <b>深圳市"双A"级</b> + 市食品安全实操培训基地（全市仅两所高中）</p>
+          <p class="kv"><b>特色：</b>全区率先第三方监管+独立食品检测实验室；预约订餐/自助称重/刷脸支付；三餐+夜宵；餐费约8-12元/餐<span class="dot-warn"></span></p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4><p class="kv">房型：8人间为主、上下铺（部分6人间）；洗浴：一室两卫两冲凉房（新楼为独立卫浴双冲凉，老楼为分层公共卫浴）；其他：独立阳台、24小时热水、空调，每层洗衣房含烘干机；2025年床具/空调/衣柜全部换新</p>
+          <p class="kv"><b>洗浴：</b>一室两卫两冲凉房（新楼部分独卫双冲凉、老楼分层公共卫浴）；<b>24小时热水</b>、空调</p>
+          <p class="kv"><b>洗衣：</b>每层洗衣房<b>含烘干机</b>；2025年床具/空调/衣柜全部换新</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">专任教师213人（平均年龄仅35岁）；特级+正高共2人、市区学科带头人39名（2026口径）</p>
+          <p class="kv"><b>师生比 ≈ 11.7 : 1</b>（学生数为推算值<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv"><b>本科率80.1%</b>（纯文化74.9%）、<b>特控率14.48%</b>，创校史新高</p>
+          <p class="kv">16个班中10个班本科率破90%；高三14班500分率95%、均分530+</p>
+          <p class="kv">艺体类本科双上线100%：舞蹈2人录取中央民族大学（2人省综合前100），音乐类11人有望进八大音乐学院</p>
+          <p class="kv">美术1人中国传媒大学+1人中国美术学院；传媒1人北京服装学院；境外名校offer近15枚（UCL QS9、新南威尔士QS19、澳洲国立QS30）</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· "创新/基础/艺术"三大课程体系；<b>三航创新班</b>对接西北工业大学；成都七中双师直播班；AI"大规模因材施教"</p>
+          <p class="kv">· 2025年深圳唯一获评"人工智能实验校"的高中；2项AI课题获省规划重点立项</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：建筑面积、精确在校生数、宿舍房型口径（官方8人间 vs 自媒体6-8人间）待核。</div>
+    </div>
+  </details>
+
+  <!-- 10 平外 -->
+  <details class="card s-qu">
+    <summary><span class="nm">平湖外国语学校</span><span class="meta">区属 · 2026排位88 · AC 506</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区平湖街道新厦大道11号（10号线平湖站）</p>
+          <p class="kv"><b>占地：</b>3.8万㎡、建筑面积2.9万㎡<span class="dot-warn"></span>（较早口径）</p>
+          <p class="kv"><b>规模：</b>十二年一贯制54班、全校2800人（高中部约1000-1100人按招生推算）；2003年创办，省一级学校；2026年高中招生仅350人（龙岗区规模最小的高中之一）</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2025.12 ⚠️</b> 原党总支书记张伟调任龙岗区二职校校长；<b>2026年初</b> <b>陈旭东</b>（原平冈中学副校长，从教31年，多次参与深圳市高三模考命题）接任<b>党总支书记</b>。</div>
+          <p class="kv">陈旭东任党总支书记；校长胡云东</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>1个师生食堂（自营），档口未公开；曾获"深圳市健康食堂"（2017）</p>
+          <p class="kv"><b>口碑：</b>早餐"外婆菜肉饼"被称为镇校之宝，红油面皮是网红菜 <span class="dot-warn"></span></p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4><p class="kv">房型：4-8人间（4人间上床下桌、6人间两张长桌、8人间上下铺）；洗浴：独立卫生间；其他：木质家具、空调、储物柜、洗衣房；全寄宿封闭管理，住宿费450元/学期</p>
+          <p class="kv"><b>洗浴：</b>独立卫生间；<b>24小时热水</b>；空调</p>
+          <p class="kv"><b>洗衣：</b>配套洗衣房；全寄宿封闭管理，住宿费450元/学期</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">专任教师数未公开 → 师生比无法计算；省市区骨干占比20%+，研究生占比口径冲突（25% vs 近40%<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">① <b>2026 届：本科率 82%</b>（含艺体，学校/家长会口径；校方仍未发喜报）</p>
+          <p class="kv">② 纵向：2023 届本科 66%、特控 12% → 三年提升约 <b>16 个百分点</b>；2025 届未公布</p>
+          <p class="kv">③ 结构：小语种（日/俄/西）近两届本科上线 <b>85%+</b>，是拉高整体本科率的第一主力；艺体（美术/传媒/音乐/篮球）为第二增长点</p>
+          <p class="kv">④ 体量提醒：一届约 350 人（2026 招 350），本科率每 1 个百分点≈3.5 人，<b>小样本波动大</b>，看三年趋势比看单年准</p>
+          <p class="kv">⑤ 高分段：公开渠道未见 600+ 人数与最高分；2025"深一模"优先投档上线率居龙岗前列、5 名单科进区前十（语文 129 全区第一）</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· <b>小语种王牌</b>：2016年起开日语/俄语/西班牙语高考班（龙岗最早），小语种考生近两届本科上线率<b>85%+</b>；另有美术/传媒/紫砂等术科小班</p>
+          <p class="kv">· 逆袭案例多：翁恒泰中考409分→高考615分入深大；王佳翼考入中央美院</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：专任教师数、高中部人数、食堂A级/档口/餐费未公开；高考仅 2026 届本科率（82%）可查，特控率与高分段仍缺。</div>
+    </div>
+  </details>
+
+  <!-- 11 龙岗二高 -->
+  <details class="card s-qu">
+    <summary><span class="nm">龙岗区第二高级中学（原布吉高级中学）</span><span class="meta">区属 · 2026排位89 · AC 504</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区南湾街道南岭村社区黄金南路49号（近3号线大芬站）</p>
+          <p class="kv"><b>占地：</b>5.9-6.05万㎡、建筑面积6.9-7万㎡<span class="dot-warn"></span>（两口径并存）</p>
+          <p class="kv"><b>规模：</b>60个班、约3050人；1995年创办，国家级示范性普通高中、省一级；<b>2025.9.4正式更名</b>（原布吉高级中学）</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2025年中 ⚠️</b> <b>李勇</b>（北师大毕业，<b>全国数学奥赛优秀教练员</b>，曾任职龙城高级中学、华中师大龙岗附中）由校长转任<b>党委书记</b>，亲自抓"先锋班"数学。</div>
+          <div class="chg"><b>2026.3 ⚠️</b> <b>刘俊杰</b>（资深英语名师，原副校长，2021年校"年度教师"）升任<b>校长</b>。</div>
+          <p class="kv">2026.3刘俊杰任校长（原副校长）；党委书记李勇</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>等级：</b>深圳A级食堂</p>
+          <p class="kv"><b>特色：</b>每周<b>70多种菜品</b>+特色小炒；档口数/餐费未公开</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b>房型：</b>4-10人间上下铺（4人间24间/6人间27间/8人间110间/10人间184间）；<b>高一高二多为10人间，高三多为8人间</b></p>
+          <p class="kv"><b>洗浴：</b>独立洗手间+独立洗漱间+冲凉房；24小时热水+冷暖空调+吹风机；焕新宣传称"独立卫浴配比1:2/1:4"<span class="dot-warn"></span>（与多人数间并存，建议实地核实）</p>
+          <p class="kv"><b>洗衣：</b><b>高端洗衣房</b>；生活老师19人白夜班衔接+医务室</p>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv"><b>专任教师253人</b>（平均37岁），特级/正高/高级/研究生学历占比超80%</p>
+          <p class="kv"><b>师生比 ≈ 12.1 : 1</b></p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">2026届成绩未公开</p>
+          <p class="kv">可参考口径（2024年）：特控上线72人、本科上线602人（本科率约70.8%）、艺体本科率近100%</p>
+          <p class="kv">先锋班：特控上线率85%、本科率100%</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· "步步登高"+本真教育；<b>先锋班</b>（约90人，末位淘汰，网传特控上线率85%、本科率100%<span class="dot-warn"></span>）；83个社团；免费日语/俄语小语种；AI课堂</p>
+          <p class="kv">· 近一年大焕新：5大广场/空中花园/果茶店/钢琴角；高二教学楼改造、心理中心建设、宿舍归寝系统（2026年招标）</p>
+          <p class="kv">· 2026年部门预算6137万元（龙岗政府在线）</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：占地/建筑面积两口径、2025-2026高考、先锋班官方数据、独立卫浴配比均待核实。</div>
+    </div>
+  </details>
+
+  <!-- 12 布吉中学 -->
+  <details class="card s-qu">
+    <summary><span class="nm">布吉中学</span><span class="meta">区属 · 2026排位97 · AC 492</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>龙岗区布吉街道吉华路222号（5号线长龙站C口无缝对接）</p>
+          <p class="kv"><b>占地：</b>4.65万㎡、建筑面积3万余㎡<span class="dot-warn"></span></p>
+          <p class="kv"><b>规模：</b>公办完全中学，66-68个班约3050人（高中部24个班）；<b>1975年创办</b>，2025.12.30举办50周年校庆；省一级学校</p>
+        </div>
+        <div class="blk"><h4>领导班子 <span class="badge-new">近一年有变</span></h4>
+          <div class="chg"><b>2025年内 ⚠️</b> <b>蔡金海</b>（华东师大地理系，原华中师大龙岗附中集团可园学校校长）接任<b>党委书记</b>（前任罗国亮为深中出身、深中龙岗初中创校校长）。</div>
+          <p class="kv">蔡金海任党委书记、李秀珍任校长</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv"><b>数量：</b>1个食堂容3000人；<b>深圳市首批A级食堂</b></p>
+          <p class="kv"><b>口碑：</b>"布高特色蒸米粉"人气菜品，近年新增煲仔饭、猪脚饭；餐费约15-20元/日<span class="dot-warn"></span></p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv"><b style="color:var(--red)">⚠️ 无宿舍、全走读</b>（招办口径：460人全部走读），开设晚自习</p>
+          <div class="warn">网上大量"布吉中学8-10人间宿舍"的内容，实为布吉高级中学（现龙岗二高）的数据，属张冠李戴，别被误导。</div>
+        </div>
+        <div class="blk"><h4>师资与师生比</h4>
+          <p class="kv">高中部专任教师<b>108人</b>：正高+高级34-35人、硕士以上32-33人、区级以上名师47人</p>
+          <p class="kv"><b>高中部师生比 ≈ 1:10~1:12</b>（学生数为推算值<span class="dot-warn"></span>）</p>
+        </div>
+                <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">2026届整体成绩未公开</p>
+          <p class="kv">可参考口径（2024年）：整体本科率55.2%</p>
+          <p class="kv">特色班：表演班本科率98%、日语班本科率85%</p>
+        </div>
+        <div class="blk"><h4>特色与近一年动态</h4>
+          <p class="kv">· <b>排球王牌</b>：全国排球传统项目学校，女排多次获全国冠亚军/亚洲亚军，中塞女排俱乐部人才培养基地</p>
+          <p class="kv">· 校友凌国强每年出资100万设"国强奖教奖学基金"；知名校友：演员许凯</p>
+        </div>
+      </div>
+      <div class="gap">📋 数据缺口：建筑面积口径、书记任命月份、高中部在校生最新数、2026高考数据未公开。</div>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== 龙城高级专题 ===================== -->
+<section id="longcheng">
+  <h2 class="sec">三、🔥 区属老大专题：龙城高级中学深度拆解</h2>
+  <p class="secnote">维度最细的一所：校情速览 → 人事变动时间线 → 班型体系 → 分班机制 → 三个年级作息 → 食宿 → 2026 高考。</p>
+
+  <div class="hero2" style="background:linear-gradient(118deg,#0a2f45 0%,#103a52 100%);color:#fff;border-radius:14px;padding:22px 18px;">
+    <h3>龙城高级中学（龙高）· 2026排位 13 · AC 576</h3>
+    <p>龙岗区属公办第一块牌 · 广东省首批国家级示范性高中 · 深圳单体面积最大的高中 · 龙高教育集团（一本部十二校区）核心校</p>
+  </div>
+
+  <div class="statgrid">
+    <div class="stat"><div class="v">15.87万㎡</div><div class="k">占地面积（深圳最大单体高中）</div></div>
+    <div class="stat"><div class="v">60 班</div><div class="k">办学规模</div></div>
+    <div class="stat"><div class="v">3036 人</div><div class="k">在校学生</div></div>
+    <div class="stat"><div class="v">10.5 : 1</div><div class="k">师生比（288专任教师）</div></div>
+    <div class="stat"><div class="v">87.6%</div><div class="k">2026特控率（网传⚠️）</div></div>
+    <div class="stat"><div class="v">2 食堂</div><div class="k">均省A级 · 容3500人</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">📐 在读班型体系（2025级高一共24个班，约1050人）</h4>
+    <div class="tblwrap" style="border:none;box-shadow:none;margin-top:8px;">
+    <table style="min-width:640px;">
+      <thead><tr><th>班型</th><th>班级分布（2025级高一）</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr><td><b>火箭班</b>（"姚班"）</td><td>1-5班</td><td>顶尖学术精英班，最强师资+小班化+导师制，冲清北/C9/985；2026届物理类火箭班7个</td></tr>
+        <tr><td><b>强基班</b></td><td>6-14班</td><td>数理基础学科深度教学，目标特控率90%+；高三单班强基生≤50人</td></tr>
+        <tr><td><b>实验班</b>（平行班）</td><td>15-20班</td><td>学校主体班型，冲重点本科的核心力量</td></tr>
+        <tr><td><b>领军班</b></td><td>21班</td><td>国家课程+大学先修课程，对接清北/港中深及985强基综评</td></tr>
+        <tr><td><b>竞赛班</b></td><td>22班</td><td>五大学科竞赛系统训练；2026届21班高考均分近640</td></tr>
+        <tr><td><b>国际班</b>（融合班）</td><td>23-24班</td><td>校本A-Level课程；首届12人100%进QS前35，2026届29人同样全线QS前35</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--sub);margin-top:8px;">另有博雅班（人文社科拔尖）、艺术班（"文化+专业"双轨）；三大课程体系：荣誉体系（火箭）—实验体系—拓展体系（艺术）。班型设置逐年微调，2026级新高一安排未公布。</p>
+    <h4 style="color:var(--red);font-size:14px;margin-top:14px;">🔀 三次分班机制（无开学分班考）</h4>
+    <div class="tl" style="margin-top:8px;">
+      <div class="ti"><div class="d">入口</div><div class="t">高一入学：按<b>中考成绩 + 签约加分</b>分班</div></div>
+      <div class="ti"><div class="d">高一下学期</div><div class="t">按<b>选科类型 + 综合成绩 + 签约</b>重新分班</div></div>
+      <div class="ti"><div class="d">高三入学前</div><div class="t">在选科组合内<b>第三次分班</b>（物理:历史班级比约8:2）</div></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--sub);margin-top:8px;">培优补弱：高一每周二下午 / 高二每周四下午 / 高三每周二+周五下午分层辅导；<b>高二高三火箭班周六上课</b>。</p>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">⏰ 作息时间表（高一详细版 + 高二高三差异）</h4>
+    <p style="font-size:11.5px;color:var(--sub);margin:4px 0 0;">学校官方作息时间表（<b>2025年4月7日起执行</b>）；<b>高一、高二已取消早读</b>，早读仅高三保留；高二与高一基本一致，差异见下方对照。</p>
+    <div class="tabs">
+      <button class="tab on" onclick="tab('g1',this)">高一年级</button>
+      <button class="tab" onclick="tab('g2',this)">高二 · 高三差异对照</button>
+    </div>
+    <div id="g1" class="sched on">
+      <table>
+        <tbody>
+          <tr><td>起床（离开宿舍）</td><td><b>07:20 前</b>（高三 07:10 前）</td></tr>
+          <tr><td>早餐</td><td>06:30 - 07:55</td></tr>
+          <tr><td>早读</td><td><b>高一、高二不设早读</b>（仅高三 07:20 - 07:40）</td></tr>
+          <tr><td>预备</td><td>07:55 - 08:00</td></tr>
+          <tr><td>第 1 节</td><td>08:00 - 08:40</td></tr>
+          <tr><td>第 2 节</td><td>08:50 - 09:30</td></tr>
+          <tr><td>大课间</td><td>09:30 - 09:45</td></tr>
+          <tr><td>第 3 节</td><td>09:45 - 10:25</td></tr>
+          <tr><td>第 4 节</td><td>10:35 - 11:15</td></tr>
+          <tr><td>第 5 节</td><td>11:25 - 12:05（高三至 12:00 / 高二至 12:10）</td></tr>
+          <tr><td>午餐</td><td>12:00 - 12:40</td></tr>
+          <tr><td>午休</td><td>12:40 - 13:45</td></tr>
+          <tr><td>预备</td><td>14:00 - 14:10</td></tr>
+          <tr><td>第 6 节</td><td>14:10 - 14:50</td></tr>
+          <tr><td>第 7 节</td><td>15:00 - 15:40</td></tr>
+          <tr><td>眼保健操</td><td>15:40 - 15:45</td></tr>
+          <tr><td>第 8 节</td><td>15:55 - 16:35</td></tr>
+          <tr><td>第 9 节</td><td>16:45 - 17:25</td></tr>
+          <tr><td>晚餐 / 体育锻炼</td><td>晚餐 17:25 - 18:40；体育锻炼 17:25 - 19:10</td></tr>
+          <tr><td>晚修 · 自主学习</td><td>19:10 - 19:30</td></tr>
+          <tr><td>晚修 · 第 1 节</td><td>19:30 - 20:20</td></tr>
+          <tr><td>晚修 · 第 2 节</td><td>20:40 - 22:00</td></tr>
+          <tr><td>宿舍关门</td><td>22:30（高一、高二）/ 22:50（高三）</td></tr>
+          <tr><td>宿舍熄灯</td><td>22:50（高一、高二）/ <b>23:00（高三）</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="g2" class="sched">
+      <table>
+        <thead><tr><th>项目</th><th>高一 / 高二</th><th>高三</th></tr></thead>
+        <tbody>
+          <tr><td>起床（离开宿舍）</td><td>07:20 前</td><td><b>07:10 前</b></td></tr>
+          <tr><td>早读</td><td><b>不设</b></td><td><b>07:20 - 07:40</b></td></tr>
+          <tr><td>第 5 节下课</td><td>12:05（高二 12:10）</td><td><b>12:00</b></td></tr>
+          <tr><td>宿舍关门</td><td>22:30</td><td><b>22:50</b></td></tr>
+          <tr><td>宿舍熄灯</td><td>22:50</td><td><b>23:00</b></td></tr>
+          <tr><td>晚自习管理</td><td colspan="2">每班均有老师全程管理；每天保证1小时体育运动；严禁手机入校</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">🎓 人事与大事时间线（近一年）</h4>
+    <div class="tl" style="margin-top:10px;">
+      <div class="ti"><div class="d">2025.9.21</div><div class="t">建校<b>30周年</b>成果展示，龙岗区委书记余锡权、市教育局领导出席；30年培养约2.5万毕业生；姚亮已以党委书记身份亮相</div></div>
+      <div class="ti"><div class="d">2026.3</div><div class="t"><b>张小妮</b>（原副校长、44岁物理名师，全国物理教学能力大赛一等奖）获任命为<b>校长</b>，与书记姚亮组成"双少壮组合"⭐近一年最大变化</div></div>
+      <div class="ti"><div class="d">2026.7</div><div class="t">2026高考（家委/自媒体口径⚠️）：特控率约87.6%、600分以上300+人、物理类7个火箭班特控率100%、竞赛班均分近640；融合班29人全录QS前35</div></div>
+      <div class="ti"><div class="d">2026暑期</div><div class="t">实验室装修（约96.9万元）+ 宿舍接待区升级改造</div></div>
+    </div>
+    <h4 style="color:var(--red);font-size:14px;margin-top:16px;">🍚🛏️ 食宿速查</h4>
+    <div class="grid2">
+      <div class="blk"><h4>食堂</h4><p class="kv">品园（自选/面食/小吃）+ 味园茶餐厅（西餐/点心/饮品），均<b>广东省A级</b>；每周更新菜品、线上订餐；人均约13-18元<span class="dot-warn"></span></p></div>
+      <div class="blk"><h4>宿舍</h4><p class="kv">5栋花园公寓、<b>6人间</b>、每间<b>2-3个独立卫浴</b>、独立阳台、空调、全实木家具；每层洗衣房；太阳能热水；宿舍熄灯高一高二22:50 / 高三23:00；宿管24h值班每小时巡查</p></div>
+    </div>
+    <h4 style="color:var(--red);font-size:14px;margin-top:16px;">📋 龙城数据缺口清单（做志愿咨询时注意）</h4>
+    <div class="gap">① 建筑面积两官方口径冲突（11.7万 vs 7.9万㎡）；② 高二/高三各年级班数未公开；③ 2026级新高一班型未公布（入学按中考+签约）；④ 周末统一安排无官方细则；⑤ 床型（是否上床下桌）、热水时段、住宿率未公开；⑥ 2026高考成绩为家委/自媒体口径，深圳公办不发布官方喜报；⑦ 新任副校长人选未公开。</div>
+  </div>
+</section>
+
+<!-- ===================== 科高专题 ===================== -->
+<section id="kegao">
+  <h2 class="sec">四、⭐ 十大名校专题：深圳科学高中（科高）深度拆解</h2>
+  <p class="secnote">全国第一所以"科学"命名的高中：血统与科创基因 → 三年高考出口 → 班型与自招 → 报志愿注意 → 食宿 → 近一年大事。</p>
+
+  <div class="hero2" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:14px;padding:22px 18px;">
+    <h3>深圳科学高中（科高）· 2026排位 11 · AC 579</h3>
+    <p>全国第一所科学高中 · 2025年牵头成立全国"科学高中联盟" · 深圳市教育局直属全寄宿制高中 · 坂田本部＋龙岗分校双校区</p>
+  </div>
+
+  <div class="statgrid">
+    <div class="stat"><div class="v">579 分</div><div class="k">2026 AC线（全市第11）</div></div>
+    <div class="stat"><div class="v">413 人</div><div class="k">600分以上（率39.5%）</div></div>
+    <div class="stat"><div class="v">90.27%</div><div class="k">2026综合特控率（网传口径）</div></div>
+    <div class="stat"><div class="v">1177 人</div><div class="k">2026招生计划</div></div>
+    <div class="stat"><div class="v">12万余㎡</div><div class="k">坂田校本部占地</div></div>
+    <div class="stat"><div class="v">70%+</div><div class="k">985/211硕士占比</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">🧬 科高血统：为什么家长叫它"魔法高中"</h4>
+    <p class="kv" style="margin-top:8px;">2012年9月开校，是<b>全国第一所以"科学"命名的高中</b>，深圳市教育局直属公办全寄宿制高中。2025年由科高牵头，全国18所科学高中在深圳共同发起成立国内首个<b>"科学高中联盟"</b>——科高是这个体系的发起校。校内设科创中心，多功能创客实践基地超2000㎡，含STEM实践中心、3D创意实践室、飞翔无人机实践室；组建<b>物理、化学、生物3个博士创新工作站</b>与数理化生、信息学<b>五支竞赛教练团队</b>；22个科技创新类社团、20多门科创校本课程，学生累计申请专利200余项。</p>
+    <p class="kv">历年入口排位长期稳定在全市第10上下（2021-2025仅2022年为第9），被家长视为"<b>稳定产出、性价比高</b>"的典型：<b>入口第10，出口特控率90%+</b>。</p>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">📈 三年高考出口（600分以上人数连续上台阶）</h4>
+    <div class="tblwrap" style="border:none;box-shadow:none;margin-top:8px;">
+    <table style="min-width:600px;">
+      <thead><tr><th>年份</th><th>600分以上</th><th>关键数据</th></tr></thead>
+      <tbody>
+        <tr><td><b>2024</b></td><td>296 人</td><td>该届高一招生1200人</td></tr>
+        <tr><td><b>2025</b></td><td>349 人</td><td>该届高一招生1100人；市高中增值性评价：龙岗分校全市第1、本部全市第3</td></tr>
+        <tr><td><b>2026</b></td><td><b>413 人</b>（率39.5%）</td><td>综合特控率90.27%；物理类最高681（省322名）；历史类最高648（省119名）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4 style="color:var(--red);font-size:14px;margin-top:14px;">🎯 班型与分层（2026高考口径）</h4>
+    <div class="tl" style="margin-top:8px;">
+      <div class="ti"><div class="d">尖刀班</div><div class="t">最高层，<b>平均分640</b>；集中冲刺C9/985</div></div>
+      <div class="ti"><div class="d">荣誉班</div><div class="t"><b>特控率100%</b>，校内第二梯队主力</div></div>
+      <div class="ti"><div class="d">实验班</div><div class="t">特控率最高<b>93.62%</b>，近70%的实验班超85%</div></div>
+      <div class="ti"><div class="d">平行班</div><div class="t">按中考成绩＋签约分班，入学后阶段性调整</div></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--sub);margin-top:8px;">自招：2026年一类自主招生<b>110人</b>，项目为<b>数学、物理、化学、文学</b>四类，面向全市ACD类应届毕业生；中考成绩须达自招控制线（科高口径507分以上）。龙岗分校另有一类自招简章，可与本部同步填报。</p>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <h4 style="color:var(--red);font-size:14px;">📌 报志愿三大注意</h4>
+    <div class="grid2" style="margin-top:10px;">
+      <div class="blk"><h4>① 校址在坂田，不在龙岗中心城</h4><p class="kv">科高本部在<b>龙岗区坂田街道</b>（环城东路1号／龙颈坳路128号），紧邻华为片区；<b>地铁5号线杨美站</b>C出口步行10-15分钟，校门有"深圳科学高中西"公交站。别把它和<b>科高龙岗分校</b>（坪地，排位24）搞混——两校各自独立招生、分数线不同。</p></div>
+      <div class="blk"><h4>② 全寄宿＋纪律偏严，要提前接受</h4><p class="kv">学校<b>全寄宿</b>，管理强度在校内口碑中偏上：迟到早退、夜间讲话、卫生不合格会累积次数，累计到一定程度<b>停宿</b>。适合能接受"管得紧、节奏快"的孩子。</p></div>
+      <div class="blk"><h4>③ 双校区同管理，但入口分不同</h4><p class="kv">本部（AC 579）与龙岗分校（AC 567）<b>同管理、同教研、同分班体系、同教学资源</b>，但两个招生代码、两条线。<b>分数卡线的家庭，分校是"进科高体系"的现实路径</b>。</p></div>
+      <div class="blk"><h4>④（附）科创生源友好</h4><p class="kv">数理化生、信息学竞赛与科创培养体系完整；对"理科见长、想走强基/综评"的孩子适配度高。</p></div>
+    </div>
+    <h4 style="color:var(--red);font-size:14px;margin-top:14px;">⏱️ 近一年大事时间线</h4>
+    <div class="tl" style="margin-top:8px;">
+      <div class="ti"><div class="d">2025 年</div><div class="t">牵头成立全国首个<b>"科学高中联盟"</b>（18所科学高中齐聚深圳）；三大运动主题公园启用，形成"一场一馆三园"</div></div>
+      <div class="ti"><div class="d">2025 年</div><div class="t">市高中<b>增值性评价：龙岗分校全市第1、本部全市第3</b>（校方口径）</div></div>
+      <div class="ti"><div class="d">2026.6</div><div class="t">2026高考：600分以上413人、综合特控率90.27%，物理类最高681分（省322名）</div></div>
+      <div class="ti"><div class="d">2026.7</div><div class="t">中招AC 579分（走读576），全市排位第11；招1177人创新高</div></div>
+      <div class="ti"><div class="d">2026.9</div><div class="t">宿舍床具、储物柜、实木课桌椅全部更换；每层楼配齐电吹风、宿舍配齐洗衣机</div></div>
+    </div>
+    <h4 style="color:var(--red);font-size:14px;margin-top:14px;">🍚🛏️ 食宿速查</h4>
+    <div class="grid2">
+      <div class="blk"><h4>食堂</h4><p class="kv">近5000㎡、<b>4大餐厅</b>（中餐/西餐/友谊餐/艺术餐），全天超100种菜品；煲仔饭、"土豪餐"（扒类约20元）、甜品窗口；<b>2017年市食安A级</b>；校领导陪餐、禁外卖</p></div>
+      <div class="blk"><h4>宿舍</h4><p class="kv"><b>4-10人间、上下铺</b>（高一高二多为10人间，高三多为8人间）；每间独立卫生间＋冲凉房、空调、24小时热水；宿舍配洗衣机、每层配电吹风；全寄宿，迟到早退与违纪累计停宿</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 免责 ===================== -->
+<section id="disclaimer">
+  <h2 class="sec">五、信息来源与免责说明</h2>
+  <div class="srcinfo">
+    <div class="srcinfo-t">数据口径说明</div>
+    <div class="srcinfo-row"><span class="srcinfo-k">权威来源</span><span class="srcinfo-v">深圳市政府在线（sz.gov.cn）、深圳市招生考试办公室（szeb.sz.gov.cn）、龙岗政府在线、各校官网/官方公众号、华中师大国内合作处、南方日报/南方都市报/读特/晶报等媒体报道、深圳市2026年公办普高招生计划表。</span></div>
+    <div class="srcinfo-row"><span class="srcinfo-k">参考来源</span><span class="srcinfo-v">深圳中考网、中考志愿网、家长圈/家委会统计的高考数据。深圳市公办高中不统一发布高考喜报，各校"特控率/本科率"均为非官方口径，仅供横向参考。</span></div>
+    <div class="srcinfo-row"><span class="srcinfo-k">师生比说明</span><span class="srcinfo-v">均按"在校学生 ÷ 专任教师（或教职工）"推算，非官方公布口径；标注"未公开"的学校系专任教师数未检索到。</span></div>
+    <div class="srcinfo-row"><span class="srcinfo-k">最后更新</span><span class="srcinfo-v"><b>本页信息最后更新 2026-09-23。</b>填报志愿请以教育局和学校官方最新发布为准。</span></div>
+  </section>
+
+<footer>胖说深圳中考网 · 2027届家长科普系列 ｜ 可分享链接给其他家长/同事直接查看</footer>
+</div>
+
+<script>
+function f(cls,btn){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.card.s-qu,.card.s-gov').forEach(c=>{
+    c.style.display = (cls==='all'||c.classList.contains('s-'+cls))?'':'none';
+  });
+}
+function tab(id,btn){
+  document.querySelectorAll('.sched').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ===== 推荐星级（纯展示，固定不可评分）===== */
+/* 大胖评定的星级：写在这里 → 所有人看到的都是同一份 */
+var STAR_DEFAULT={
+  '龙城高级中学':4,
+  '科学高中龙岗分校':4.5,
+  '广东实验中学深圳学校':2.5,
+  '深北莫附中':3,
+  '华中师大龙岗附中':4,
+  '龙岗区实验高级中学':3.5,
+  '深圳市第三高级中学':2.5,
+  '平冈中学':3.5,
+  '横岗高级中学':3,
+  '平湖外国语学校':3,
+  '龙岗区第二高级中学':3,
+  '布吉中学':2,
+  '深圳科学高中':4.5,
+  '深圳市高级中学创新高中':4.5,
+  '深圳市高级中学理慧高中':4,
+  '深圳市高级中学有为高中':3.5,
+  '深圳市高级中学文博高中':3.5,
+  '深圳启元中学':3
+}; /* 2026-10-02 直播后固化：龙岗 18 所已全部评定 */
+
+/* ===== 大胖点评（2026-10-02 直播定版，固化只读）===== */
+var COMMENTS={
+  '深圳科学高中':'加工能力顶尖，管理严格，位置不错，换新校长之后需要看看接下来的强度',
+  '深圳市高级中学创新高中':'除了位置劣势，堪称六边形战士，出口成绩、硬件水平、管理体系都很不错',
+  '深圳市高级中学理慧高中':'高级体系，在高中园的管理强度依然保持得很不错，整体实力均衡，相对偏理科',
+  '深圳市高级中学有为高中':'高级体系，在高中园的管理强度依然保持得很不错，有为是老幺，师资层面已经有一个轮回了，未来可期',
+  '深圳市高级中学文博高中':'高级体系，在高中园的管理强度依然保持得很不错，整体实力均衡，文科和女生的数量四园最多',
+  '深圳启元中学':'市属新校，借址办学，没有太多亮点可说，后续观察为主',
+  /* 2026-10-02 补：龙岗 12 所老校点评 */
+  '龙城高级中学':'管理风格偏人文，姚校很接地气，其次硬件设备顶尖，近两年高考成绩不断进步，要注意的就是火箭班体系的数量问题',
+  '科学高中龙岗分校':'加工能力顶尖，师资有相当一部分具备本部教学经验（高三更多），硬件还不错，整体和本部实现了五个统一的协同管理方式，兜底有保障',
+  '广东实验中学深圳学校':'管理层有更新，这一点值得期待，高考成绩还需要加油，硬件和地理位置优势明显',
+  '深北莫附中':'首届高考成绩炸裂，但是要注意接下来的师资构成是否足够覆盖扩招之后的学生群体，管理尺度正常水平，硬件还不错，次新校的概念',
+  '华中师大龙岗附中':'培优能力极其突出，特别是强基班的成绩，连续多年都是620+，本位和向下均可填报，27年性价比很高',
+  '龙岗区实验高级中学':'龙城高的成员校，有一定的资源帮带，管理层也是老大哥的体系，本身高考成绩尚可，硬件顶尖，小而美的类型',
+  '深圳市第三高级中学':'管理风格相对比较分化，口碑这一块不算很好，高考成绩不稳定，硬件相对老旧，更新速度偏慢',
+  '平冈中学':'26年高考成绩还不错，老师教学能力比较好，同时硬件翻新之后，还是有优势的，就是位于村里面，会劝退一些家长，同时跨区知名度没打开',
+  '横岗高级中学':'毛校是一个比较有能力的校长，横岗的势头还可以，艺体相对突出，硬件上略老旧了，在和新校竞争中并不占优势',
+  '平湖外国语学校':'高考成绩较少披露，2026年可以看到本科率是有不错的提升，人数少也是一个优点，管理更容易把控',
+  '龙岗区第二高级中学':'本科率还不错，管理层有最新变动，期待改名之后会有更多发展，宿舍亟待翻新',
+  '布吉中学':'兜底之选，成绩很稳定，贵在位置依然还在深圳',
+}; /* 2026-10-02 直播定版 */
+function rowName(tr){
+  var b=tr.cells[1].querySelector('b');
+  var t=(b?b.innerText:tr.cells[1].innerText)||'';
+  return t.split('\n')[0].replace(/\s+/g,'').replace(/🔥专题/g,'').trim();
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtStar(v){return (Math.round(v*2)/2).toString().replace(/\.0$/,'')+'星';}
+function setNum(el,v){if(!el)return;v=Number(v)||0;el.textContent=v>0?fmtStar(v):'';el.style.display=v>0?'':'none';}
+function paint(box,v){
+  box.dataset.v=v;
+  Array.prototype.forEach.call(box.children,function(s,i){
+    var f=s.querySelector('.fill');
+    if(f)f.style.width=v>=i+1?'100%':(v>=i+0.5?'50%':'0%');
+  });
+}
+function initStars(){
+  var tbl=document.querySelector('#overview table');
+  if(!tbl) return;
+  var rows=Array.prototype.slice.call(tbl.querySelectorAll('tbody tr'));
+  /* 表头插入「推荐星级」列（学校名称之后） */
+  var th=document.createElement('th');
+  th.textContent='推荐星级';
+  tbl.tHead.rows[0].insertBefore(th,tbl.tHead.rows[0].cells[2]);
+  rows.forEach(function(tr){
+    var name=rowName(tr);
+    var td=document.createElement('td');
+    td.className='star-cell';
+    var box=document.createElement('span');
+    box.className='stars';
+    box.dataset.name=name;
+    for(var s=1;s<=5;s++){
+      var st=document.createElement('span');
+      st.className='star';st.textContent='★';
+      var f=document.createElement('span');
+      f.className='fill';f.textContent='★';
+      st.appendChild(f);
+      box.appendChild(st);
+    }
+    td.appendChild(box);
+    var numEl=document.createElement('span');
+    numEl.className='starnum';
+    td.appendChild(numEl);
+    var pend=document.createElement('div');
+    pend.className='pend';pend.textContent='待评定';
+    var v=Number(STAR_DEFAULT[name])||0;
+    pend.style.display=v>0?'none':'';
+    td.appendChild(pend);
+    var cm=document.createElement('div');
+    cm.className='cmt';
+    var cv=COMMENTS[name];
+    cm.innerHTML=cv?'💬 <b>大胖点评：</b>'+esc(cv):'';
+    td.appendChild(cm);
+    tr.insertBefore(td,tr.cells[2]);
+    paint(box,v);
+    setNum(numEl,v);
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initStars);}else{initStars();}
+</script>
+<script>/* nav-spy v1 */
+(function(){
+  var nav=document.querySelector('.nav');
+  if(!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var pairs=[];
+  links.forEach(function(a){
+    var id=(a.getAttribute('href')||'').replace(/^#/,'');
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el)pairs.push({a:a,el:el});
+  });
+  if(!pairs.length)return;
+  function topOf(el){return el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0);}
+  function update(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var cur=pairs[0].el;
+    for(var i=0;i<pairs.length;i++){if(topOf(pairs[i].el)-140<=y)cur=pairs[i].el;}
+    if(y+window.innerHeight>=document.documentElement.scrollHeight-4)cur=pairs[pairs.length-1].el;
+    links.forEach(function(a){a.classList.remove('on');});
+    var marked=false;
+    pairs.forEach(function(p){if(p.el===cur&&!marked){p.a.classList.add('on');marked=true;}});
+    var onA=nav.querySelector('a.on');
+    if(onA&&nav.scrollWidth>nav.clientWidth+4){
+      var l=onA.offsetLeft,w=onA.offsetWidth,sl=nav.scrollLeft,cw=nav.clientWidth;
+      if(l<sl+12)nav.scrollTo({left:Math.max(0,l-12),behavior:'smooth'});
+      else if(l+w>sl+cw-12)nav.scrollTo({left:l+w-cw+12,behavior:'smooth'});
+    }
+  }
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){update();tick=false;});},{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('load',update);
+  setTimeout(update,300);
+  update();
+})();
+</script>
+<!--qr-lightbox-v2--><style>
+#qrLb{position:fixed;inset:0;background:rgba(15,15,15,.85);z-index:9999;display:none;align-items:center;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:transparent;padding:24px 20px;box-sizing:border-box;}
+#qrLb.on{display:flex;}
+#qrLb::before,#qrLb::after{content:"";margin:auto;}
+#qrLb>*{flex-shrink:0;}#qrLb>*+*{margin-top:13px;}
+#qrLb .qrLb-img{width:min(62vw,300px);background:#fff;border-radius:14px;padding:10px;box-sizing:border-box;}
+#qrLb .qrLb-img img{width:100%;height:auto;display:block;}
+#qrLb p{color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;margin:0;}
+#qrLb .qrLb-tip{font-size:12.5px;font-weight:400;line-height:1.9;opacity:.95;text-align:left;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;letter-spacing:0;}
+#qrLb p.sub{font-size:11.5px;font-weight:400;opacity:.6;margin-top:2px;}
+</style>
+<div id="qrLb"><div class="qrLb-img"><img src="/assets/qr3.png?v=20261118b" alt="进群二维码"></div>
+<p>长按图片 · 识别二维码进群</p>
+<div class="qrLb-tip">若提示「暂不支持访问该内容」：<br>① 长按上方图片 → <b>保存到手机</b><br>② 微信首页右上角「＋」→ <b>扫一扫</b><br>③ 点右上角<b>相册</b> → 选中刚保存的图<br>④ 识别后即可申请进群</div>
+<p class="sub">点击任意位置关闭</p></div>
+<script>(function(){
+var lb=document.getElementById('qrLb');if(!lb)return;
+var lbImg=lb.querySelector('img');
+document.querySelectorAll('.qrbox img').forEach(function(el){
+  el.style.cursor='zoom-in';
+  el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(lbImg)lbImg.src=el.currentSrc||el.src;lb.classList.add('on');});
+});
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+})();</script>
+<!--/qr-lightbox-v2-->
+
+<!-- pzcopy:start -->
+<style>
+.pzcopy{max-width:1000px;margin:14px auto 24px;padding:16px 16px 0;border-top:1px dashed var(--line,#e3e8ee);font-size:12.5px;line-height:1.85;color:#7b8794;text-align:center}
+.pzcopy a{color:#0f5c72;text-decoration:none;font-weight:600}
+.pzcopy b{color:#5c6873;font-weight:600}
+@media (max-width:820px){.pzcopy{margin-bottom:96px}}
+</style>
+<div class="pzcopy">
+  © 2026 胖说深圳中考 · <a href="https://pszhongkao.com/">pszhongkao.com</a>
+  ｜ 本页文字、图表与分级口径均为原创整理，<b>未经书面授权，禁止转载、镜像、洗稿，或用于任何形式的商业售卖</b>。<br>
+  <span style="color:#9aa5b1">如你在其他网站、公众号或群文件中看到与本页完全一致的内容，均未获得授权，欢迎截图反馈。</span>
+</div>
+<!-- 指纹 PZ-3C1CF5D7 · 本文首发于 pszhongkao.com（唯一出处）2026-11-02 -->
+<!-- pzcopy:end -->
+<!--GK3Y-START-->
+<style>
+/* ===== 近三年高考小表 v7（2026-11-04，去掉重点班列） ===== */
+.gkwrap{flex:1 1 100%;width:100%;margin-top:7px;padding:0;display:block;}
+.gkbox{display:block;max-width:560px;border:1px solid #e4ece8;border-radius:10px;
+  overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(16,60,40,.04);}
+.gkbox.none{max-width:none;border-style:dashed;background:#fbfcfc;box-shadow:none;
+  padding:7px 11px;color:#9aa3ae;font-size:11.5px;}
+.gktbl{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr));width:100%;}
+.gkc{position:relative;padding:5px 3px;text-align:center;font-size:11.5px;line-height:1.35;
+  color:#3d4550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border-bottom:1px solid #eef3f0;font-variant-numeric:tabular-nums;}
+.gkc.hd{background:#f2f7f4;color:#65707c;font-size:10.5px;font-weight:700;letter-spacing:.2px;
+  border-bottom:1px solid #dfe9e3;}
+.gkc.gy{background:#f8faf9;color:#8b93a0;font-size:10.5px;font-weight:800;letter-spacing:.3px;}
+.gktbl>.gkc:not(:nth-child(4n)){box-shadow:inset -1px 0 0 #f1f5f3;}
+.gkc.y26{background:#f1faf5;color:#0f6a3d;font-weight:800;font-size:12px;}
+.gkc.y26.gy{background:#e6f6ec;color:#1a7f4b;font-size:11px;}
+.gkc.y25{color:#3d4550;}
+.gkc.y24{color:#69707a;}
+.gkc.nil{color:#c8cfd7;font-weight:400;}
+.gktbl>.gkc:nth-last-child(-n+4){border-bottom:none;}
+.gkup,.gkdn{font-style:normal;font-size:8px;margin-left:1px;vertical-align:1px;line-height:1;}
+.gkup{color:#1a7f4b;}
+.gkdn{color:#0f5c72;}
+.card summary.has-gk{padding:12px 14px;gap:6px;}
+/* ===== 总览 → 档案 跳转 ===== */
+a.jump{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(15,92,114,,.5);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;}
+a.jump:hover,a.jump:active{color:#0f5c72;border-bottom-color:#0f5c72;}
+.jump-tip{color:#0f5c72;font-weight:600;}
+#schools details.card{scroll-margin-top:76px;}
+.card.gk-flash{box-shadow:0 0 0 2px rgba(15,92,114,,.55),0 8px 22px rgba(15,92,114,,.16);}
+.gk-flash-h4{background:#f4fafb;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(15,92,114,,.22);}
+@media (max-width:430px){
+  .gkwrap{max-width:none;margin-top:5px;}
+  .gktbl{grid-template-columns:34px repeat(3,minmax(0,1fr));}
+  .gkc{padding:4px 2px;font-size:10.5px;}
+  .gkc.hd{font-size:9.5px;letter-spacing:0;}
+  .gkc.gy{font-size:9.5px;letter-spacing:0;}
+  .gkc.y26{font-size:11.5px;}
+  .gkc.y26.gy{font-size:10px;}
+  .gkup,.gkdn{font-size:7px;margin-left:0;}
+}
+</style>
+<script>
+(function(){
+  var DATA = {"深圳中学":{"2024":{"r6":"78.6%","tk":"99.1%","bk":"—","src":"喜报"},"2025":{"r6":"75.8%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"—","tk":"—","bk":"—","src":"网传/喜报"}},"深圳市第二实验学校":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"30%","tk":"—","bk":"—","src":"家委"}},"罗湖外语学校":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"3.1%","tk":"45%","bk":"99%","src":"网传（按招生数测算）"},"2026":{"r6":"13.9%","tk":"45%","bk":"96.2%","src":"汇总"}},"罗湖高级中学":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"2.2%","tk":"—","bk":"—","src":"汇总"}},"翠园中学（新老两校区）":{"2024":{"r6":"25.2%","tk":"85.28%","bk":"100%","src":"喜报"},"2025":{"r6":"26.1%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"≈30%","tk":"86.6%","bk":"—","src":"喜报"}},"深圳市美术学校":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市行知职业技术学校（综合高中）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳高级中学（中心校区）":{"2024":{"r6":"70%+","tk":"95%+","bk":"—","src":"网传"},"2025":{"r6":"72.8%","tk":"≈96%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"80%+","tk":"98%+","bk":"100%","src":"网传喜报"}},"红岭中学（高中部）":{"2024":{"r6":"34.1%","tk":"90%","bk":"—","src":"喜报"},"2025":{"r6":"48.2%","tk":"93%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"56%+","tk":"96.5%","bk":"—","src":"家委/自媒体"}},"香港中文大学(深圳)附属明德高级中学":{"2024":{"r6":"—","tk":"51%","bk":"—","src":"汇总"},"2025":{"r6":"—","tk":"60%","bk":"—","src":"网传"},"2026":{"r6":"20%","tk":"66%","bk":"95%","src":"家委/网传"}},"福田中学":{"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"汇总"}},"西浦外国语高级中学":{"2026":{"r6":"—","tk":"28.57%","bk":"96.5%","src":"家委"}},"北京大学附属中学深圳学校":{"2025":{"r6":"—","tk":"—","bk":"—","src":"官媒"},"2026":{"r6":"1.0%","tk":"—","bk":"—","src":"汇总"}},"深圳市第一职业技术学校（综合高中班）":{"2026":{"r6":"—","tk":"—","bk":"84%","src":"学校官方"}},"深圳实验学校高中部":{"2024":{"r6":"75%","tk":"99%","bk":"100%","src":"喜报"},"2025":{"r6":"89.3%","tk":"—","bk":"100%","src":"汇总（按招生数测算）"},"2026":{"r6":"81%","tk":"98.5%","bk":"100%","src":"网传"}},"深圳大学附属中学（中心校区）":{"2024":{"r6":"33.3%+","tk":"90%","bk":"—","src":"网传"},"2025":{"r6":"44.0%","tk":"94%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"≈50%","tk":"95%","bk":"100%","src":"网传"}},"育才中学（深云校区）":{"2024":{"r6":"31.4%","tk":"—","bk":"—","src":"网传"},"2025":{"r6":"41.7%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"53%+","tk":"96%","bk":"—","src":"喜报"}},"北京师范大学南山附属学校（高中部）":{"2025":{"r6":"31.9%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"42.5%","tk":"92.16%","bk":"—","src":"喜报"}},"南山外国语学校（集团）高级中学":{"2024":{"r6":"29.3%","tk":"85.07%","bk":"—","src":"喜报"},"2025":{"r6":"33.2%","tk":"89.32%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"43.07%","tk":"90.06%","bk":"—","src":"网传"}},"深圳市第二高级中学":{"2024":{"r6":"20%+","tk":"88.27%","bk":"99.6%","src":"网传/官媒"},"2025":{"r6":"30%+","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"41.7%","tk":"—","bk":"—","src":"网传"}},"育才一中（原育才中学蛇口校区）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"南头中学":{"2024":{"r6":"—","tk":"42%","bk":"—","src":"汇总"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"10.27%","tk":"62%+","bk":"—","src":"喜报"}},"南山实验教育集团华侨城高级中学":{"2024":{"r6":"—","tk":"40%","bk":"—","src":"汇总"},"2025":{"r6":"3.8%","tk":"45%","bk":"—","src":"网传（按招生数测算）"},"2026":{"r6":"12.5%+","tk":"60%+","bk":"96.95%","src":"喜报"}},"深圳大学附属中学盐田校区":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"深圳外国语学校（本部）":{"2024":{"r6":"69.2%","tk":"99%+","bk":"—","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"—","tk":"98%","bk":"100%","src":"喜报"}},"盐田高级中学":{"2024":{"r6":"—","tk":"61.3%","bk":"97.5%","src":"喜报"},"2025":{"r6":"8.7%","tk":"60.6%","bk":"97.9%","src":"汇总+喜报"},"2026":{"r6":"24.5%","tk":"73.9%","bk":"99.04%","src":"喜报"}},"盐港中学（综合高中）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳科学高中（科高）":{"2024":{"r6":"22.4%","tk":"90%+","bk":"—","src":"喜报"},"2025":{"r6":"31.7%","tk":"90%+","bk":"—","src":"汇总"},"2026":{"r6":"39.5%","tk":"90.27%","bk":"—","src":"家委/喜报"}},"龙城高级中学":{"2024":{"r6":"20%","tk":"80%","bk":"—","src":"网传/汇总"},"2025":{"r6":"27.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"30.9%","tk":"87.6%","bk":"99%+","src":"喜报"}},"深圳科学高中龙岗分校":{"2024":{"r6":"—","tk":"65%","bk":"—","src":"网传"},"2025":{"r6":"16.4%","tk":"65%","bk":"—","src":"网传"},"2026":{"r6":"20%","tk":"68%","bk":"—","src":"网传"}},"广东实验中学深圳学校":{"2024":{"r6":"5.7%","tk":"52%","bk":"≈98%","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"10.4%","tk":"—","bk":"—","src":"网传"}},"深北莫附中（深圳市第三十三高级中学）":{"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"29%（物理）","tk":"75%","bk":"98%","src":"喜报"}},"华中师范大学龙岗附属中学":{"2024":{"r6":"—","tk":"50.15%","bk":"96.83%","src":"喜报"},"2025":{"r6":"6.2%","tk":"55.03%","bk":"97.6%","src":"汇总+喜报"},"2026":{"r6":"12.5%","tk":"63.01%","bk":"99%","src":"喜报"}},"龙岗区实验高级中学（龙实高）":{"2025":{"r6":"—","tk":"28%","bk":"91%","src":"网传"},"2026":{"r6":"—","tk":"41%","bk":"96%","src":"家委"}},"深圳市第三高级中学（国内高考班）":{"2024":{"r6":"—","tk":"48.3%","bk":"90.8%","src":"汇总"},"2025":{"r6":"0.8%","tk":"41.6%","bk":"90.8%","src":"汇总（按招生数测算）"},"2026":{"r6":"2.6%","tk":"30.2%","bk":"93%","src":"汇总"}},"平冈中学":{"2025":{"r6":"—","tk":"14%","bk":"80%+","src":"汇总"},"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"深圳启元中学（市二十九高）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"横岗高级中学":{"2026":{"r6":"—","tk":"14.48%","bk":"80.1%","src":"喜报"}},"平湖外国语学校":{"2024":{"r6":"—","tk":"12%","bk":"66%（2023届）","src":"学校口径"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"—","tk":"—","bk":"82%","src":"学校/家长会口径"}},"龙岗区第二高级中学（原布吉高级中学）":{"2024":{"r6":"—","tk":"—","bk":"70.8%","src":"网传"},"2026":{"r6":"0.3%","tk":"10%","bk":"72.1%","src":"汇总"}},"布吉中学":{"2024":{"r6":"—","tk":"—","bk":"55.2%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"宝安中学（集团）高中部":{"2024":{"r6":"34.4%","tk":"91%","bk":"—","src":"喜报"},"2025":{"r6":"44.1%","tk":"93%","bk":"—","src":"汇总+家委"},"2026":{"r6":"51.86%","tk":"94.43%","bk":"—","src":"喜报"}},"南方科技大学附属中学":{"2024":{"r6":"29.1%","tk":"85%","bk":"—","src":"喜报"},"2025":{"r6":"36.25%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"36.5%","tk":"—","bk":"—","src":"汇总"}},"新安中学（集团）高中部":{"2025":{"r6":"15.63%","tk":"79.8%","bk":"—","src":"汇总"},"2026":{"r6":"16.9%+","tk":"—","bk":"—","src":"网传（按招生数测算）"}},"松岗中学":{"2025":{"r6":"—","tk":"58.9%","bk":"99.2%（纯文化）","src":"汇总（纯文化口径）"},"2026":{"r6":"13.9%","tk":"—","bk":"—","src":"汇总"}},"宝安第一外国语学校":{"2024":{"r6":"—","tk":"58.1%","bk":"—","src":"汇总"},"2025":{"r6":"4%","tk":"61.3%","bk":"—","src":"网传"},"2026":{"r6":"8%","tk":"67.8%","bk":"≈100%","src":"喜报"}},"龙津中学":{"2025":{"r6":"3.2%","tk":"24%","bk":"≈90%","src":"学校招生群"},"2026":{"r6":"2.6%","tk":"32.7%","bk":"92.98%","src":"喜报"}},"燕川中学":{"2025":{"r6":"—","tk":"10%+","bk":"74.89%","src":"网传"},"2026":{"r6":"—","tk":"18%","bk":"85%","src":"汇总"}},"二高宝安高中部":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"西乡中学":{"2025":{"r6":"—","tk":"29%","bk":"83%","src":"汇总"},"2026":{"r6":"1.6%","tk":"—","bk":"—","src":"汇总"}},"福海中学":{"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"第七高级中学":{"2024":{"r6":"—","tk":"25.6%","bk":"—","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"喜报"}},"石岩外国语学校":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"沙井中学":{"2025":{"r6":"—","tk":"—","bk":"35%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"龙华高级中学":{"2024":{"r6":"10%+","tk":"≈55%","bk":"100%","src":"喜报"},"2025":{"r6":"17.33%","tk":"63%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"20%+","tk":"70%+","bk":"100%","src":"喜报"}},"深圳外国语学校龙华高中部":{"2024":{"r6":"—","tk":"73%","bk":"—","src":"网传"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"20%","tk":"—","bk":"—","src":"网传（按招生数测算）"}},"深圳市红山中学":{"2024":{"r6":"1.5%","tk":"30%","bk":"—","src":"网传"},"2025":{"r6":"—","tk":"36%","bk":"95%","src":"官方宣讲"},"2026":{"r6":"6.7%","tk":"48.02%","bk":"98.49%","src":"汇总（按招生数测算）"}},"深圳市格致中学":{"2024":{"r6":"1.3%","tk":"30%","bk":"—","src":"网传"},"2026":{"r6":"8%","tk":"50.71%","bk":"99.16%","src":"喜报"}},"深圳第二外国语学校":{"2024":{"r6":"—","tk":"40%","bk":"96%","src":"网传"},"2025":{"r6":"2.3%","tk":"30%+（纯文化）/40%+（含艺体）","bk":"95%+","src":"汇总（按招生数测算）"},"2026":{"r6":"2.9%+","tk":"—","bk":"—","src":"汇总"}},"深圳市龙华外国语高级中学":{"2025":{"r6":"15%","tk":"—","bk":"80%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"学校/家长会口径"}},"深圳市致理中学":{"2026":{"r6":"—","tk":"13.3%","bk":"88.3%","src":"家委"}},"大湾区大学附属中学（深圳）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"观澜中学":{"2026":{"r6":"0.6%","tk":"8.4%","bk":"82%+","src":"汇总"}},"深圳益新中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"龙华中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市艺术高中":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市曙光中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳创新高级中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验光明部":{"2025":{"r6":"17.2%","tk":"70.3%","bk":"—","src":"汇总"},"2026":{"r6":"25%+","tk":"81.19%","bk":"—","src":"喜报"}},"中科附高":{"2024":{"r6":"4.6%","tk":"50.1%","bk":"98.4%","src":"喜报（按招生数测算）"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"7.4%","tk":"55.03%","bk":"—","src":"喜报（实考665人测算）"}},"深大附实验":{"2024":{"r6":"3.5%","tk":"41%","bk":"95%","src":"喜报"},"2025":{"r6":"6.8%","tk":"45%","bk":"95%","src":"汇总（按招生数测算）"},"2026":{"r6":"8.3%","tk":"55.4%","bk":"97%","src":"汇总（按招生数测算）"}},"深理工附中":{"2025":{"r6":"—","tk":"—","bk":"—","src":"红榜"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"光明区高级中学":{"2024":{"r6":"—","tk":"35.1%","bk":"97.3%","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"光明中学":{"2026":{"r6":"1.5%","tk":"26.1%","bk":"96.1%","src":"喜报"}},"深高东":{"2024":{"r6":"—","tk":"68%","bk":"—","src":"汇总"},"2025":{"r6":"14.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"16%+","tk":"70.1%","bk":"—","src":"喜报"}},"东师附深":{"2024":{"r6":"1.0%","tk":"23%","bk":"—","src":"喜报"},"2025":{"r6":"5.3%","tk":"≈49%","bk":"98%","src":"汇总+网传"},"2026":{"r6":"—","tk":"58.1%（物理）/55.3%（历史）","bk":"98.6%","src":"家委"}},"深技大附中":{"2024":{"r6":"1.7%","tk":"34.4%","bk":"87.9%","src":"喜报"},"2025":{"r6":"—","tk":"30%+","bk":"89%","src":"网传"},"2026":{"r6":"—","tk":"45%+","bk":"90%","src":"汇总"}},"坪山高级中学":{"2026":{"r6":"0.8%","tk":"27.7%","bk":"88%","src":"喜报"}},"聚龙科学":{"2025":{"r6":"—","tk":"—","bk":"71.25%（纯文化）","src":"网传"},"2026":{"r6":"0.3%","tk":"11%","bk":"82%","src":"汇总"}},"人大附中深圳学校":{"2024":{"r6":"—","tk":"75%","bk":"—","src":"网传"},"2025":{"r6":"18.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"25%","tk":"85.4%","bk":"—","src":"喜报"}},"红岭教育集团大鹏华侨中学":{"2026":{"r6":"—","tk":"20%+","bk":"80%+","src":"汇总"}},"深圳市第二实验学校明远高中":{"2026":{"r6":"—","tk":"—","bk":"65%+","src":"汇总"}},"深圳市第二高级中学深汕实验学校":{"2025":{"r6":"—","tk":"—","bk":"50%+","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深高高中园·创新":{"2025":{"r6":"10%+","tk":"50%","bk":"96.2%","src":"汇总"},"2026":{"r6":"5.5%","tk":"50%+","bk":"97%","src":"汇总（按招生数测算）"}},"深高高中园·理慧":{"2025":{"r6":"3.44%","tk":"30%+","bk":"90%","src":"汇总"},"2026":{"r6":"2.9%","tk":"36%","bk":"93%","src":"汇总（按招生数测算）"}},"深高高中园·文博":{"2025":{"r6":"1.0%","tk":"20%+","bk":"88%","src":"汇总"},"2026":{"r6":"1.5%","tk":"27%","bk":"90%","src":"汇总（按招生数测算）"}},"深高高中园·有为":{"2026":{"r6":"2%","tk":"15%+","bk":"72%","src":"汇总（按招生数测算）"}},"深外高中园·弘知":{"2025":{"r6":"—","tk":"27%","bk":"90%+","src":"喜报"},"2026":{"r6":"2%+","tk":"35%+","bk":"95%+","src":"汇总"}},"深外高中园·致远":{"2025":{"r6":"—","tk":"30.4%","bk":"88.9%","src":"喜报"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深外高中园·博雅":{"2025":{"r6":"—","tk":"20%","bk":"70%","src":"网传"},"2026":{"r6":"0.9%","tk":"30.8%","bk":"91.5%","src":"汇总（按招生数测算）"}},"深外高中园·理工":{"2026":{"r6":"0.8%","tk":"—","bk":"—","src":"汇总（按招生数测算）"}},"深实验高中园·明理":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验高中园·至臻":{"2026":{"r6":"—","tk":"—","bk":"—","src":"汇总"}},"深实验高中园·卓越":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验高中园·崇文":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深中高中园·数理":{"2026":{"r6":"5%","tk":"22%","bk":"75%","src":"汇总"}},"深中高中园·实验":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深中高中园·科技":{"2026":{"r6":"—","tk":"22%","bk":"75%","src":"汇总"}}};
+  var YEARS = ['2026','2025','2024'];
+  var COLS = [['r6','600分率'],['tk','特控率'],['bk','本科率']];
+
+  function norm(s){
+    return (s||'').replace(/[\s\uFEFF]/g,'')
+      .replace(/^[🏫🔄📌⭐️\ufe0f]+/,'')
+      .replace(/[（(]\s*(一园[^）)]*|[^）)]*联动展示)\s*[）)]$/,'')
+      .trim();
+  }
+  function pick(key){
+    if(DATA[key]) return key;
+    var best=null;
+    for(var k in DATA){ if(key.indexOf(k)===0 && (!best||k.length>best.length)) best=k; }
+    return best;
+  }
+  function num(v){
+    if(!v) return null;
+    var s=String(v).replace(/[（(][^）)]*[）)]/g,'').replace(/\//g,' ');
+    var m=s.match(/-?\d+(?:\.\d+)?/);
+    return m?parseFloat(m[0]):null;
+  }
+  // 百分比列压缩：双口径取第一个、去掉括号说明
+  function compactPct(v){
+    if(!v||v==='—') return '—';
+    var t=String(v).split('/')[0]
+      .replace(/[（(][^）)]*[）)]/g,'')
+      .trim();
+    return t||'—';
+  }
+  function mk(cls, txt, title){
+    var e=document.createElement('span');
+    e.className='gkc'+' '+cls;
+    e.textContent=txt;
+    if(title) e.title=title;
+    return e;
+  }
+
+  function makeTable(key, opt){
+    opt = opt||{};
+    var d = DATA[key];
+    var wrap = document.createElement('span');
+    wrap.className='gkwrap';
+    var box = document.createElement('span');
+    box.className='gkbox';
+    var t = document.createElement('span');
+    t.className='gktbl';
+    t.appendChild(mk('hd gy','年份'));
+    COLS.forEach(function(c){ t.appendChild(mk('hd', c[1])); });
+
+    var any=false;
+    YEARS.forEach(function(y, ri){
+      var row=d[y]||{};
+      var yc='y'+y.slice(2);
+      t.appendChild(mk('gy '+yc, y));
+      COLS.forEach(function(c){
+        var k=c[0], raw=row[k]||'—';
+        var txt=compactPct(raw);
+        if(txt!=='—') any=true;
+        var cell=mk(yc+(txt==='—'?' nil':''), txt, (raw&&raw!=='—')?raw:'');
+        // 与上一年（更早一年）比较
+        if(txt!=='—' && YEARS[ri+1]){
+          var nraw=(d[YEARS[ri+1]]||{})[k]||'—';
+          var ntxt=compactPct(nraw);
+          if(ntxt!=='—'){
+            var a=num(txt), b=num(ntxt);
+            if(a!==null && b!==null){
+              if(a>b+0.3) cell.innerHTML=txt+'<i class="gkup">▲</i>';
+              else if(a<b-0.3) cell.innerHTML=txt+'<i class="gkdn">▼</i>';
+            }
+          }
+        }
+        t.appendChild(cell);
+      });
+    });
+
+    if(!any){
+      wrap.className='gkwrap gknone';
+      box.className='gkbox none';
+      box.textContent='该校 2024–2026 三年 600分率 / 特控率 / 本科率 均未公开';
+      wrap.appendChild(box);
+      return wrap;
+    }
+    var src=(d['2026']||{}).src||'';
+    wrap.title='2026 数据源：'+(src||'未公开')+'｜▲▼＝该年较上一年升降；「—」＝当年未公开，不做估算';
+    box.appendChild(t);
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  var hit=0, miss=[];
+  document.querySelectorAll('details.card > summary').forEach(function(sm){
+    var nmEl = sm.querySelector('.nm'); if(!nmEl) return;
+    var raw = nmEl.textContent.replace(/[\s\uFEFF]/g,'');
+    if(raw.indexOf('高中园')>=0){ return; }          // 园区合并卡在卡内单独渲染
+    var key = pick(norm(raw)); if(!key){ miss.push(norm(raw)); return; }
+    if(sm.querySelector('.gkwrap')) return;
+    var w = makeTable(key);
+    sm.classList.add('has-gk');
+    var arrow=sm.querySelector('.arrow');
+    if(arrow) sm.insertBefore(w,arrow); else sm.appendChild(w);
+    hit++;
+  });
+
+  // 园区合并卡：在每校小标题下渲染
+  var parkHit=0;
+  document.querySelectorAll('details.card').forEach(function(card){
+    var nm=card.querySelector('summary .nm'); if(!nm) return;
+    if(nm.textContent.indexOf('高中园')<0) return;
+    card.querySelectorAll('.cardbody h4').forEach(function(h4){
+      var t=h4.textContent; var best=null;
+      for(var k in DATA){
+        var i=k.indexOf('·'); if(i<0) continue;
+        var sub=k.slice(i+1);
+        if(sub && t.indexOf(sub)>=0 && (!best||sub.length>best.length)) best=k;
+      }
+      if(!best) return;
+      if(h4.nextElementSibling && h4.nextElementSibling.classList &&
+         h4.nextElementSibling.classList.contains('gkwrap')) return;
+      var w=makeTable(best);
+      h4.parentNode.insertBefore(w, h4.nextSibling);
+      parkHit++;
+    });
+  });
+
+  // ---------- 总览 → 档案：点学校名跳转 ----------
+  var schools = document.getElementById('schools');
+  if(schools){
+    var cardByRank={}, elByRank={};
+    Array.prototype.forEach.call(schools.querySelectorAll('details.card'), function(card,i){
+      if(!card.id) card.id='sc-'+(i+1);
+      var sm=card.querySelector('summary');
+      var metaEl=sm?sm.querySelector('.meta'):null;
+      var meta=metaEl?(metaEl.textContent||''):'';
+      var m=meta.match(/排位\s*([\d\/]+)/);
+      if(m) m[1].split('/').forEach(function(r){
+        r=(r||'').trim(); if(r && !cardByRank[r]) cardByRank[r]=card;
+      });
+      Array.prototype.forEach.call(card.querySelectorAll('.cardbody h4'), function(h4){
+        var mm=(h4.textContent||'').match(/排位\s*([\d\/]+)/);
+        if(!mm) return;
+        mm[1].split('/').forEach(function(r){
+          r=(r||'').trim(); if(r && !elByRank[r]) elByRank[r]=h4;
+        });
+      });
+    });
+
+    var ovTable=document.querySelector('#overview table');
+    var linked=0, lost=[];
+    if(ovTable){
+      Array.prototype.forEach.call(ovTable.querySelectorAll('tbody tr'), function(tr){
+        var tds=tr.children;
+        if(!tds || tds.length<2) return;
+        var m=(tds[0].textContent||'').trim().match(/^(\d+)$/);
+        if(!m) return;
+        var r=m[1];
+        var card=cardByRank[r]||null;
+        var el=elByRank[r]||null;
+        if(!card && el){
+          var p=el;
+          while(p && p.tagName!=='DETAILS') p=p.parentNode;
+          card=p;
+        }
+        if(!card){ lost.push(r); return; }
+        var host=tds[1].querySelector('b')||tds[1];
+        if(host.querySelector('a.jump')) return;
+        var a=document.createElement('a');
+        a.className='jump';
+        a.href='#'+card.id;
+        a.setAttribute('data-sc', card.id);
+        a.title='跳到下方档案';
+        a._el=el;
+        while(host.firstChild) a.appendChild(host.firstChild);
+        host.appendChild(a);
+        linked++;
+      });
+    }
+
+    document.addEventListener('click', function(e){
+      var t=e.target, a=null;
+      while(t && t!==document){
+        if(t.tagName==='A' && t.className && (' '+t.className+' ').indexOf(' jump ')>=0){ a=t; break; }
+        t=t.parentNode;
+      }
+      if(!a) return;
+      e.preventDefault();
+      var card=document.getElementById(a.getAttribute('data-sc'));
+      if(!card) return;
+      if(card.style.display==='none'){
+        var allChip=schools.querySelector('.chip');
+        if(allChip) allChip.click();
+      }
+      card.open=true;
+      var el=a._el;
+      setTimeout(function(){
+        var target=el||card;
+        var y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-76;
+        window.scrollTo(0, y<0?0:y);   // 长距离直接跳，避免平滑滚动拖 1 秒以上
+        card.classList.add('gk-flash');
+        setTimeout(function(){ card.classList.remove('gk-flash'); },1500);
+        if(el){
+          el.classList.add('gk-flash-h4');
+          setTimeout(function(){ el.classList.remove('gk-flash-h4'); },1700);
+        }
+      },50);
+    });
+
+    // 总览提示
+    var ovNote=document.querySelector('#overview .secnote');
+    if(ovNote && !ovNote.querySelector('.jump-tip')){
+      var sp=document.createElement('span');
+      sp.className='jump-tip';
+      sp.innerHTML=' 💡 点表格里的<b>学校名</b>可直接跳到下方对应档案。';
+      ovNote.appendChild(sp);
+    }
+    console.log('[jump] 已挂链接', linked, '未匹配排位', lost.length, lost.slice(0,6));
+  }
+
+  // 档案区说明补一句
+  document.querySelectorAll('section#schools > p.secnote').forEach(function(p){
+    var sp=p.querySelector('.gk-tip');
+    if(!sp){
+      sp=document.createElement('span'); sp.className='gk-tip'; p.appendChild(sp);
+    }
+    sp.innerHTML=' <b>卡片头部「近三年高考」小表＝年份竖排 × 三个维度</b>（600分率 / 特控率 / 本科率），2026 一行高亮，▲▼ 为该年较上一年的升降，「—」为该年未公开。';
+  });
+
+  // 免责区补一行口径说明
+  var si = document.querySelector('#disclaimer .srcinfo');
+  if(si){
+    var row = si.querySelector('.gk-src');
+    if(!row){
+      row=document.createElement('div');
+      row.className='srcinfo-row gk-src';
+      var anchor = si.querySelector('.srcinfo-row:last-child');
+      si.insertBefore(row, anchor);
+    }
+    row.innerHTML = '<span class="srcinfo-k">高考三年数据</span><span class="srcinfo-v">'+
+      '卡片头部「近三年高考」小表：左列年份自上而下 2026 → 2025 → 2024，表头三个维度 <b>600分率 / 特控率 / 本科率</b>；2026 行高亮，▲▼ 表示该年较上一年升降（只在同口径之间比较）。'+
+      '<b>该校最高分、班级均分、录取去向等非统一口径指标不在此表呈现</b>，详见各校卡片正文。'+
+      '<b>600分率</b>多为「600分以上人数 ÷ 当年招生或实考人数」测算，分母口径各校不一；<b>特控率</b>有纯文化／含艺体两种口径，小表取该校主口径，双口径原文见单元格悬停提示与卡片正文；'+
+      '<b>本科率</b>除标注外为全校口径；标注「—」＝该校该年未公开，不做估算；标注「网传」的为未经校方确认的流传数据。'+
+      '数据交叉核对自各校喜报、家委会统计、南方都市报/读特等媒体报道及第三方汇总，非官方统一发布。</span>';
+  }
+
+  console.log('[gk3y] 卡片', hit, '园区子校', parkHit, '未匹配', miss.length, miss.slice(0,5));
+})();
+</script>
+<!--GK3Y-END-->
+
+
+<script src="/dock.js"></script>
+<!--pz-floatnav-->
+<style id="pzfn-css">
+#pzfn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;flex-direction:column;gap:8px;align-items:flex-end;-webkit-tap-highlight-color:transparent}
+#pzfn a,#pzfn button{margin:0;display:flex;align-items:center;gap:5px;height:40px;padding:0 13px;border-radius:99px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#334155;font-size:13px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.10);font-family:inherit;transition:opacity .22s,transform .22s,background .22s}
+#pzfn .pzfn-i{font-size:15px;line-height:1;font-weight:700}
+#pzfn .pzfn-ts{display:none}
+#pzfn a.pzfn-home{opacity:.72;background:rgba(255,255,255,.90)}
+#pzfn a.pzfn-home:hover,#pzfn a.pzfn-home:active{opacity:1;background:rgba(255,255,255,.97)}
+#pzfn button.pzfn-top{opacity:0;transform:translateY(8px);pointer-events:none}
+#pzfn button.pzfn-top.on{opacity:.90;transform:none;pointer-events:auto}
+#pzfn button.pzfn-top:hover,#pzfn button.pzfn-top:active{opacity:1;background:rgba(255,255,255,.97)}
+@media (max-width:480px){
+  #pzfn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:7px}
+  #pzfn a,#pzfn button{height:37px;padding:0 11px;font-size:13.2px;gap:4px}
+  #pzfn .pzfn-i{font-size:14px}
+  #pzfn .pzfn-tf{display:none}
+  #pzfn .pzfn-ts{display:inline}
+}
+@media print{#pzfn{display:none}}
+</style>
+<div id="pzfn" role="navigation" aria-label="页面快捷导航">
+  <a class="pzfn-home" href="../" aria-label="回到总目录" title="回到总目录"><span class="pzfn-i">&#8962;</span><span class="pzfn-tf">总目录</span><span class="pzfn-ts">目录</span></a>
+  <button class="pzfn-top" type="button" aria-label="回到顶部" title="回到顶部"><span class="pzfn-i">&uarr;</span><span class="pzfn-tf">顶部</span><span class="pzfn-ts">顶部</span></button>
+</div>
+<script id="pzfn-js">
+(function(){
+  var box=document.getElementById('pzfn'); if(!box||box.getAttribute('data-ready')) return;
+  box.setAttribute('data-ready','1');
+  var topBtn=box.querySelector('.pzfn-top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){ var y=window.pageYOffset||document.documentElement.scrollTop||0; topBtn.classList.toggle('on', y>320); }
+  var tick=false;
+  window.addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; sync(); }); },{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  topBtn.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+<!--/pz-floatnav-->
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* 页面级补充样式 */
+.wchk {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid #D5DCE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #fff;
+  background: #fff;
+  flex: 0 0 40rpx;
+}
+.wchk.on {
+  background: #FF9F0A;
+  border-color: #FF9F0A;
+}
+
+.pill {
+  white-space: nowrap;
+}

@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>志愿体检 · 梯度与模拟</title><style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+     background:#E7ECF4;display:flex;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:812px;flex:0 0 375px;max-width:375px;background:var(--bg);position:relative;overflow:hidden;
+       display:flex;flex-direction:column;color:var(--ink)}
+.phone.on{border-radius:0}
+:root{--bg:#F2F5FA;--card:#FFFFFF;--ink:#101828;--ink2:#5C6B82;--ink3:#93A0B4;
+--line:#EBEFF6;--primary:#1F4DD8;--primary2:#3F7BFF;--soft:#EAF0FF;
+--rush:#F6484F;--rushbg:#FFF0F0;--steady:#2E7BF6;--steadybg:#EDF4FF;
+--safe:#0FA97B;--safebg:#E8F8F1;--fallback:#7A8AA3;--fallbackbg:#F1F4F8;
+--warn:#F79009;--warnbg:#FFF7E6}
+/* ---- 状态栏 ---- */
+.sb{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 15px 0 26px;font-size:13px;font-weight:600;letter-spacing:.2px}
+.sb .r{display:flex;align-items:center;gap:4px}
+.sb .bar{width:14px;height:9px;border:1px solid currentColor;border-radius:2.5px;position:relative;opacity:.9}
+.sb .bar:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:8px;background:currentColor;border-radius:1px}
+.sb .dot{width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.85}
+/* ---- 导航栏 ---- */
+.nav{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav h1{font-size:17px;font-weight:600;letter-spacing:.3px}
+.nav .back{position:absolute;left:14px;top:12px}
+.nav .act{position:absolute;right:14px;top:12px;font-size:13px;color:var(--primary);font-weight:500}
+/* ---- 内容 ---- */
+.body{flex:1;overflow:hidden;padding:4px 16px 0}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+.pad{padding:14px}
+.mb8{margin-bottom:8px}.mb10{margin-bottom:10px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.t15{font-size:15px}.t17{font-size:17px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}
+.c2{color:var(--ink2)}.c3{color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:6px;
+      font-size:11px;font-weight:600;background:var(--soft);color:var(--primary)}
+.chip.g{background:var(--safebg);color:var(--safe)}
+.chip.o{background:var(--warnbg);color:#B45309}
+.chip.r{background:var(--rushbg);color:var(--rush)}
+.chip.n{background:var(--fallbackbg);color:var(--fallback)}
+.pill{height:24px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:600;
+      display:inline-flex;align-items:center}
+.pill.r{background:var(--rushbg);color:var(--rush)}
+.pill.s{background:var(--steadybg);color:var(--steady)}
+.pill.g{background:var(--safebg);color:var(--safe)}
+.pill.n{background:var(--fallbackbg);color:var(--fallback)}
+.hr{height:1px;background:var(--line)}
+/* ---- 底部 tabbar ---- */
+.tab{flex:0 0 86px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+     display:flex;padding-bottom:24px}
+.tab .it{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+         color:#A6B0C2;font-size:10px;font-weight:500;padding-top:6px}
+.tab .it.on{color:var(--primary)}
+.tab .bt{width:24px;height:24px}
+/* ---- 通用 ---- */
+.hero{background:linear-gradient(135deg,#1B3FA8 0%,#2C63E8 52%,#4B8BFF 100%);border-radius:16px;
+      color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden;
+      box-shadow:0 8px 22px rgba(31,77,216,.28)}
+.hero:after{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%)}
+.hero .big{font-size:38px;font-weight:700;line-height:1;letter-spacing:-1px}
+.hero .unit{font-size:13px;font-weight:500;opacity:.85;margin-left:3px}
+.hero .sub{font-size:11.5px;opacity:.82}
+.pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:3px;background:#fff}
+.track{height:6px;border-radius:3px;background:#EFF2F8;overflow:hidden}
+.track>i{display:block;height:100%;border-radius:3px}
+.grid3{display:flex;gap:8px}
+.grid3>div{flex:1;background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;
+           box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.04)}
+.grid3 .v{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.grid3 .k{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.schoolrow{padding:11px 12px;display:flex;align-items:center;gap:10px}
+.schoolrow+.schoolrow{border-top:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;flex:0 0 34px}
+.slot{display:flex;align-items:center;gap:10px;padding:0 12px;height:47px}
+.slot+.slot{border-top:1px solid var(--line)}
+.slot .no{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+          font-size:11.5px;font-weight:700;flex:0 0 22px}
+.slot .nm{font-size:14px;font-weight:600;line-height:1.15}
+.slot .meta{font-size:10.5px;color:var(--ink3);margin-top:2px}
+.grab{width:16px;display:flex;flex-direction:column;gap:2px;align-items:center;opacity:.35}
+.grab i{width:12px;height:1.6px;background:var(--ink2);border-radius:1px}
+.searchbar{height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:7px;
+           padding:0 12px;font-size:13px;color:var(--ink3);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chips .c{height:26px;padding:0 11px;border-radius:13px;background:#fff;color:var(--ink2);
+          font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap;
+          border:1px solid transparent}
+.chips .c.on{background:var(--primary);color:#fff;font-weight:600}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:8px;width:1.5px;background:var(--line)}
+.tl .n{position:relative;padding-bottom:14px}
+.tl .n:before{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;
+              background:#fff;border:2px solid var(--primary)}
+.tl .n.dim:before{border-color:#CBD5E4}
+.footbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:9px 16px 10px;display:flex;gap:10px}
+.btn{flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+     font-size:14.5px;font-weight:600}
+.btn.p{background:linear-gradient(135deg,#2C63E8,#4B8BFF);color:#fff;box-shadow:0 6px 16px rgba(44,99,232,.3)}
+.btn.g{background:#F1F4FA;color:var(--ink2)}
+.dash{border:1.2px dashed #C9D5E8;border-radius:12px;background:linear-gradient(180deg,#FBFDFF,#F6F9FF)}
+.legend{display:flex;gap:10px;font-size:10.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.note{font-size:10px;color:var(--ink3);line-height:1.5}
+.radar-lab{font-size:9.5px;fill:#5C6B82}
+.tick{font-size:9px;fill:#93A0B4}
+</style><style>html,body{margin:0;padding:0;background:#F2F5FA;display:block;overflow:hidden}.phone{position:absolute;left:0;top:0}</style></head><body><div class="phone on">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>志愿体检</h1><div class="act">重新模拟</div></div>
+<div class="body">
+  <div class="card pad mb12" style="background:linear-gradient(135deg,#FFF8EC,#FFFDF8);border:1px solid #FDE9C8">
+    <div class="row" style="gap:10px">
+      <div style="width:38px;height:38px;border-radius:12px;background:#FFF0D6;display:flex;
+           align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#B45309">2</div>
+      <div><div class="t15 w6">发现 2 项可优化</div>
+        <div class="t11 c2" style="margin-top:3px;line-height:1.45">前 10 名只占 6 席，末位落差收窄到 13 分；走读已勾 4 个。</div></div>
+    </div>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="row between mb8"><span class="t13 w6">志愿梯度 vs 预估分</span>
+      <div class="legend"><span><i style="background:#F6484F"></i>冲</span>
+        <span><i style="background:#2E7BF6"></i>稳</span><span><i style="background:#0FA97B"></i>保</span>
+        <span><i style="background:#7A8AA3"></i>兜</span></div></div>
+    <svg width="311" height="112" viewBox="0 0 311 112"><rect x="26" y="27.7" width="277" height="12" fill="rgba(46,107,240,.07)"/><line x1="26" y1="27.7" x2="303" y2="27.7" stroke="#2E6BF0" stroke-width="1.2" stroke-dasharray="4 3"/><text x="303" y="23.7" font-size="9" fill="#2E6BF0" text-anchor="end">预估 590</text><line x1="26.0" y1="25.4" x2="26.0" y2="98" stroke="#F6484F" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="26.0" cy="25.4" r="3.2" fill="#F6484F"/><text class="tick" x="26.0" y="109" text-anchor="middle">1</text><line x1="51.2" y1="27.7" x2="51.2" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="51.2" cy="27.7" r="3.2" fill="#2E7BF6"/><text class="tick" x="51.2" y="109" text-anchor="middle">2</text><line x1="76.4" y1="31.2" x2="76.4" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="76.4" cy="31.2" r="3.2" fill="#2E7BF6"/><text class="tick" x="76.4" y="109" text-anchor="middle">3</text><line x1="101.5" y1="34.7" x2="101.5" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="101.5" cy="34.7" r="3.2" fill="#2E7BF6"/><text class="tick" x="101.5" y="109" text-anchor="middle">4</text><line x1="126.7" y1="35.9" x2="126.7" y2="98" stroke="#2E7BF6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="126.7" cy="35.9" r="3.2" fill="#2E7BF6"/><text class="tick" x="126.7" y="109" text-anchor="middle">5</text><line x1="151.9" y1="37.1" x2="151.9" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="151.9" cy="37.1" r="3.2" fill="#0FA97B"/><text class="tick" x="151.9" y="109" text-anchor="middle">6</text><line x1="177.1" y1="40.6" x2="177.1" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="177.1" cy="40.6" r="3.2" fill="#0FA97B"/><text class="tick" x="177.1" y="109" text-anchor="middle">7</text><line x1="202.3" y1="45.3" x2="202.3" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="202.3" cy="45.3" r="3.2" fill="#0FA97B"/><text class="tick" x="202.3" y="109" text-anchor="middle">8</text><line x1="227.5" y1="50.0" x2="227.5" y2="98" stroke="#0FA97B" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="227.5" cy="50.0" r="3.2" fill="#0FA97B"/><text class="tick" x="227.5" y="109" text-anchor="middle">9</text><line x1="252.6" y1="57.0" x2="252.6" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="252.6" cy="57.0" r="3.2" fill="#7A8AA3"/><text class="tick" x="252.6" y="109" text-anchor="middle">10</text><line x1="277.8" y1="61.7" x2="277.8" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="277.8" cy="61.7" r="3.2" fill="#7A8AA3"/><text class="tick" x="277.8" y="109" text-anchor="middle">11</text><line x1="303.0" y1="79.3" x2="303.0" y2="98" stroke="#7A8AA3" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="303.0" cy="79.3" r="3.2" fill="#7A8AA3"/><text class="tick" x="303.0" y="109" text-anchor="middle">12</text></svg>
+  </div>
+
+  <div class="card pad mb12">
+    <div class="t13 w6 mb8">体检明细（5 条规则）</div>
+    <div class="row" style="gap:9px;padding:10px 0;">
+      <span class="chip" style="background:var(--safebg);color:var(--safe);flex:0 0 auto">通过</span>
+      <span class="t12 c2" style="line-height:1.45">梯度单调：前 10 名只占 6 席、后段每 1–6 分一所，密度随风险递增</span></div><div class="row" style="gap:9px;padding:10px 0;border-top:1px solid var(--line)">
+      <span class="chip" style="background:var(--safebg);color:var(--safe);flex:0 0 auto">提示</span>
+      <span class="t12 c2" style="line-height:1.45">志愿 11 → 12 落差 13 分（559 → 546），末位兜底余量充足</span></div><div class="row" style="gap:9px;padding:10px 0;border-top:1px solid var(--line)">
+      <span class="chip" style="background:var(--warnbg);color:var(--warn);flex:0 0 auto">提示</span>
+      <span class="t12 c2" style="line-height:1.45">冲档仅 1 所（深中 41%）—— 高分段常态，不必强凑</span></div>
+  </div>
+
+  <div class="card pad">
+    <div class="t13 w6 mb10">录取模拟（平行志愿 + 名额分配）</div>
+    <div class="row between" style="background:var(--soft);border-radius:11px;padding:11px 12px">
+      <div><div class="t11" style="color:#1F4DD8">最可能录取</div>
+        <div class="t15 w7" style="margin-top:3px;color:#1F4DD8">志愿 2 · 深圳实验学校</div></div>
+      <div style="text-align:right"><div class="t17 w7" style="color:#1F4DD8">29%</div>
+        <div class="t11" style="color:#5B7AD0">第 2 志愿命中</div></div>
+    </div>
+    <div class="t11 c3" style="margin-top:8px;line-height:1.5">
+      2 万次模拟：志愿 1 命中 41%，前 4 合计 85%，前 8 达 99.9%（已含走读）。</div>
+  </div>
+</div>
+<div class="footbar"><div class="btn g">调整配比</div><div class="btn p">一键优化</div></div></div></body></html>

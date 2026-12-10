@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+
+# 浏览器自动化产生的临时配置
+.edgeprof/
+.edgeprof*/
+.edgefresh/
+.pf1/
+
+# 构建/测试临时产物（下划线开头的探针文件）
+_*.py
+_*.html
+_check.js
+_check.js.map
+
+# 截图
+mock/shots/_*.png
+
+# 本地网络备份
+*.reg
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 第三方依赖（本地临时存放，不随仓库走）
+pylibs/
+
+# 微信开发者工具私有配置
+project.private.config.json

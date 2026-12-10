@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坪山区高中情报站 · 2026中考版（大胖出品）</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1f2430; --sub:#5c6470; --line:#e6e9ef;
+  --red:#0f5c72; --red-bg:#f4fafb; --gold:#b8860b; --blue:#2563eb; --blue-bg:#eef4ff;
+  --green:#1a7f4b; --green-bg:#eefaf3; --warn-bg:#fff8e6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 60px;}
+/* header */
+.hero{background:linear-gradient(118deg,#103a52 0%,#0f5c72 58%,#117a6d 100%);color:#fff;border-radius:0 0 18px 18px;padding:34px 20px 26px;text-align:center;}
+.hero h1{font-size:26px;letter-spacing:1px;}
+  .series-line{font-size:14px;letter-spacing:2px;opacity:.85;margin-bottom:6px}
+.hero p{opacity:.92;font-size:13px;margin-top:8px;}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 12px;font-size:12px;margin:4px 3px 0;}
+.hero-flex{display:flex;align-items:center;gap:18px;max-width:1080px;margin:0 auto;text-align:left;flex-wrap:wrap;}
+.brand{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);flex:0 0 auto;}
+.hero-txt{flex:1 1 260px;min-width:230px;}
+.qrside{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;margin-left:auto;}
+.qrbox{width:112px;height:112px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+.qrbox img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated;}
+.qrtxt{font-size:12px;font-weight:700;color:#fff;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap;}
+@media(max-width:640px){.hero-flex{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;text-align:center;}
+.brand{width:64px;height:64px;border-radius:14px;padding:5px;}
+.hero-txt{min-width:0;flex:none;}
+.series-line{letter-spacing:1px;line-height:1.7;}
+.hero h1{font-size:22px;letter-spacing:.5px;}
+.hero p{font-size:12.5px;line-height:1.7;}
+.qrside{margin-left:0;}
+.qrbox{width:112px;height:112px;}.qrside{margin-left:0;}}
+/* nav */
+/* nav 醒目导航 v2（2026-10-11）：红底白胶囊 + 金色选中 */
+.nav{position:sticky;top:0;z-index:50;background:linear-gradient(118deg,#103a52 0%,#0f5c72 100%);border-bottom:none;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;justify-content:flex-start;box-shadow:0 3px 12px rgba(16,58,82,,.30);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.nav::-webkit-scrollbar{display:none;}
+.nav::before{content:"📑 目录";flex-shrink:0;align-self:center;font-size:12.5px;font-weight:800;color:#ffd54a;letter-spacing:.5px;padding-right:2px;white-space:nowrap;}
+.nav a{flex-shrink:0;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);text-decoration:none;padding:6px 14px;border-radius:99px;white-space:nowrap;transition:background .16s,color .16s,border-color .16s;}
+.nav a:hover{background:rgba(255,255,255,.34);color:#fff;border-color:#fff;}
+.nav a.on{background:#ffd54a;color:#103a52;border-color:#ffd54a;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.22);}
+section[id]{scroll-margin-top:68px;}
+/* sections */
+section{margin-top:34px;}
+h2.sec{font-size:20px;border-left:5px solid var(--red);padding-left:10px;margin-bottom:6px;}
+.secnote{font-size:12px;color:var(--sub);margin-bottom:14px;}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--sub);margin-bottom:12px;}
+.legend span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;}
+.dot-new{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:4px;vertical-align:middle;}
+.dot-warn{display:none;}
+/* table */
+.tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:1080px;}
+th{background:#fafbfc;color:var(--sub);font-weight:600;padding:9px 8px;border-bottom:2px solid var(--line);white-space:nowrap;text-align:left;}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fafcff;}
+.rank1{color:var(--red);font-weight:700;}
+.badge-new{background:var(--red);color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap;}
+.badge-gov{background:var(--blue-bg);color:var(--blue);font-size:10px;border-radius:4px;padding:1px 5px;white-space:nowrap;}
+.badge-qu{background:var(--green-bg);color:var(--green);font-size:10px;border-radius:4px;padding:1px 5px;white-space:nowrap;}
+/* filter chips */
+.chips{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;}
+.chip{font-size:13px;padding:5px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;}
+.card summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.card summary::-webkit-details-marker{display:none;}
+.card summary .nm{font-size:17px;font-weight:700;}
+.card summary .meta{font-size:12px;color:var(--sub);}
+.card summary .arrow{margin-left:auto;color:#b0b6c0;transition:.2s;font-size:12px;}
+.card[open] summary .arrow{transform:rotate(180deg);}
+.card summary:hover{background:#fafbfc;}
+.cardbody{padding:0 16px 16px;border-top:1px dashed var(--line);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+@media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+.blk{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;}
+.blk h4{font-size:13px;color:var(--red);margin-bottom:6px;}
+.blk p{margin:3px 0;color:#33383f;}
+.blk .dim{color:var(--sub);}
+.kv{font-size:12.5px;margin:2px 0;}
+.kv b{color:var(--ink);}
+.chg{background:var(--red-bg);border-left:3px solid var(--red);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12.5px;}
+.warn{background:var(--warn-bg);border-left:3px solid #eab308;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:12.5px;}
+.gap{display:none;}
+/* 推荐星级 */
+.ratingbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--sub);}
+.ratingbar b{color:var(--red);}
+.btn-star{font-size:12.5px;padding:5px 14px;border-radius:99px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer;}
+.btn-star:hover{background:var(--red-bg);}
+.btn-star.ghost{border-color:var(--line);color:var(--sub);}
+.star-cell{white-space:nowrap;}
+  .pend{font-size:11px;color:#9aa3ad;margin-top:3px;}
+.stars{display:inline-flex;gap:1px;}
+.star{position:relative;display:inline-block;font-size:17px;line-height:1;color:#d5d9df;cursor:pointer;user-select:none;transition:transform .12s;}
+.star:hover{transform:scale(1.25);}
+.star .fill{position:absolute;left:0;top:0;height:100%;overflow:hidden;color:#f5a623;pointer-events:none;white-space:nowrap;}
+.star-note{font-size:11.5px;color:var(--sub);margin-left:6px;}
+.starnum{display:inline-block;margin-left:5px;font-size:12.5px;font-weight:800;color:#f5a623;vertical-align:2px;letter-spacing:.2px;}
+.src{font-size:11px;color:#9aa1ab;}
+/* longcheng special */
+#longcheng .hero2{background:linear-gradient(118deg,#0a2f45 0%,#103a52 100%);color:#fff;border-radius:14px;padding:22px 18px;}
+#longcheng .hero2 h3{font-size:20px;}
+#longcheng .hero2 p{font-size:12.5px;opacity:.9;margin-top:6px;}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.stat .v{font-size:20px;font-weight:800;color:var(--red);}
+.stat .k{font-size:11.5px;color:var(--sub);margin-top:2px;}
+.tl{margin-top:12px;border-left:2px solid var(--red);padding-left:16px;}
+.tl .ti{position:relative;padding-bottom:14px;}
+.tl .ti::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red);}
+.tl .ti .d{font-size:12px;color:var(--red);font-weight:700;}
+.tl .ti .t{font-size:13px;}
+/* schedule */
+.tabs{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap;}
+.tab{font-size:13px;padding:6px 16px;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:none;background:#eef0f4;cursor:pointer;color:var(--sub);}
+.tab.on{background:#fff;color:var(--red);font-weight:700;}
+.sched{display:none;background:#fff;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:6px 10px;}
+.sched.on{display:block;}
+.sched table{min-width:0;font-size:12.5px;}
+.sched td:first-child{white-space:nowrap;color:var(--sub);width:90px;}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);}
+/* district switch bar */
+/* 大胖点评（表格星级下方） */
+.star-cell{white-space:normal;max-width:190px;}
+.cmt{font-size:11px;color:var(--gold);margin-top:3px;line-height:1.45;white-space:normal;}
+.cmt b{color:#8a6508;}
+
+  /* ===== 数据口径说明（逐行标签式，与系列三统一） ===== */
+  .srcinfo{background:#fff;border:1px solid #dbe7f2;border-left:4px solid #1668c7;border-radius:10px;padding:15px 20px 6px}
+  .srcinfo-t{font-size:15px;font-weight:800;color:#0a4a9e;letter-spacing:1px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .srcinfo-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d7e5f2,transparent)}
+  .srcinfo-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed #dbe7f2;font-size:12.5px;line-height:1.7;color:#4a6076}
+  .srcinfo-row:last-child{border-bottom:none}
+  .srcinfo-k{flex-shrink:0;min-width:78px;text-align:center;background:#f2f8fe;border:1px solid #d7e5f2;color:#0a4a9e;font-weight:800;font-size:12px;border-radius:6px;padding:1px 7px;margin-top:3px}
+  .srcinfo-v{flex:1;min-width:0}
+  .srcinfo-v b{color:#14293e}
+  @media (max-width:700px){
+    .srcinfo{padding:12px 13px 3px}
+    .srcinfo-row{gap:8px;padding:7px 0;font-size:12px;line-height:1.65}
+    .srcinfo-k{min-width:62px;font-size:11px;border-radius:5px}
+  }
+.badge-jz{display:inline-block;font-size:11px;color:#b45309;background:#f4fafb;border:1px dashed #f59e0b;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap;}
+.jz-bar{border:1px solid #fcd34d;background:#fffbeb;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#92400e;margin-top:10px;}
+/* ===== pk-star-ux-v2：打星控件加大（适配 OBS 浏览器源交互窗，2026-10-08） ===== */
+.stars{gap:4px;}
+.star{font-size:30px;cursor:pointer;}
+.starnum{vertical-align:0;letter-spacing:.2px;}
+.sux{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap;}
+.sux button{font-family:inherit;font-size:14px;font-weight:800;line-height:1;padding:8px;border-radius:8px;
+  border:1.5px solid #0f5c72;background:#fff;color:#0f5c72;cursor:pointer;white-space:nowrap;padding:8px;}
+.sux button:hover{background:#eaf4f6;}
+.sux button.clr{border-color:#c9ced6;color:#8b939d;padding:8px 7px;}
+.sux button:active{transform:scale(.96);}
+.gk23{display:inline-block;font-size:11px;line-height:1.6;background:#eef5ff;border:1px solid #cfe2ff;color:#1668c7;border-radius:4px;padding:0 5px;margin-bottom:3px;white-space:nowrap;font-weight:600}
+
+/* 宿舍列（表格倒数第二列）：保证房型/床型/洗浴三行的阅读宽度 */
+.tblwrap th:nth-last-child(2){min-width:88px;}
+.tblwrap td:nth-last-child(2){min-width:88px;line-height:1.5;font-size:12px;}
+.tblwrap td:nth-last-child(2) .src{color:var(--muted);font-size:11px;white-space:nowrap;}
+</style>
+<style id="pz-mtype">
+/* === mobile-type-a11y (auto) === */
+@media(max-width:820px){
+  .badge-new,.badge-gov,.badge-qu{font-size:12px;}
+  .pend,.star-note,.src,.stat .k{font-size:12.5px;}
+  footer,.cmt,.srcinfo-k,.badge-jz{font-size:12.5px;}
+  .gk23,.tblwrap td:nth-last-child(2) .src,#qrLb p.sub{font-size:12.5px;}
+  .hero p,.hero .tag,.qrtxt,.nav::before{font-size:13.2px;}
+  .secnote,.legend,.card summary .meta,.card summary .arrow{font-size:13.2px;}
+  .kv,.chg,.warn,.ratingbar{font-size:13.2px;}
+  .btn-star,.starnum,#longcheng .hero2 p,.tl .ti .d{font-size:13.2px;}
+  .sched table,.srcinfo-row,.jz-bar,.tblwrap td:nth-last-child(2){font-size:13.2px;}
+  #qrLb .qrLb-tip{font-size:13.2px;}
+  .nav a,table,.chip,.blk{font-size:14px;}
+  .blk h4,.tl .ti .t,.tab{font-size:14px;}
+}
+/* === /mobile-type-a11y === */
+</style>
+<style id="pz-brand-20261111">
+/* 子系列页 logo 放大（PC 92 / 手机 80），2026-11-11 */
+.brand{width:92px!important;height:92px!important}
+@media(max-width:820px){.brand{width:80px!important;height:80px!important}}
+</style>
+<link rel="stylesheet" href="/assets/title-std.css?v=20261206">
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-flex">
+    <img class="brand"  src="/assets/brand.webp" alt="胖说深圳中考">
+    <div class="hero-txt">
+      <div class="series-line">胖说深圳中考 · 2027届家长科普系列《二》</div>
+      <h1>🚀 坪山区高中情报站</h1>
+      <p>2026 深圳中考 · 9 所高中全维度盘点</p>
+      <span class="tag">数据截止 2026-11-04</span>
+    </div>
+    <div class="qrside">
+      <div class="qrbox"><picture><source type="image/webp" srcset="/assets/qr3.webp?v=20261118b"><img src="/assets/qr3.png?v=20261118b" alt="扫码进群·问大胖"></picture></div>
+      <div class="qrtxt">扫码进群<br>降分捡漏</div>
+    </div>
+  </div>
+</div>
+
+<div class="pznav-host" data-cur="二" data-area="pingshan"></div>
+<script src="../series.js"></script>
+<script src="../nav.js"></script>
+
+<div class="nav">
+  <a href="#overview">总览</a>
+  <a href="#schools">🏫 高中园</a>
+  <a href="#schools">9校档案</a>
+  <a href="#disclaimer">免责说明</a>
+</div>
+
+<div class="wrap">
+
+<!-- ===================== 总览 ===================== -->
+<section id="overview">
+  <h2 class="sec">一、坪山区高中总览（9 所，按 2026 AC 类排位）</h2>
+  <p class="secnote">分数与排名来自大胖《2026年深圳中考各高中排位变化2.0》；<span class="dot-new"></span>= 近一年（2025.9–2026.9）校领导层有变动；分数为住宿线，走读线另标。</p>
+  <div class="legend">
+    <span>🏷️ <span class="badge-qu">区属</span> 坪山区主管（2所）</span>
+    <span>🏷️ <span class="badge-gov">市属</span> 市教育局直属、校址在坪山区（7所）</span>
+  </div>
+  
+  <div class="ratingbar">
+    <span><b>⭐ 推荐星级</b>：大胖综合管理风格、硬件、口碑等维度给出的主观评定，仅供参考；星星右边的数字即星级读数（如 <b>4.5星</b>＝四星半）。</span>
+  </div>
+  <div class="tblwrap">
+  <table>
+    <thead><tr>
+      <th>26排名</th><th>学校</th><th>属性</th><th>26 AC线</th><th>26 D线</th><th>占地</th><th>2026 高考</th><th>规模</th><th>食堂</th><th>宿舍</th><th>领导班子</th>
+    </tr></thead>
+    <tbody>
+    <tr><td>26</td><td><b>深高东</b><br><span class="src">市属 · 深高级第二个高中部</span></td><td><span class="badge-gov">市属</span></td><td>567<br><span class="src">走读 560</span></td><td>565<br><span class="src">走读 558</span></td><td>占地面积约12.8万平方米，建筑面积18万平方米（含</td><td><span class="gk23">2023入口 AC 23位</span><br><b>600分以上160人，特控率70.1%;</b><br><span class="src">最高分688分，全省排名140名，年级前百名均分 625分</span></td><td>十二年一贯制校区，高中部办学规模60个教学班，小学初中部54</td><td>未查到栋数/档口数；设甜品屋、水果屋、生日角等分区</td><td>6人间<br>上床下桌·上下铺<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>无变动（集团党委书记邵爱国、东校区高中部执行校长吴川）；集团校长为宋德意。</td></tr>
+    <tr><td>35</td><td><b>东师附深</b><br><span class="src">市属 · 东北师大附中湾区首校</span></td><td><span class="badge-gov">市属</span></td><td>559<br><span class="src">走读 550</span></td><td>561<br><span class="src">走读 553</span></td><td>设计用地面积约3.5万平方米（34916㎡），总建筑</td><td><span class="gk23">2023入口 AC 31位</span><br><b>纯文化600分以上人数56人，较上届翻倍增长</b><br><span class="src">物理类纯文化特控率58.1%,历史类 纯文化特控率55.3%,全校本科率98.6%</span></td><td>规划36个教学班、可提供1800个学位；2026年招生计划6</td><td>两层食堂，错峰就餐</td><td>6人间<br>上下铺·实木家具<br><span class="src">独立卫浴</span></td><td>无变动（总校校长邵志豪兼任、执行校长宋锐兼党总支书记）</td></tr>
+    <tr><td>47</td><td><b>深技大附中</b><br><span class="src">市属 · 深圳技术大学直属</span></td><td><span class="badge-gov">市属</span></td><td>550<br><span class="src">走读 534</span></td><td>554<br><span class="src">走读 541</span></td><td>占地面积3.9万平方米，总建筑面积7.3万平方米</td><td><span class="gk23">2023入口 AC 48位</span><br><b>优投率45%+,本科率90%</b><br><span class="src">历史类最高分597分，省排3874名，历史类共3人进入全 省前5000名。物理类最高分630+(目前);港澳台考生最高分609分，全国排名 </span></td><td>办学规模三个年级36个教学班；2026年招生计划660人（住</td><td>1个智慧食堂：微信周末预订一周菜品、刷脸取餐（10分</td><td>含走读；6人间</td><td><span class="dot-new"></span>无变动（校长田祚鹏，2021年建校起任）</td></tr>
+    <tr><td>67</td><td><b>深实验明理</b><br><span class="src">深实高中园 · 走读分差22分</span></td><td><span class="badge-gov">市属</span></td><td>526<br><span class="src">走读 504</span></td><td>530<br><span class="src">走读 525</span></td><td>高中园占地面积约20.2万平方米（四校共享）</td><td><span class="gk23">2023入口 AC 43位</span><br><b>深实验高中园4校共600人(深实验至臻首届高考),最高分物理类652分，历史类616 分</b><br><span class="src">年级前10名650分左右，年级前300名560分左右，年级前400名550分左右，预 估特控上线人数约600+以上</span></td><td>2026年招生计划1100人（住宿生1000人、走读生100</td><td>每校独立学生食堂；园区设5大风味档口+定期新品试吃会</td><td>6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td>无变动（高中园总校长李震宇、明理高中执行校长陈燕文）</td></tr>
+    <tr><td>69</td><td><b>深实验至臻</b><br><span class="src">深实高中园 · 走读分差24分</span></td><td><span class="badge-gov">市属</span></td><td>526<br><span class="src">走读 502</span></td><td>524<br><span class="src">走读 515</span></td><td>高中园占地约20.2万平方米（四校共享）；至臻高中单</td><td><span class="gk23">2023入口 AC 73位</span><br><b>深实验高中园4校共600人(深实验至臻首届高考),最高分物理类652分，历史类616 分</b><br><span class="src">年级前10名650分左右，年级前300名560分左右，年级前400名550分左右，预 估特控上线人数约600+以上</span></td><td>规划24个班、提供1200个学位；2026年招生计划440人</td><td>园区食堂两层容2000+人，与园内三校互通使用</td><td>6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td>无变动（高中园总校长李震宇、至臻高中执行校长余小调）</td></tr>
+    <tr><td>70</td><td><b>深实验卓越</b><br><span class="src">深实高中园 · 走读分差19分</span></td><td><span class="badge-gov">市属</span></td><td>524<br><span class="src">走读 505</span></td><td>527<br><span class="src">走读 517</span></td><td>高中园占地面积约20.2万平方米（四校共享）</td><td><span class="gk23">2023入口 AC 68位</span><br><b>深实验高中园4校共600人(深实验至臻首届高考),最高分物理类652分，历史类616 分</b><br><span class="src">年级前10名650分左右，年级前300名560分左右，年级前400名550分左右，预 估特控上线人数约600+以上</span></td><td>2026年招生计划880人（住宿生800人、走读生80人，其</td><td>与园区其他校共享食堂体系（每校独立食堂+共享场馆）</td><td>6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td>无变动（高中园总校长李震宇、卓越高中执行校长刘盛举）</td></tr>
+    <tr><td>75</td><td><b>坪山高级中学</b><br><span class="src">区属老大 · 坪高教育集团牵头</span></td><td><span class="badge-qu">区属</span></td><td>518<br><span class="src">走读 499</span></td><td>534<br><span class="src">走读 523</span></td><td>占地面积9.14万平方米，建筑面积8.54万平方米</td><td><span class="gk23">2023入口 AC 69位</span><br><b>本科率88%,其中纯文化物理类89.34%,历史类79.93%</b><br><span class="src">华大学双录取线 。本科率88%,其中纯文化物理类89.34%,历史类79.93%。全口径特控上线256人， 特控率27.7%。600分以上7</span></td><td>现有约60个教学班、在校学生近3000人；2026年招生计划</td><td>三个餐厅（二楼评价好于一楼）+新疆班清真食堂；红棉餐</td><td>6-8人间<br><span class="src">部分独立</span></td><td><span class="dot-new"></span>2026.7肖小林任党委书记（原坪山区教育局副局长），校长安国强；前任书记张剑。</td></tr>
+    <tr><td>79</td><td><b>聚龙科学</b><br><span class="src">科学特色 · 坑梓街道</span></td><td><span class="badge-qu">区属</span></td><td>516<br><span class="src">走读 497</span></td><td>532<br><span class="src">走读 521</span></td><td>占地面积6.7万平方米，建筑面积11.1万平方米（基</td><td><span class="gk23">2023入口 AC 74位</span><br><b>物理类最高分656分，627,603,历史类最高598分，特控率11%,本科率82%</b></td><td>办学规模60个教学班、3000名学生；2026年招生计划11</td><td>四层超大餐厅，容3500名师生同时用餐，无需错峰</td><td>6人间<br>上床下桌<br><span class="src">独立卫浴</span></td><td>无变动（党支部书记林启达由区教育局副局长兼任、校长鲍方遒）</td></tr>
+    <tr><td>87</td><td><b>深实验崇文</b><br><span class="src">深实高中园 · 走读分差35分</span></td><td><span class="badge-gov">市属</span></td><td>506<br><span class="src">走读 471</span></td><td>529<br><span class="src">走读 515</span></td><td>高中园占地面积约20.2万平方米（四校共享）</td><td><span class="gk23">2023入口 AC 63位</span><br><b>深实验高中园4校共600人(深实验至臻首届高考),最高分物理类652分，历史类616 分</b><br><span class="src">年级前10名650分左右，年级前300名560分左右，年级前400名550分左右，预 估特控上线人数约600+以上</span></td><td>2026年招生计划990人（住宿生900人、走读生90人，其</td><td>崇文食堂两层、经营面积4299㎡，最大容3000人</td><td>6人间<br>上下铺<br><span class="src">独立卫浴</span></td><td><span class="dot-new"></span>无变动（高中园总校长李震宇、崇文高中执行校长李刚）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<!-- ===================== 逐所档案 ===================== -->
+<section id="schools">
+  <h2 class="sec">二、9 校逐所档案（点开卡片查看）</h2>
+
+  <!-- 高中园合并卡 -->
+  <details class="card s-gov">
+    <summary><span class="nm">🏫 深实验高中园（一园四校）（一园四校 · 合并讲解）</span><span class="meta">四校同园区共享配套 · 出口数据摊开列</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <p class="kv"><b>园区总述：</b>深圳市坪山区碧岭街道同富路9号（碧岭街道沙湖社区，振碧路以北、坪盐通道以西，汤坑河环绕西、北侧）。；2022年9月明理高中、崇文高中、卓越高中三校开办；2023年9月至臻高中开办；园区建设总投资近30亿元，占地面积约20.2万平方米，内设明理、崇文、卓越、至臻4所公办普通高中，办学总规模186个班</p>
+      <p class="kv"><b>共享配套：</b>园区实行“独立+共享”，打破校际界限：共享中心公共广场、综合体育馆、演艺中心、恒温游泳馆、400米标准运动场、千人礼堂、图书馆及高配实验室等地标场馆；四校均开设物理类、历史类国家课程与12种选科组合，实施“1+N”五阶课程融合授课；每校各设可容纳约3000人同时就餐的A级智慧食堂；实现“上一所高中，享四组配套”。</p>
+      <div class="grid2" style="margin-top:10px;">
+      <div class="blk"><h4>深实验明理（2026排位 67 · AC 526）</h4>
+        <p class="kv">以人文素养为底色、侧重数理科技实验特色课程，培养科学精神（理科强基方向）。</p>
+<p class="kv"><b>班型：</b>园区融合分班，班型含理科强基班、科技创新班、人文素养班、卓越班、实验班、重点班、平行班；高一班级在明理高中，高二及少部分高一班级在崇文高中，高三回到明理高中；选修课程侧重数理类。</p><p class="kv"><b>入口：</b>2026年AC类住宿线526分、走读线504分，走读比住宿低22分。</p><p class="kv"><b>出口：</b>2026年高考600分以上预计35人+（600分率约3.6%+）。</p></div>
+      <div class="blk"><h4>深实验至臻（2026排位 69 · AC 526）</h4>
+        <p class="kv">主打数理强基+新工科创新方向（含少量艺术传媒方向），选修课程侧重音体美/艺体美特色。</p>
+<p class="kv"><b>班型：</b>园区融合分班，班型含数理强基班、新工科实验班、卓越班、实验班、重点班、平行班；入学按中考成绩+分班考综合编班，一类自招含理工科技方向。</p><p class="kv"><b>入口：</b>2026年AC类住宿线526分、走读线502分，走读比住宿低24分。</p><p class="kv"><b>出口：</b>2026年高考600分以上预计35人+（600分率约7.3%+）；高中园最高分出自至臻高中。</p></div>
+      <div class="blk"><h4>深实验卓越（2026排位 70 · AC 524）</h4>
+        <p class="kv">探索人才培养新模式，以创新实验班、女子特色班、国际课程体系为优势，选修课程侧重科技类。</p>
+<p class="kv"><b>班型：</b>园区融合分班，班型含科技创新班、卓越班、实验班、重点班、平行班；选修课程侧重科技类。</p><p class="kv"><b>入口：</b>2026年AC类住宿线524分、走读线505分，走读比住宿低19分。</p><p class="kv"><b>出口：</b>2026年高考数据并入深实高中园四校合并统计。</p></div>
+      <div class="blk"><h4>深实验崇文（2026排位 87 · AC 506）</h4>
+        <p class="kv">以科学素养为支点、偏重文史哲贯通课程，培养人文情怀。</p>
+<p class="kv"><b>班型：</b>园区融合分班，班型含人文素养班、卓越班、实验班、重点班、平行班；选修课程侧重文史哲类。</p><p class="kv"><b>入口：</b>2026年AC类住宿线506分、走读线471分，走读比住宿低35分，为2026年全市AC类最大走读分差。</p><p class="kv"><b>出口：</b>2026年高考数据并入深实高中园四校合并统计。</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 深高东 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深高东</span><span class="meta">市属 · 2026排位26 · AC 567</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">600分以上160人，特控率70.1%;最高分688分，全省排名140名，年级前百名均分 625分。</p>
+        </div>
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>坪山区耘田路1001号；地处坪山区高等教育和文化产业发展核心区域，西、北两侧与深圳技术大学比邻，距地铁16号线技术大学站</p>
+          <p class="kv"><b>占地：</b>占地面积约12.8万平方米，建筑面积18万平方米（含高中部与小学初中部两个校园）</p>
+          <p class="kv"><b>规模：</b>十二年一贯制校区，高中部办学规模60个教学班，小学初中部54个教学班；2026年高中招生计划1070人（住宿生1000人、走读生70人，其中…</p>
+        </div>
+        <div class="blk"><h4>领导班子</h4>
+          <p class="kv">无变动（集团党委书记邵爱国、东校区高中部执行校长吴川）；集团校长为宋德意。</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv">未查到栋数/档口数；设甜品屋、水果屋、生日角等分区</p><p class="kv">食堂无专属称号；校园整体绰号"深圳东部的紫色城堡"</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv">高中部全寄宿，宿舍以6人间为主（高三逐步改造为4人间、上床下桌），高一高二6人间上下铺；配空调、电扇、独立阳台、双卫双淋浴、大洗手台，每层设洗衣房、饮水机与公共电话。2026年招生…</p>
+        </div>
+        <div class="blk"><h4>特色与动态</h4>
+          <p class="kv">· 2026排位较上年变动 -3 位</p>
+<p class="kv">· 深高集团第二个高中部校区，2016年9月开办高中部，全方位移植中心校区管理模式与课程结构，定位“十二年贯通，追求品质”，发展特色为科技教育基地与高水平运动队，建设“身心境合一”校园。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 东师附深 -->
+  <details class="card s-gov">
+    <summary><span class="nm">东师附深</span><span class="meta">市属 · 2026排位35 · AC 559</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">纯文化600分以上人数56人，较上届翻倍增长。物理类纯文化特控率58.1%,历史类 纯文化特控率55.3%,全校本科率98.6%</p>
+        </div>
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>坪山区马峦街道沙坣社区谷仓路3号；邻近地铁16号线沙壆站，距校门口约200米。</p>
+          <p class="kv"><b>占地：</b>设计用地面积约3.5万平方米（34916㎡），总建筑面积约7.3万平方米</p>
+          <p class="kv"><b>规模：</b>规划36个教学班、可提供1800个学位；2026年招生计划660人（住宿生600人、走读生60人，其中D类181人，D类住宿165人、走读1…</p>
+        </div>
+        <div class="blk"><h4>领导班子</h4>
+          <p class="kv">无变动（总校校长邵志豪兼任、执行校长宋锐兼党总支书记）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv">两层食堂，错峰就餐</p><p class="kv">未查到食堂专属绰号</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv">全寄宿，标准6人间，实木上下铺，双独立卫浴、3个洗漱台，配空调、风扇及每人两米长双层实木柜；每层设公共洗衣房。住宿费450元/学期。2026年招生含走读生60人。</p>
+        </div>
+        <div class="blk"><h4>特色与动态</h4>
+          <p class="kv">· 2026排位较上年变动 -4 位</p>
+<p class="kv">· 承继东北师大附中70年办学传统，定位现代化、国际化的“学术型中学”，构建“五三三智慧课堂”教学模式，2025年获评广东省首批中小学科学教育示范校。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 深技大附中 -->
+  <details class="card s-gov">
+    <summary><span class="nm">深技大附中</span><span class="meta">市属 · 2026排位47 · AC 550</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>2026 高考 📈</h4><p class="kv">优投率45%+,本科率90%。历史类最高分597分，省排3874名，历史类共3人进入全 省前5000名。物理类最高分630+(目前);港澳台考生最高分609分，全国排名 540名；艺术类最高分553,省排110名，体育类最高分602,省排50;600分以上25人（另一来源14+人）。</p></div>
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>坪山区坑梓街道沙田社区田滨路2号（淡水河畔，另有沙田社区兰田路表述）；紧邻地铁14号线终点站沙田站，被称“小河边的学校”</p>
+          <p class="kv"><b>占地：</b>占地面积3.9万平方米，总建筑面积7.3万平方米</p>
+          <p class="kv"><b>规模：</b>办学规模三个年级36个教学班；2026年招生计划660人（住宿生600人、走读生60人，其中D类181人，D类住宿165人、走读16人）</p>
+        </div>
+        <div class="blk"><h4>领导班子</h4>
+          <p class="kv">无变动（校长田祚鹏，2021年建校起任）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv">1个智慧食堂：微信周末预订一周菜品、刷脸取餐（10分钟完成600人取餐）</p><p class="kv">未查到食堂专属绰号</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv">全寄宿制，六人间学生宿舍，配洗衣机、空调等设施。2026年招生含走读生60人。</p>
+        </div>
+        <div class="blk"><h4>特色与动态</h4>
+          <p class="kv">· 2026排位较上年变动 -5 位</p>
+<p class="kv">· 依托深圳技术大学院士、教授团队，以“技术创新扬长教育”为特色，构建高中至大学衔接的技术创新实践课程（含数学、物理基础班等）；建校初期新招教师中博士、博士后占比约四成。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+
+
+  <!-- 坪山高级中学 -->
+  <details class="card s-qu">
+    <summary><span class="nm">坪山高级中学</span><span class="meta">区属 · 2026排位75 · AC 518</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">刘同学物理类总分578分，艺术专业全国排名第28名，胜利入围清华大学双录取线 。本科率88%,其中纯文化物理类89.34%,历史类79.93%。全口径特控上线256人， 特控率27.7%。600分以上7人，创历史最高值。80人中有50人达去年一本线，一本 率62.5%。</p>
+        </div>
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>坪山区坪山街道六联社区沿河路1号（锦龙大道东侧，背靠马峦山、门临坪山河）；近地铁14号线锦龙站。</p>
+          <p class="kv"><b>占地：</b>占地面积9.14万平方米，建筑面积8.54万平方米</p>
+          <p class="kv"><b>规模：</b>现有约60个教学班、在校学生近3000人；2026年招生计划800人（住宿生700人、走读生100人，其中D类212人，D类住宿185人、走…</p>
+        </div>
+        <div class="blk"><h4>领导班子</h4>
+          <p class="kv">2026.7肖小林任党委书记（原坪山区教育局副局长），校长安国强；前任书记张剑。</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv">三个餐厅（二楼评价好于一楼）+新疆班清真食堂；红棉餐厅按色块分五大区域、设"雅区"（生日打卡地）</p><p class="kv">自称"挑战深圳校园食堂天花板"（校方宣传语）；学生戏称三大活动"抢饭、抢洗澡、抢小卖部"</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4><p class="kv">全寄宿（2026含走读生100人）。房型：6人间为主，另有8人间，重点班多住4人间；洗浴：女生宿舍部分有独立卫生间，男生宿舍为公共卫生间；其他：独立阳台、洗衣机、冷暖空调、吹风机；6栋男女独栋宿舍</p>
+        </div>
+        <div class="blk"><h4>特色与动态</h4>
+          <p class="kv">· 2026排位较上年变动 -4 位</p>
+<p class="kv">· 创办于2006年，坪山区属龙头公办高中，以“品质教育”为核心、“中进优出”加工能力强；艺体（美术、音乐、体育）特色突出，并承办内地新疆高中班。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 聚龙科学 -->
+  <details class="card s-qu">
+    <summary><span class="nm">聚龙科学</span><span class="meta">区属 · 2026排位79 · AC 516</span><span class="arrow">▼</span></summary>
+    <div class="cardbody">
+      <div class="grid2">
+        <div class="blk"><h4>2026 高考 📈</h4>
+          <p class="kv">物理类最高分656分，627,603,历史类最高598分，特控率11%,本科率82%。</p>
+        </div>
+        <div class="blk"><h4>基本盘</h4>
+          <p class="kv"><b>地址：</b>坪山区坑梓街道沙田社区田滨路6号；近地铁14号线沙田站（另有沙田社区兰田路3001号表述）。</p>
+          <p class="kv"><b>占地：</b>占地面积6.7万平方米，建筑面积11.1万平方米（基建投入8.8亿元）</p>
+          <p class="kv"><b>规模：</b>办学规模60个教学班、3000名学生；2026年招生计划1100人（住宿生1000人、走读生100人，其中D类313人，D类住宿285人、走…</p>
+        </div>
+        <div class="blk"><h4>领导班子</h4>
+          <p class="kv">无变动（党支部书记林启达由区教育局副局长兼任、校长鲍方遒）</p>
+        </div>
+        <div class="blk"><h4>食堂 🍚</h4>
+          <p class="kv">四层超大餐厅，容3500名师生同时用餐，无需错峰</p><p class="kv">未查到明显绰号（2023年新校，菜品口碑尚无民间积累）</p>
+        </div>
+        <div class="blk"><h4>宿舍 🛏️</h4>
+          <p class="kv">公办全寄宿，男女独栋宿舍，五或六人一间、上床下桌，每生床柜桌独立；每间独立阳台、双卫生间冲凉房、3龙头洗手池，配洗衣机免费使用；周末原则上不留宿。2026年招生含走读生100人。</p>
+        </div>
+        <div class="blk"><h4>特色与动态</h4>
+          <p class="kv">· 2026排位较上年变动 -3 位</p>
+<p class="kv">· 2022年9月创办的科学特色公办高中，秉持“人文培根，科学立身”，开设无人驾驶、3D打印、机器人与人工智能等40余门校本课程，2024年获评广东省首批中小学科学教育示范校。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+</section>
+<!-- ===================== 免责 ===================== -->
+<section id="disclaimer">
+  <h2 class="sec">三、信息来源与免责说明</h2>
+  <div class="srcinfo">
+    <div class="srcinfo-t">数据口径说明</div>
+    <div class="srcinfo-row"><span class="srcinfo-k">权威来源</span><span class="srcinfo-v">深圳市政府在线（sz.gov.cn）、深圳市招生考试办公室（szeb.sz.gov.cn，含2026年高中阶段学校办学特色介绍）、坪山区政府在线、各校官网/官方公众号、深圳市2026年公办普高招生计划表、南方日报/南方都市报/晶报等媒体报道。</span></div>
+    <div class="srcinfo-row"><span class="srcinfo-k">参考来源</span><span class="srcinfo-v">深圳中考网、家长圈/家委会统计的高考数据。深圳市公办高中不统一发布高考喜报，各校“特控率/600分率”均为非官方口径，仅供横向参考。</span></div>
+    
+    <div class="srcinfo-row"><span class="srcinfo-k">最后更新</span><span class="srcinfo-v"><b>本页信息最后更新 2026-10-02。</b>填报志愿请以教育局和学校官方最新发布为准。</span></div>
+  </div>
+</section>
+
+<footer>胖说深圳中考网 · 2027届家长科普系列 ｜ 区域切换见页顶「🗺️ 选择区域」｜ 全市 11 区版图已全部上线</footer>
+</div>
+
+<script>
+function f(cls,btn){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.card.s-qu,.card.s-gov').forEach(c=>{
+    c.style.display = (cls==='all'||c.classList.contains('s-'+cls))?'':'none';
+  });
+}
+function tab(id,btn){
+  document.querySelectorAll('.sched').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ===== 坪山定版（2026-10-14 大胖直播评定，固化只读）===== */
+/* 星级：大胖评定的星级，写在这里 → 所有人看到的都是同一份 */
+var STAR_DEFAULT={
+  '深高东':3.5,
+  '东师附深':4,
+  '深技大附中':3.5,
+  '深实验明理':3.5,
+  '深实验至臻':3.5,
+  '深实验卓越':3.5,
+  '深实验崇文':3.5,
+  '坪山高级中学':3.5,
+  '聚龙科学':3.5
+};
+/* ===== 大胖点评（2026-10-14 定版，固化只读）===== */
+var COMMENTS={
+  '深高东':'高级东现在管理上有点抽象，其次生源上出现了一些问题，再加上同段位硬件和位置都不占优势，所以会被不断地挤压，往后还有可能继续下滑',
+  '东师附深':'高考成绩连年进步，管理也是比较到位，加上在校老师负责，实际上的综合口碑要好于现在的排位，所以性价比超高',
+  '深技大附中':'高考成绩算是比较突出，实验体系的管理风格叠加关外的整体外部环境，从而促使老师们在晚辅上发力比较多',
+  '深实验明理':'融合分班的一大特点就是给了孩子们更多向上进行二次选择的机会，同时硬件上有优势，教研底蕴上也会有本部的资源',
+  '深实验至臻':'至臻人数少的优势就是会更多体现在排位上的向上空间更大，明年是最不值得选的实验高中园学校',
+  '深实验卓越':'卓越预计2027年会被大部分家长作为兜底首选，所以要谨防排位波动太大',
+  '坪山高级中学':'区属老大，美术特色，70大之后的学校里面极其突出，文化课尚可，硬件不算好',
+  '聚龙科学':'这个段位上的管理和测试天花板，加上高考数据比较突出，所以性价比直接拉满',
+  '深实验崇文':'崇文已经降无可降，2027年可以重点关注'
+}; /* 2026-10-14 定版 */
+function rowName(tr){
+  var b=tr.cells[1].querySelector('b');
+  var t=(b?b.innerText:tr.cells[1].innerText)||'';
+  return t.split('\n')[0].replace(/\s+/g,'').replace(/\ud83d\ude8f?\u501f\u5740\u529e\u5b66/g,'').replace(/\ud83d\udd25\u4e13\u9898/g,'').trim();
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtStar(v){return (Math.round(v*2)/2).toString().replace(/\.0$/,'')+'\u661f';}
+function setNum(el,v){if(!el)return;v=Number(v)||0;el.textContent=v>0?fmtStar(v):'';el.style.display=v>0?'':'none';}
+function paint(box,v){
+  box.dataset.v=v;
+  Array.prototype.forEach.call(box.children,function(s,i){
+    var f=s.querySelector('.fill');
+    if(f)f.style.width=v>=i+1?'100%':(v>=i+0.5?'50%':'0%');
+  });
+}
+function initStars(){
+  var tbl=document.querySelector('#overview table');
+  if(!tbl) return;
+  var rows=Array.prototype.slice.call(tbl.querySelectorAll('tbody tr'));
+  var th=document.createElement('th');
+  th.textContent='\u63a8\u8350\u661f\u7ea7';
+  tbl.tHead.rows[0].insertBefore(th,tbl.tHead.rows[0].cells[2]);
+  rows.forEach(function(tr){
+    var name=rowName(tr);
+    var td=document.createElement('td');
+    td.className='star-cell';
+    var box=document.createElement('span');
+    box.className='stars';
+    box.dataset.name=name;
+    for(var s=1;s<=5;s++){
+      var st=document.createElement('span');
+      st.className='star';st.textContent='\u2605';
+      var f=document.createElement('span');
+      f.className='fill';f.textContent='\u2605';
+      st.appendChild(f);
+      box.appendChild(st);
+    }
+    td.appendChild(box);
+    var numEl=document.createElement('span');
+    numEl.className='starnum';
+    td.appendChild(numEl);
+    var v=Number(STAR_DEFAULT[name])||0;
+    paint(box,v);
+    setNum(numEl,v);
+    if(!(v>0)){
+      var pend=document.createElement('div');
+      pend.className='pend';
+      pend.textContent='\u5f85\u8bc4\u5b9a';
+      td.appendChild(pend);
+    }
+    var cm=document.createElement('div');
+    cm.className='cmt';
+    var cv=COMMENTS[name];
+    cm.innerHTML=cv?'\ud83d\udcac <b>\u5927\u80d6\u70b9\u8bc4\uff1a</b>'+esc(cv):'';
+    td.appendChild(cm);
+    tr.insertBefore(td,tr.cells[2]);
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initStars);}else{initStars();}</script>
+<script>/* nav-spy v1 */
+(function(){
+  var nav=document.querySelector('.nav');
+  if(!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var pairs=[];
+  links.forEach(function(a){
+    var id=(a.getAttribute('href')||'').replace(/^#/,'');
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el)pairs.push({a:a,el:el});
+  });
+  if(!pairs.length)return;
+  function topOf(el){return el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0);}
+  function update(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var cur=pairs[0].el;
+    for(var i=0;i<pairs.length;i++){if(topOf(pairs[i].el)-140<=y)cur=pairs[i].el;}
+    if(y+window.innerHeight>=document.documentElement.scrollHeight-4)cur=pairs[pairs.length-1].el;
+    links.forEach(function(a){a.classList.remove('on');});
+    var marked=false;
+    pairs.forEach(function(p){if(p.el===cur&&!marked){p.a.classList.add('on');marked=true;}});
+    var onA=nav.querySelector('a.on');
+    if(onA&&nav.scrollWidth>nav.clientWidth+4){
+      var l=onA.offsetLeft,w=onA.offsetWidth,sl=nav.scrollLeft,cw=nav.clientWidth;
+      if(l<sl+12)nav.scrollTo({left:Math.max(0,l-12),behavior:'smooth'});
+      else if(l+w>sl+cw-12)nav.scrollTo({left:l+w-cw+12,behavior:'smooth'});
+    }
+  }
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){update();tick=false;});},{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('load',update);
+  setTimeout(update,300);
+  update();
+})();
+</script>
+<!--qr-lightbox-v2--><style>
+#qrLb{position:fixed;inset:0;background:rgba(15,15,15,.85);z-index:9999;display:none;align-items:center;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:transparent;padding:24px 20px;box-sizing:border-box;}
+#qrLb.on{display:flex;}
+#qrLb::before,#qrLb::after{content:"";margin:auto;}
+#qrLb>*{flex-shrink:0;}#qrLb>*+*{margin-top:13px;}
+#qrLb .qrLb-img{width:min(62vw,300px);background:#fff;border-radius:14px;padding:10px;box-sizing:border-box;}
+#qrLb .qrLb-img img{width:100%;height:auto;display:block;}
+#qrLb p{color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;margin:0;}
+#qrLb .qrLb-tip{font-size:12.5px;font-weight:400;line-height:1.9;opacity:.95;text-align:left;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;letter-spacing:0;}
+#qrLb p.sub{font-size:11.5px;font-weight:400;opacity:.6;margin-top:2px;}
+</style>
+<div id="qrLb"><div class="qrLb-img"><img src="/assets/qr3.png?v=20261118b" alt="进群二维码"></div>
+<p>长按图片 · 识别二维码进群</p>
+<div class="qrLb-tip">若提示「暂不支持访问该内容」：<br>① 长按上方图片 → <b>保存到手机</b><br>② 微信首页右上角「＋」→ <b>扫一扫</b><br>③ 点右上角<b>相册</b> → 选中刚保存的图<br>④ 识别后即可申请进群</div>
+<p class="sub">点击任意位置关闭</p></div>
+<script>(function(){
+var lb=document.getElementById('qrLb');if(!lb)return;
+var lbImg=lb.querySelector('img');
+document.querySelectorAll('.qrbox img').forEach(function(el){
+  el.style.cursor='zoom-in';
+  el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(lbImg)lbImg.src=el.currentSrc||el.src;lb.classList.add('on');});
+});
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+})();</script>
+<!--/qr-lightbox-v2-->
+
+<!-- pzcopy:start -->
+<style>
+.pzcopy{max-width:1000px;margin:14px auto 24px;padding:16px 16px 0;border-top:1px dashed var(--line,#e3e8ee);font-size:12.5px;line-height:1.85;color:#7b8794;text-align:center}
+.pzcopy a{color:#0f5c72;text-decoration:none;font-weight:600}
+.pzcopy b{color:#5c6873;font-weight:600}
+@media (max-width:820px){.pzcopy{margin-bottom:96px}}
+</style>
+<div class="pzcopy">
+  © 2026 胖说深圳中考 · <a href="https://pszhongkao.com/">pszhongkao.com</a>
+  ｜ 本页文字、图表与分级口径均为原创整理，<b>未经书面授权，禁止转载、镜像、洗稿，或用于任何形式的商业售卖</b>。<br>
+  <span style="color:#9aa5b1">如你在其他网站、公众号或群文件中看到与本页完全一致的内容，均未获得授权，欢迎截图反馈。</span>
+</div>
+<!-- 指纹 PZ-7A957101 · 本文首发于 pszhongkao.com（唯一出处）2026-11-02 -->
+<!-- pzcopy:end -->
+<!--GK3Y-START-->
+<style>
+/* ===== 近三年高考小表 v7（2026-11-04，去掉重点班列） ===== */
+.gkwrap{flex:1 1 100%;width:100%;margin-top:7px;padding:0;display:block;}
+.gkbox{display:block;max-width:560px;border:1px solid #e4ece8;border-radius:10px;
+  overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(16,60,40,.04);}
+.gkbox.none{max-width:none;border-style:dashed;background:#fbfcfc;box-shadow:none;
+  padding:7px 11px;color:#9aa3ae;font-size:11.5px;}
+.gktbl{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr));width:100%;}
+.gkc{position:relative;padding:5px 3px;text-align:center;font-size:11.5px;line-height:1.35;
+  color:#3d4550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border-bottom:1px solid #eef3f0;font-variant-numeric:tabular-nums;}
+.gkc.hd{background:#f2f7f4;color:#65707c;font-size:10.5px;font-weight:700;letter-spacing:.2px;
+  border-bottom:1px solid #dfe9e3;}
+.gkc.gy{background:#f8faf9;color:#8b93a0;font-size:10.5px;font-weight:800;letter-spacing:.3px;}
+.gktbl>.gkc:not(:nth-child(4n)){box-shadow:inset -1px 0 0 #f1f5f3;}
+.gkc.y26{background:#f1faf5;color:#0f6a3d;font-weight:800;font-size:12px;}
+.gkc.y26.gy{background:#e6f6ec;color:#1a7f4b;font-size:11px;}
+.gkc.y25{color:#3d4550;}
+.gkc.y24{color:#69707a;}
+.gkc.nil{color:#c8cfd7;font-weight:400;}
+.gktbl>.gkc:nth-last-child(-n+4){border-bottom:none;}
+.gkup,.gkdn{font-style:normal;font-size:8px;margin-left:1px;vertical-align:1px;line-height:1;}
+.gkup{color:#1a7f4b;}
+.gkdn{color:#0f5c72;}
+.card summary.has-gk{padding:12px 14px;gap:6px;}
+/* ===== 总览 → 档案 跳转 ===== */
+a.jump{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(15,92,114,,.5);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;}
+a.jump:hover,a.jump:active{color:#0f5c72;border-bottom-color:#0f5c72;}
+.jump-tip{color:#0f5c72;font-weight:600;}
+#schools details.card{scroll-margin-top:76px;}
+.card.gk-flash{box-shadow:0 0 0 2px rgba(15,92,114,,.55),0 8px 22px rgba(15,92,114,,.16);}
+.gk-flash-h4{background:#f4fafb;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(15,92,114,,.22);}
+@media (max-width:430px){
+  .gkwrap{max-width:none;margin-top:5px;}
+  .gktbl{grid-template-columns:34px repeat(3,minmax(0,1fr));}
+  .gkc{padding:4px 2px;font-size:10.5px;}
+  .gkc.hd{font-size:9.5px;letter-spacing:0;}
+  .gkc.gy{font-size:9.5px;letter-spacing:0;}
+  .gkc.y26{font-size:11.5px;}
+  .gkc.y26.gy{font-size:10px;}
+  .gkup,.gkdn{font-size:7px;margin-left:0;}
+}
+</style>
+<script>
+(function(){
+  var DATA = {"深圳中学":{"2024":{"r6":"78.6%","tk":"99.1%","bk":"—","src":"喜报"},"2025":{"r6":"75.8%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"—","tk":"—","bk":"—","src":"网传/喜报"}},"深圳市第二实验学校":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"30%","tk":"—","bk":"—","src":"家委"}},"罗湖外语学校":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"3.1%","tk":"45%","bk":"99%","src":"网传（按招生数测算）"},"2026":{"r6":"13.9%","tk":"45%","bk":"96.2%","src":"汇总"}},"罗湖高级中学":{"2024":{"r6":"—","tk":"—","bk":"—","src":"无"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"2.2%","tk":"—","bk":"—","src":"汇总"}},"翠园中学（新老两校区）":{"2024":{"r6":"25.2%","tk":"85.28%","bk":"100%","src":"喜报"},"2025":{"r6":"26.1%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"≈30%","tk":"86.6%","bk":"—","src":"喜报"}},"深圳市美术学校":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市行知职业技术学校（综合高中）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳高级中学（中心校区）":{"2024":{"r6":"70%+","tk":"95%+","bk":"—","src":"网传"},"2025":{"r6":"72.8%","tk":"≈96%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"80%+","tk":"98%+","bk":"100%","src":"网传喜报"}},"红岭中学（高中部）":{"2024":{"r6":"34.1%","tk":"90%","bk":"—","src":"喜报"},"2025":{"r6":"48.2%","tk":"93%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"56%+","tk":"96.5%","bk":"—","src":"家委/自媒体"}},"香港中文大学(深圳)附属明德高级中学":{"2024":{"r6":"—","tk":"51%","bk":"—","src":"汇总"},"2025":{"r6":"—","tk":"60%","bk":"—","src":"网传"},"2026":{"r6":"20%","tk":"66%","bk":"95%","src":"家委/网传"}},"福田中学":{"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"汇总"}},"西浦外国语高级中学":{"2026":{"r6":"—","tk":"28.57%","bk":"96.5%","src":"家委"}},"北京大学附属中学深圳学校":{"2025":{"r6":"—","tk":"—","bk":"—","src":"官媒"},"2026":{"r6":"1.0%","tk":"—","bk":"—","src":"汇总"}},"深圳市第一职业技术学校（综合高中班）":{"2026":{"r6":"—","tk":"—","bk":"84%","src":"学校官方"}},"深圳实验学校高中部":{"2024":{"r6":"75%","tk":"99%","bk":"100%","src":"喜报"},"2025":{"r6":"89.3%","tk":"—","bk":"100%","src":"汇总（按招生数测算）"},"2026":{"r6":"81%","tk":"98.5%","bk":"100%","src":"网传"}},"深圳大学附属中学（中心校区）":{"2024":{"r6":"33.3%+","tk":"90%","bk":"—","src":"网传"},"2025":{"r6":"44.0%","tk":"94%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"≈50%","tk":"95%","bk":"100%","src":"网传"}},"育才中学（深云校区）":{"2024":{"r6":"31.4%","tk":"—","bk":"—","src":"网传"},"2025":{"r6":"41.7%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"53%+","tk":"96%","bk":"—","src":"喜报"}},"北京师范大学南山附属学校（高中部）":{"2025":{"r6":"31.9%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"42.5%","tk":"92.16%","bk":"—","src":"喜报"}},"南山外国语学校（集团）高级中学":{"2024":{"r6":"29.3%","tk":"85.07%","bk":"—","src":"喜报"},"2025":{"r6":"33.2%","tk":"89.32%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"43.07%","tk":"90.06%","bk":"—","src":"网传"}},"深圳市第二高级中学":{"2024":{"r6":"20%+","tk":"88.27%","bk":"99.6%","src":"网传/官媒"},"2025":{"r6":"30%+","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"41.7%","tk":"—","bk":"—","src":"网传"}},"育才一中（原育才中学蛇口校区）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"南头中学":{"2024":{"r6":"—","tk":"42%","bk":"—","src":"汇总"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"10.27%","tk":"62%+","bk":"—","src":"喜报"}},"南山实验教育集团华侨城高级中学":{"2024":{"r6":"—","tk":"40%","bk":"—","src":"汇总"},"2025":{"r6":"3.8%","tk":"45%","bk":"—","src":"网传（按招生数测算）"},"2026":{"r6":"12.5%+","tk":"60%+","bk":"96.95%","src":"喜报"}},"深圳大学附属中学盐田校区":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"深圳外国语学校（本部）":{"2024":{"r6":"69.2%","tk":"99%+","bk":"—","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"—","tk":"98%","bk":"100%","src":"喜报"}},"盐田高级中学":{"2024":{"r6":"—","tk":"61.3%","bk":"97.5%","src":"喜报"},"2025":{"r6":"8.7%","tk":"60.6%","bk":"97.9%","src":"汇总+喜报"},"2026":{"r6":"24.5%","tk":"73.9%","bk":"99.04%","src":"喜报"}},"盐港中学（综合高中）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳科学高中（科高）":{"2024":{"r6":"22.4%","tk":"90%+","bk":"—","src":"喜报"},"2025":{"r6":"31.7%","tk":"90%+","bk":"—","src":"汇总"},"2026":{"r6":"39.5%","tk":"90.27%","bk":"—","src":"家委/喜报"}},"龙城高级中学":{"2024":{"r6":"20%","tk":"80%","bk":"—","src":"网传/汇总"},"2025":{"r6":"27.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"30.9%","tk":"87.6%","bk":"99%+","src":"喜报"}},"深圳科学高中龙岗分校":{"2024":{"r6":"—","tk":"65%","bk":"—","src":"网传"},"2025":{"r6":"16.4%","tk":"65%","bk":"—","src":"网传"},"2026":{"r6":"20%","tk":"68%","bk":"—","src":"网传"}},"广东实验中学深圳学校":{"2024":{"r6":"5.7%","tk":"52%","bk":"≈98%","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"10.4%","tk":"—","bk":"—","src":"网传"}},"深北莫附中（深圳市第三十三高级中学）":{"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"29%（物理）","tk":"75%","bk":"98%","src":"喜报"}},"华中师范大学龙岗附属中学":{"2024":{"r6":"—","tk":"50.15%","bk":"96.83%","src":"喜报"},"2025":{"r6":"6.2%","tk":"55.03%","bk":"97.6%","src":"汇总+喜报"},"2026":{"r6":"12.5%","tk":"63.01%","bk":"99%","src":"喜报"}},"龙岗区实验高级中学（龙实高）":{"2025":{"r6":"—","tk":"28%","bk":"91%","src":"网传"},"2026":{"r6":"—","tk":"41%","bk":"96%","src":"家委"}},"深圳市第三高级中学（国内高考班）":{"2024":{"r6":"—","tk":"48.3%","bk":"90.8%","src":"汇总"},"2025":{"r6":"0.8%","tk":"41.6%","bk":"90.8%","src":"汇总（按招生数测算）"},"2026":{"r6":"2.6%","tk":"30.2%","bk":"93%","src":"汇总"}},"平冈中学":{"2025":{"r6":"—","tk":"14%","bk":"80%+","src":"汇总"},"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"深圳启元中学（市二十九高）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"横岗高级中学":{"2026":{"r6":"—","tk":"14.48%","bk":"80.1%","src":"喜报"}},"平湖外国语学校":{"2024":{"r6":"—","tk":"12%","bk":"66%（2023届）","src":"学校口径"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"—","tk":"—","bk":"82%","src":"学校/家长会口径"}},"龙岗区第二高级中学（原布吉高级中学）":{"2024":{"r6":"—","tk":"—","bk":"70.8%","src":"网传"},"2026":{"r6":"0.3%","tk":"10%","bk":"72.1%","src":"汇总"}},"布吉中学":{"2024":{"r6":"—","tk":"—","bk":"55.2%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"宝安中学（集团）高中部":{"2024":{"r6":"34.4%","tk":"91%","bk":"—","src":"喜报"},"2025":{"r6":"44.1%","tk":"93%","bk":"—","src":"汇总+家委"},"2026":{"r6":"51.86%","tk":"94.43%","bk":"—","src":"喜报"}},"南方科技大学附属中学":{"2024":{"r6":"29.1%","tk":"85%","bk":"—","src":"喜报"},"2025":{"r6":"36.25%","tk":"—","bk":"—","src":"汇总（按招生数测算）"},"2026":{"r6":"36.5%","tk":"—","bk":"—","src":"汇总"}},"新安中学（集团）高中部":{"2025":{"r6":"15.63%","tk":"79.8%","bk":"—","src":"汇总"},"2026":{"r6":"16.9%+","tk":"—","bk":"—","src":"网传（按招生数测算）"}},"松岗中学":{"2025":{"r6":"—","tk":"58.9%","bk":"99.2%（纯文化）","src":"汇总（纯文化口径）"},"2026":{"r6":"13.9%","tk":"—","bk":"—","src":"汇总"}},"宝安第一外国语学校":{"2024":{"r6":"—","tk":"58.1%","bk":"—","src":"汇总"},"2025":{"r6":"4%","tk":"61.3%","bk":"—","src":"网传"},"2026":{"r6":"8%","tk":"67.8%","bk":"≈100%","src":"喜报"}},"龙津中学":{"2025":{"r6":"3.2%","tk":"24%","bk":"≈90%","src":"学校招生群"},"2026":{"r6":"2.6%","tk":"32.7%","bk":"92.98%","src":"喜报"}},"燕川中学":{"2025":{"r6":"—","tk":"10%+","bk":"74.89%","src":"网传"},"2026":{"r6":"—","tk":"18%","bk":"85%","src":"汇总"}},"二高宝安高中部":{"2026":{"r6":"—","tk":"—","bk":"—","src":"官方"}},"西乡中学":{"2025":{"r6":"—","tk":"29%","bk":"83%","src":"汇总"},"2026":{"r6":"1.6%","tk":"—","bk":"—","src":"汇总"}},"福海中学":{"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"第七高级中学":{"2024":{"r6":"—","tk":"25.6%","bk":"—","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"喜报"}},"石岩外国语学校":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"沙井中学":{"2025":{"r6":"—","tk":"—","bk":"35%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"龙华高级中学":{"2024":{"r6":"10%+","tk":"≈55%","bk":"100%","src":"喜报"},"2025":{"r6":"17.33%","tk":"63%","bk":"—","src":"汇总+喜报"},"2026":{"r6":"20%+","tk":"70%+","bk":"100%","src":"喜报"}},"深圳外国语学校龙华高中部":{"2024":{"r6":"—","tk":"73%","bk":"—","src":"网传"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"20%","tk":"—","bk":"—","src":"网传（按招生数测算）"}},"深圳市红山中学":{"2024":{"r6":"1.5%","tk":"30%","bk":"—","src":"网传"},"2025":{"r6":"—","tk":"36%","bk":"95%","src":"官方宣讲"},"2026":{"r6":"6.7%","tk":"48.02%","bk":"98.49%","src":"汇总（按招生数测算）"}},"深圳市格致中学":{"2024":{"r6":"1.3%","tk":"30%","bk":"—","src":"网传"},"2026":{"r6":"8%","tk":"50.71%","bk":"99.16%","src":"喜报"}},"深圳第二外国语学校":{"2024":{"r6":"—","tk":"40%","bk":"96%","src":"网传"},"2025":{"r6":"2.3%","tk":"30%+（纯文化）/40%+（含艺体）","bk":"95%+","src":"汇总（按招生数测算）"},"2026":{"r6":"2.9%+","tk":"—","bk":"—","src":"汇总"}},"深圳市龙华外国语高级中学":{"2025":{"r6":"15%","tk":"—","bk":"80%","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"学校/家长会口径"}},"深圳市致理中学":{"2026":{"r6":"—","tk":"13.3%","bk":"88.3%","src":"家委"}},"大湾区大学附属中学（深圳）":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"观澜中学":{"2026":{"r6":"0.6%","tk":"8.4%","bk":"82%+","src":"汇总"}},"深圳益新中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"龙华中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市艺术高中":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳市曙光中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深圳创新高级中学":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验光明部":{"2025":{"r6":"17.2%","tk":"70.3%","bk":"—","src":"汇总"},"2026":{"r6":"25%+","tk":"81.19%","bk":"—","src":"喜报"}},"中科附高":{"2024":{"r6":"4.6%","tk":"50.1%","bk":"98.4%","src":"喜报（按招生数测算）"},"2025":{"r6":"—","tk":"—","bk":"—","src":"无"},"2026":{"r6":"7.4%","tk":"55.03%","bk":"—","src":"喜报（实考665人测算）"}},"深大附实验":{"2024":{"r6":"3.5%","tk":"41%","bk":"95%","src":"喜报"},"2025":{"r6":"6.8%","tk":"45%","bk":"95%","src":"汇总（按招生数测算）"},"2026":{"r6":"8.3%","tk":"55.4%","bk":"97%","src":"汇总（按招生数测算）"}},"深理工附中":{"2025":{"r6":"—","tk":"—","bk":"—","src":"红榜"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"光明区高级中学":{"2024":{"r6":"—","tk":"35.1%","bk":"97.3%","src":"喜报"},"2025":{"r6":"—","tk":"—","bk":"—","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"光明中学":{"2026":{"r6":"1.5%","tk":"26.1%","bk":"96.1%","src":"喜报"}},"深高东":{"2024":{"r6":"—","tk":"68%","bk":"—","src":"汇总"},"2025":{"r6":"14.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"16%+","tk":"70.1%","bk":"—","src":"喜报"}},"东师附深":{"2024":{"r6":"1.0%","tk":"23%","bk":"—","src":"喜报"},"2025":{"r6":"5.3%","tk":"≈49%","bk":"98%","src":"汇总+网传"},"2026":{"r6":"—","tk":"58.1%（物理）/55.3%（历史）","bk":"98.6%","src":"家委"}},"深技大附中":{"2024":{"r6":"1.7%","tk":"34.4%","bk":"87.9%","src":"喜报"},"2025":{"r6":"—","tk":"30%+","bk":"89%","src":"网传"},"2026":{"r6":"—","tk":"45%+","bk":"90%","src":"汇总"}},"坪山高级中学":{"2026":{"r6":"0.8%","tk":"27.7%","bk":"88%","src":"喜报"}},"聚龙科学":{"2025":{"r6":"—","tk":"—","bk":"71.25%（纯文化）","src":"网传"},"2026":{"r6":"0.3%","tk":"11%","bk":"82%","src":"汇总"}},"人大附中深圳学校":{"2024":{"r6":"—","tk":"75%","bk":"—","src":"网传"},"2025":{"r6":"18.0%","tk":"—","bk":"—","src":"汇总"},"2026":{"r6":"25%","tk":"85.4%","bk":"—","src":"喜报"}},"红岭教育集团大鹏华侨中学":{"2026":{"r6":"—","tk":"20%+","bk":"80%+","src":"汇总"}},"深圳市第二实验学校明远高中":{"2026":{"r6":"—","tk":"—","bk":"65%+","src":"汇总"}},"深圳市第二高级中学深汕实验学校":{"2025":{"r6":"—","tk":"—","bk":"50%+","src":"网传"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深高高中园·创新":{"2025":{"r6":"10%+","tk":"50%","bk":"96.2%","src":"汇总"},"2026":{"r6":"5.5%","tk":"50%+","bk":"97%","src":"汇总（按招生数测算）"}},"深高高中园·理慧":{"2025":{"r6":"3.44%","tk":"30%+","bk":"90%","src":"汇总"},"2026":{"r6":"2.9%","tk":"36%","bk":"93%","src":"汇总（按招生数测算）"}},"深高高中园·文博":{"2025":{"r6":"1.0%","tk":"20%+","bk":"88%","src":"汇总"},"2026":{"r6":"1.5%","tk":"27%","bk":"90%","src":"汇总（按招生数测算）"}},"深高高中园·有为":{"2026":{"r6":"2%","tk":"15%+","bk":"72%","src":"汇总（按招生数测算）"}},"深外高中园·弘知":{"2025":{"r6":"—","tk":"27%","bk":"90%+","src":"喜报"},"2026":{"r6":"2%+","tk":"35%+","bk":"95%+","src":"汇总"}},"深外高中园·致远":{"2025":{"r6":"—","tk":"30.4%","bk":"88.9%","src":"喜报"},"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深外高中园·博雅":{"2025":{"r6":"—","tk":"20%","bk":"70%","src":"网传"},"2026":{"r6":"0.9%","tk":"30.8%","bk":"91.5%","src":"汇总（按招生数测算）"}},"深外高中园·理工":{"2026":{"r6":"0.8%","tk":"—","bk":"—","src":"汇总（按招生数测算）"}},"深实验高中园·明理":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验高中园·至臻":{"2026":{"r6":"—","tk":"—","bk":"—","src":"汇总"}},"深实验高中园·卓越":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深实验高中园·崇文":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深中高中园·数理":{"2026":{"r6":"5%","tk":"22%","bk":"75%","src":"汇总"}},"深中高中园·实验":{"2026":{"r6":"—","tk":"—","bk":"—","src":"无"}},"深中高中园·科技":{"2026":{"r6":"—","tk":"22%","bk":"75%","src":"汇总"}}};
+  var YEARS = ['2026','2025','2024'];
+  var COLS = [['r6','600分率'],['tk','特控率'],['bk','本科率']];
+
+  function norm(s){
+    return (s||'').replace(/[\s\uFEFF]/g,'')
+      .replace(/^[🏫🔄📌⭐️\ufe0f]+/,'')
+      .replace(/[（(]\s*(一园[^）)]*|[^）)]*联动展示)\s*[）)]$/,'')
+      .trim();
+  }
+  function pick(key){
+    if(DATA[key]) return key;
+    var best=null;
+    for(var k in DATA){ if(key.indexOf(k)===0 && (!best||k.length>best.length)) best=k; }
+    return best;
+  }
+  function num(v){
+    if(!v) return null;
+    var s=String(v).replace(/[（(][^）)]*[）)]/g,'').replace(/\//g,' ');
+    var m=s.match(/-?\d+(?:\.\d+)?/);
+    return m?parseFloat(m[0]):null;
+  }
+  // 百分比列压缩：双口径取第一个、去掉括号说明
+  function compactPct(v){
+    if(!v||v==='—') return '—';
+    var t=String(v).split('/')[0]
+      .replace(/[（(][^）)]*[）)]/g,'')
+      .trim();
+    return t||'—';
+  }
+  function mk(cls, txt, title){
+    var e=document.createElement('span');
+    e.className='gkc'+' '+cls;
+    e.textContent=txt;
+    if(title) e.title=title;
+    return e;
+  }
+
+  function makeTable(key, opt){
+    opt = opt||{};
+    var d = DATA[key];
+    var wrap = document.createElement('span');
+    wrap.className='gkwrap';
+    var box = document.createElement('span');
+    box.className='gkbox';
+    var t = document.createElement('span');
+    t.className='gktbl';
+    t.appendChild(mk('hd gy','年份'));
+    COLS.forEach(function(c){ t.appendChild(mk('hd', c[1])); });
+
+    var any=false;
+    YEARS.forEach(function(y, ri){
+      var row=d[y]||{};
+      var yc='y'+y.slice(2);
+      t.appendChild(mk('gy '+yc, y));
+      COLS.forEach(function(c){
+        var k=c[0], raw=row[k]||'—';
+        var txt=compactPct(raw);
+        if(txt!=='—') any=true;
+        var cell=mk(yc+(txt==='—'?' nil':''), txt, (raw&&raw!=='—')?raw:'');
+        // 与上一年（更早一年）比较
+        if(txt!=='—' && YEARS[ri+1]){
+          var nraw=(d[YEARS[ri+1]]||{})[k]||'—';
+          var ntxt=compactPct(nraw);
+          if(ntxt!=='—'){
+            var a=num(txt), b=num(ntxt);
+            if(a!==null && b!==null){
+              if(a>b+0.3) cell.innerHTML=txt+'<i class="gkup">▲</i>';
+              else if(a<b-0.3) cell.innerHTML=txt+'<i class="gkdn">▼</i>';
+            }
+          }
+        }
+        t.appendChild(cell);
+      });
+    });
+
+    if(!any){
+      wrap.className='gkwrap gknone';
+      box.className='gkbox none';
+      box.textContent='该校 2024–2026 三年 600分率 / 特控率 / 本科率 均未公开';
+      wrap.appendChild(box);
+      return wrap;
+    }
+    var src=(d['2026']||{}).src||'';
+    wrap.title='2026 数据源：'+(src||'未公开')+'｜▲▼＝该年较上一年升降；「—」＝当年未公开，不做估算';
+    box.appendChild(t);
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  var hit=0, miss=[];
+  document.querySelectorAll('details.card > summary').forEach(function(sm){
+    var nmEl = sm.querySelector('.nm'); if(!nmEl) return;
+    var raw = nmEl.textContent.replace(/[\s\uFEFF]/g,'');
+    if(raw.indexOf('高中园')>=0){ return; }          // 园区合并卡在卡内单独渲染
+    var key = pick(norm(raw)); if(!key){ miss.push(norm(raw)); return; }
+    if(sm.querySelector('.gkwrap')) return;
+    var w = makeTable(key);
+    sm.classList.add('has-gk');
+    var arrow=sm.querySelector('.arrow');
+    if(arrow) sm.insertBefore(w,arrow); else sm.appendChild(w);
+    hit++;
+  });
+
+  // 园区合并卡：在每校小标题下渲染
+  var parkHit=0;
+  document.querySelectorAll('details.card').forEach(function(card){
+    var nm=card.querySelector('summary .nm'); if(!nm) return;
+    if(nm.textContent.indexOf('高中园')<0) return;
+    card.querySelectorAll('.cardbody h4').forEach(function(h4){
+      var t=h4.textContent; var best=null;
+      for(var k in DATA){
+        var i=k.indexOf('·'); if(i<0) continue;
+        var sub=k.slice(i+1);
+        if(sub && t.indexOf(sub)>=0 && (!best||sub.length>best.length)) best=k;
+      }
+      if(!best) return;
+      if(h4.nextElementSibling && h4.nextElementSibling.classList &&
+         h4.nextElementSibling.classList.contains('gkwrap')) return;
+      var w=makeTable(best);
+      h4.parentNode.insertBefore(w, h4.nextSibling);
+      parkHit++;
+    });
+  });
+
+  // ---------- 总览 → 档案：点学校名跳转 ----------
+  var schools = document.getElementById('schools');
+  if(schools){
+    var cardByRank={}, elByRank={};
+    Array.prototype.forEach.call(schools.querySelectorAll('details.card'), function(card,i){
+      if(!card.id) card.id='sc-'+(i+1);
+      var sm=card.querySelector('summary');
+      var metaEl=sm?sm.querySelector('.meta'):null;
+      var meta=metaEl?(metaEl.textContent||''):'';
+      var m=meta.match(/排位\s*([\d\/]+)/);
+      if(m) m[1].split('/').forEach(function(r){
+        r=(r||'').trim(); if(r && !cardByRank[r]) cardByRank[r]=card;
+      });
+      Array.prototype.forEach.call(card.querySelectorAll('.cardbody h4'), function(h4){
+        var mm=(h4.textContent||'').match(/排位\s*([\d\/]+)/);
+        if(!mm) return;
+        mm[1].split('/').forEach(function(r){
+          r=(r||'').trim(); if(r && !elByRank[r]) elByRank[r]=h4;
+        });
+      });
+    });
+
+    var ovTable=document.querySelector('#overview table');
+    var linked=0, lost=[];
+    if(ovTable){
+      Array.prototype.forEach.call(ovTable.querySelectorAll('tbody tr'), function(tr){
+        var tds=tr.children;
+        if(!tds || tds.length<2) return;
+        var m=(tds[0].textContent||'').trim().match(/^(\d+)$/);
+        if(!m) return;
+        var r=m[1];
+        var card=cardByRank[r]||null;
+        var el=elByRank[r]||null;
+        if(!card && el){
+          var p=el;
+          while(p && p.tagName!=='DETAILS') p=p.parentNode;
+          card=p;
+        }
+        if(!card){ lost.push(r); return; }
+        var host=tds[1].querySelector('b')||tds[1];
+        if(host.querySelector('a.jump')) return;
+        var a=document.createElement('a');
+        a.className='jump';
+        a.href='#'+card.id;
+        a.setAttribute('data-sc', card.id);
+        a.title='跳到下方档案';
+        a._el=el;
+        while(host.firstChild) a.appendChild(host.firstChild);
+        host.appendChild(a);
+        linked++;
+      });
+    }
+
+    document.addEventListener('click', function(e){
+      var t=e.target, a=null;
+      while(t && t!==document){
+        if(t.tagName==='A' && t.className && (' '+t.className+' ').indexOf(' jump ')>=0){ a=t; break; }
+        t=t.parentNode;
+      }
+      if(!a) return;
+      e.preventDefault();
+      var card=document.getElementById(a.getAttribute('data-sc'));
+      if(!card) return;
+      if(card.style.display==='none'){
+        var allChip=schools.querySelector('.chip');
+        if(allChip) allChip.click();
+      }
+      card.open=true;
+      var el=a._el;
+      setTimeout(function(){
+        var target=el||card;
+        var y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-76;
+        window.scrollTo(0, y<0?0:y);   // 长距离直接跳，避免平滑滚动拖 1 秒以上
+        card.classList.add('gk-flash');
+        setTimeout(function(){ card.classList.remove('gk-flash'); },1500);
+        if(el){
+          el.classList.add('gk-flash-h4');
+          setTimeout(function(){ el.classList.remove('gk-flash-h4'); },1700);
+        }
+      },50);
+    });
+
+    // 总览提示
+    var ovNote=document.querySelector('#overview .secnote');
+    if(ovNote && !ovNote.querySelector('.jump-tip')){
+      var sp=document.createElement('span');
+      sp.className='jump-tip';
+      sp.innerHTML=' 💡 点表格里的<b>学校名</b>可直接跳到下方对应档案。';
+      ovNote.appendChild(sp);
+    }
+    console.log('[jump] 已挂链接', linked, '未匹配排位', lost.length, lost.slice(0,6));
+  }
+
+  // 档案区说明补一句
+  document.querySelectorAll('section#schools > p.secnote').forEach(function(p){
+    var sp=p.querySelector('.gk-tip');
+    if(!sp){
+      sp=document.createElement('span'); sp.className='gk-tip'; p.appendChild(sp);
+    }
+    sp.innerHTML=' <b>卡片头部「近三年高考」小表＝年份竖排 × 三个维度</b>（600分率 / 特控率 / 本科率），2026 一行高亮，▲▼ 为该年较上一年的升降，「—」为该年未公开。';
+  });
+
+  // 免责区补一行口径说明
+  var si = document.querySelector('#disclaimer .srcinfo');
+  if(si){
+    var row = si.querySelector('.gk-src');
+    if(!row){
+      row=document.createElement('div');
+      row.className='srcinfo-row gk-src';
+      var anchor = si.querySelector('.srcinfo-row:last-child');
+      si.insertBefore(row, anchor);
+    }
+    row.innerHTML = '<span class="srcinfo-k">高考三年数据</span><span class="srcinfo-v">'+
+      '卡片头部「近三年高考」小表：左列年份自上而下 2026 → 2025 → 2024，表头三个维度 <b>600分率 / 特控率 / 本科率</b>；2026 行高亮，▲▼ 表示该年较上一年升降（只在同口径之间比较）。'+
+      '<b>该校最高分、班级均分、录取去向等非统一口径指标不在此表呈现</b>，详见各校卡片正文。'+
+      '<b>600分率</b>多为「600分以上人数 ÷ 当年招生或实考人数」测算，分母口径各校不一；<b>特控率</b>有纯文化／含艺体两种口径，小表取该校主口径，双口径原文见单元格悬停提示与卡片正文；'+
+      '<b>本科率</b>除标注外为全校口径；标注「—」＝该校该年未公开，不做估算；标注「网传」的为未经校方确认的流传数据。'+
+      '数据交叉核对自各校喜报、家委会统计、南方都市报/读特等媒体报道及第三方汇总，非官方统一发布。</span>';
+  }
+
+  console.log('[gk3y] 卡片', hit, '园区子校', parkHit, '未匹配', miss.length, miss.slice(0,5));
+})();
+</script>
+<!--GK3Y-END-->
+
+
+<script src="/dock.js"></script>
+<!--pz-floatnav-->
+<style id="pzfn-css">
+#pzfn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;flex-direction:column;gap:8px;align-items:flex-end;-webkit-tap-highlight-color:transparent}
+#pzfn a,#pzfn button{margin:0;display:flex;align-items:center;gap:5px;height:40px;padding:0 13px;border-radius:99px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#334155;font-size:13px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.10);font-family:inherit;transition:opacity .22s,transform .22s,background .22s}
+#pzfn .pzfn-i{font-size:15px;line-height:1;font-weight:700}
+#pzfn .pzfn-ts{display:none}
+#pzfn a.pzfn-home{opacity:.72;background:rgba(255,255,255,.90)}
+#pzfn a.pzfn-home:hover,#pzfn a.pzfn-home:active{opacity:1;background:rgba(255,255,255,.97)}
+#pzfn button.pzfn-top{opacity:0;transform:translateY(8px);pointer-events:none}
+#pzfn button.pzfn-top.on{opacity:.90;transform:none;pointer-events:auto}
+#pzfn button.pzfn-top:hover,#pzfn button.pzfn-top:active{opacity:1;background:rgba(255,255,255,.97)}
+@media (max-width:480px){
+  #pzfn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:7px}
+  #pzfn a,#pzfn button{height:37px;padding:0 11px;font-size:13.2px;gap:4px}
+  #pzfn .pzfn-i{font-size:14px}
+  #pzfn .pzfn-tf{display:none}
+  #pzfn .pzfn-ts{display:inline}
+}
+@media print{#pzfn{display:none}}
+</style>
+<div id="pzfn" role="navigation" aria-label="页面快捷导航">
+  <a class="pzfn-home" href="../" aria-label="回到总目录" title="回到总目录"><span class="pzfn-i">&#8962;</span><span class="pzfn-tf">总目录</span><span class="pzfn-ts">目录</span></a>
+  <button class="pzfn-top" type="button" aria-label="回到顶部" title="回到顶部"><span class="pzfn-i">&uarr;</span><span class="pzfn-tf">顶部</span><span class="pzfn-ts">顶部</span></button>
+</div>
+<script id="pzfn-js">
+(function(){
+  var box=document.getElementById('pzfn'); if(!box||box.getAttribute('data-ready')) return;
+  box.setAttribute('data-ready','1');
+  var topBtn=box.querySelector('.pzfn-top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){ var y=window.pageYOffset||document.documentElement.scrollTop||0; topBtn.classList.toggle('on', y>320); }
+  var tick=false;
+  window.addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; sync(); }); },{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  topBtn.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+<!--/pz-floatnav-->
+</body>
+</html>

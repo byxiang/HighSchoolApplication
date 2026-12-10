@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>志愿组卷 · 12+1</title><style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+     background:#E7ECF4;display:flex;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:812px;flex:0 0 375px;max-width:375px;background:var(--bg);position:relative;overflow:hidden;
+       display:flex;flex-direction:column;color:var(--ink)}
+.phone.on{border-radius:0}
+:root{--bg:#F2F5FA;--card:#FFFFFF;--ink:#101828;--ink2:#5C6B82;--ink3:#93A0B4;
+--line:#EBEFF6;--primary:#1F4DD8;--primary2:#3F7BFF;--soft:#EAF0FF;
+--rush:#F6484F;--rushbg:#FFF0F0;--steady:#2E7BF6;--steadybg:#EDF4FF;
+--safe:#0FA97B;--safebg:#E8F8F1;--fallback:#7A8AA3;--fallbackbg:#F1F4F8;
+--warn:#F79009;--warnbg:#FFF7E6}
+/* ---- 状态栏 ---- */
+.sb{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 15px 0 26px;font-size:13px;font-weight:600;letter-spacing:.2px}
+.sb .r{display:flex;align-items:center;gap:4px}
+.sb .bar{width:14px;height:9px;border:1px solid currentColor;border-radius:2.5px;position:relative;opacity:.9}
+.sb .bar:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:8px;background:currentColor;border-radius:1px}
+.sb .dot{width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.85}
+/* ---- 导航栏 ---- */
+.nav{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav h1{font-size:17px;font-weight:600;letter-spacing:.3px}
+.nav .back{position:absolute;left:14px;top:12px}
+.nav .act{position:absolute;right:14px;top:12px;font-size:13px;color:var(--primary);font-weight:500}
+/* ---- 内容 ---- */
+.body{flex:1;overflow:hidden;padding:4px 16px 0}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+.pad{padding:14px}
+.mb8{margin-bottom:8px}.mb10{margin-bottom:10px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.t15{font-size:15px}.t17{font-size:17px}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}
+.c2{color:var(--ink2)}.c3{color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:6px;
+      font-size:11px;font-weight:600;background:var(--soft);color:var(--primary)}
+.chip.g{background:var(--safebg);color:var(--safe)}
+.chip.o{background:var(--warnbg);color:#B45309}
+.chip.r{background:var(--rushbg);color:var(--rush)}
+.chip.n{background:var(--fallbackbg);color:var(--fallback)}
+.pill{height:24px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:600;
+      display:inline-flex;align-items:center}
+.pill.r{background:var(--rushbg);color:var(--rush)}
+.pill.s{background:var(--steadybg);color:var(--steady)}
+.pill.g{background:var(--safebg);color:var(--safe)}
+.pill.n{background:var(--fallbackbg);color:var(--fallback)}
+.hr{height:1px;background:var(--line)}
+/* ---- 底部 tabbar ---- */
+.tab{flex:0 0 86px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+     display:flex;padding-bottom:24px}
+.tab .it{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+         color:#A6B0C2;font-size:10px;font-weight:500;padding-top:6px}
+.tab .it.on{color:var(--primary)}
+.tab .bt{width:24px;height:24px}
+/* ---- 通用 ---- */
+.hero{background:linear-gradient(135deg,#1B3FA8 0%,#2C63E8 52%,#4B8BFF 100%);border-radius:16px;
+      color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden;
+      box-shadow:0 8px 22px rgba(31,77,216,.28)}
+.hero:after{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%)}
+.hero .big{font-size:38px;font-weight:700;line-height:1;letter-spacing:-1px}
+.hero .unit{font-size:13px;font-weight:500;opacity:.85;margin-left:3px}
+.hero .sub{font-size:11.5px;opacity:.82}
+.pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:3px;background:#fff}
+.track{height:6px;border-radius:3px;background:#EFF2F8;overflow:hidden}
+.track>i{display:block;height:100%;border-radius:3px}
+.grid3{display:flex;gap:8px}
+.grid3>div{flex:1;background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;
+           box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.04)}
+.grid3 .v{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.grid3 .k{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.schoolrow{padding:11px 12px;display:flex;align-items:center;gap:10px}
+.schoolrow+.schoolrow{border-top:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;flex:0 0 34px}
+.slot{display:flex;align-items:center;gap:10px;padding:0 12px;height:47px}
+.slot+.slot{border-top:1px solid var(--line)}
+.slot .no{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+          font-size:11.5px;font-weight:700;flex:0 0 22px}
+.slot .nm{font-size:14px;font-weight:600;line-height:1.15}
+.slot .meta{font-size:10.5px;color:var(--ink3);margin-top:2px}
+.grab{width:16px;display:flex;flex-direction:column;gap:2px;align-items:center;opacity:.35}
+.grab i{width:12px;height:1.6px;background:var(--ink2);border-radius:1px}
+.searchbar{height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:7px;
+           padding:0 12px;font-size:13px;color:var(--ink3);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chips .c{height:26px;padding:0 11px;border-radius:13px;background:#fff;color:var(--ink2);
+          font-size:12px;font-weight:500;display:flex;align-items:center;white-space:nowrap;
+          border:1px solid transparent}
+.chips .c.on{background:var(--primary);color:#fff;font-weight:600}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:8px;width:1.5px;background:var(--line)}
+.tl .n{position:relative;padding-bottom:14px}
+.tl .n:before{content:"";position:absolute;left:-19px;top:5px;width:7px;height:7px;border-radius:50%;
+              background:#fff;border:2px solid var(--primary)}
+.tl .n.dim:before{border-color:#CBD5E4}
+.footbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:9px 16px 10px;display:flex;gap:10px}
+.btn{flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+     font-size:14.5px;font-weight:600}
+.btn.p{background:linear-gradient(135deg,#2C63E8,#4B8BFF);color:#fff;box-shadow:0 6px 16px rgba(44,99,232,.3)}
+.btn.g{background:#F1F4FA;color:var(--ink2)}
+.dash{border:1.2px dashed #C9D5E8;border-radius:12px;background:linear-gradient(180deg,#FBFDFF,#F6F9FF)}
+.legend{display:flex;gap:10px;font-size:10.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.note{font-size:10px;color:var(--ink3);line-height:1.5}
+.radar-lab{font-size:9.5px;fill:#5C6B82}
+.tick{font-size:9px;fill:#93A0B4}
+</style><style>html,body{margin:0;padding:0;background:#F2F5FA;display:block;overflow:hidden}.phone{position:absolute;left:0;top:0}</style></head><body><div class="phone on">
+<div class="sb"><span>9:41</span><div class="r"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 1.2 14 8H1z"/></svg><span class="bar"></span></div></div>
+<div class="nav"><h1>志愿组卷</h1><div class="act">保存方案</div></div>
+<div class="body" style="padding:0 16px">
+  <div class="card pad mb10" style="padding:11px 12px">
+    <div class="row between">
+      <div><span class="t11 c3">预估分 </span><span class="t17 w7">590</span>
+        <span class="t11 c3" style="margin-left:6px">区间 582–598</span></div>
+      <span class="chip o">体检 2 项提示</span>
+    </div>
+    <div class="row" style="gap:6px;margin-top:9px">
+      <span class="pill r" style="height:22px;font-size:11px">冲 1</span>
+      <span class="pill s" style="height:22px;font-size:11px">稳 4</span>
+      <span class="pill g" style="height:22px;font-size:11px">保 4</span>
+      <span class="pill n" style="height:22px;font-size:11px">兜 3</span>
+      <span class="t11 c3" style="margin-left:auto">走读勾选 <b style="color:#B45309">4 / 4</b></span></div>
+  </div>
+
+  <div class="dash mb10" style="padding:9px 12px">
+    <div class="row between">
+      <div class="row" style="gap:7px">
+        <span class="chip r" style="background:#fff;color:var(--rush);border:1px solid #FFD9DB">指标生</span>
+        <div><div class="t13 w6">深圳中学（泥岗校区）</div>
+          <div class="t11 c3" style="margin-top:1px">控制线 570 · 本校指标 8 个</div></div>
+      </div>
+      <div style="text-align:right"><div class="t13 w7" style="color:var(--rush)">45%</div>
+        <div class="t11 c3">预估</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="overflow:hidden"><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--rushbg);color:var(--rush)">1</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳中学（泥岗校区）</div><div class="meta">冲 · AC 592 · 2026</div></div><div class="t12 w6" style="color:var(--rush);margin-left:6px">41%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">2</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳实验学校</div><div class="meta">稳 · AC 590 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">50%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">3</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳外国语学校</div><div class="meta">稳 · AC 587 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">63%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">4</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">红岭中学</div><div class="meta">稳 · AC 584 · 2026</div></div><div class="t12 w6" style="color:var(--steady);margin-left:6px">75%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--steadybg);color:var(--steady)">5</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">宝安中学（集团）</div><div class="meta">稳 · AC 583 / 走读 581 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--steady);margin-left:6px">78%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">6</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深圳大学附属中学</div><div class="meta">保 · AC 582 / 走读 579 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">81%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">7</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">南山外国语</div><div class="meta">保 · AC 579 / 走读 577 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">89%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">8</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深二高</div><div class="meta">保 · AC 575 / 走读 573 ✓</div></div><span class="chip" style="background:var(--warnbg);color:#B45309;height:17px;padding:0 5px;font-size:9.5px">走</span><div class="t12 w6" style="color:var(--safe);margin-left:6px">95%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--safebg);color:var(--safe)">9</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">深实验光明</div><div class="meta">保 · AC 571 · 2026</div></div><div class="t12 w6" style="color:var(--safe);margin-left:6px">98%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">10</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">省实深圳</div><div class="meta">兜 · AC 565 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">99%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">11</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">华附龙岗</div><div class="meta">兜 · AC 561 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">100%</div></div><div class="slot"><div class="grab"><i></i><i></i><i></i></div><div class="no" style="background:var(--fallbackbg);color:var(--fallback)">12</div><div style="flex:1;min-width:0"><div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">燕川中学</div><div class="meta">兜 · AC 546 · 2026</div></div><div class="t12 w6" style="color:var(--fallback);margin-left:6px">100%</div></div></div>
+  <div style="position:absolute;left:16px;right:16px;bottom:0;height:34px;
+       background:linear-gradient(180deg,rgba(242,245,250,0),#F2F5FA 78%)"></div>
+</div>
+<div class="footbar"><div class="btn g">智能组卷</div><div class="btn p">志愿体检</div></div></div></body></html>
