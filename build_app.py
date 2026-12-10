@@ -131,6 +131,31 @@ for r in rows:
     r.append(_l23.get(r[0]) or 0)
 
 DATA = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+# ---- 构建期校验：新校不应带出口数据（首届高考 ≤ 2026 才可能有） ----
+def _verify_export():
+    import sys as _sys
+    _sys.path.insert(0, ".")
+    from school_metrics import METRICS as _M
+    _fy = {}
+    for _x in R:
+        for _k, _yr in (("l22", 2022), ("l23", 2023), ("l24", 2024), ("l25", 2025), ("l26", 2026)):
+            if _x.get(_k):
+                _fy[_x["name"]] = _yr
+                break
+    _bad = []
+    for _n, _v in _M.items():
+        _has = _v[0] is not None or _v[1] is not None
+        _y = _fy.get(_n)
+        if _has and (_y is None or _y + 3 > 2026):
+            _bad.append((_n, _y, _v[0], _v[1]))
+    if _bad:
+        print("  ⚠ 出口数据校验：以下学校的录取线显示首届高考晚于 2026，却带有出口数据")
+        for _n, _y, _t, _p in _bad:
+            print("     %s 首招 %s 特控 %s 600率 %s" % (_n, _y, _t, _p))
+    return _bad
+
+_verify_export()
+
 # ---- 构建期校验：住宿标记必须与招生计划一致 ----
 def _verify_dorm():
     bad = []
@@ -1531,6 +1556,11 @@ function showProfile(name){
       ${cell('600 分以上人数', p.n600 != null ? p.n600 + ' 人' : '未公开')}
       ${cell('出口评级', gkLevel(p))}
       ${cell('2023 录取排名', (function(){ const rr = byName.get(name); return rr && rr[23] ? rr[23] : '—'; })())}
+    </div>
+    <div class="meta" style="margin-top:6px;line-height:1.6">
+      口径：<b>600 分率 = 600 分以上普通类人数 ÷ 普通类应届毕业人数</b>（纯文化，不含艺体、国际课程）。
+      深圳公办高中不统一发布高考喜报，以上均为学校喜报 / 家委会统计的网传口径，各校之间可能存在统计范围差异。
+      标注「纯文化」的学校只统计文化类考生。
     </div>
     <div class="prow2"><span style="line-height:1.6;color:var(--ink2)">${p.gk || p.mnote || '待补'}</span></div>
     <div class="psec">同类对比 · 同一分数段</div>
