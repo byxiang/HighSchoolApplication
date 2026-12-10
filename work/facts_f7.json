@@ -1,0 +1,14 @@
+[
+  {"name":"深外理工","beds":6,"bath":2,"ac":null,"wash":null,"elev":null,"new":1,"ctN":1,"cap":1134,"capKind":"seat","aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"深外博雅","beds":6,"bath":2,"ac":null,"wash":null,"elev":null,"new":1,"ctN":2,"cap":1880,"capKind":"seat","aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"坪山高级","beds":6,"bath":2,"ac":true,"wash":true,"elev":null,"new":1,"ctN":3,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"观澜中学","beds":4,"bath":1,"ac":true,"wash":null,"elev":true,"new":1,"ctN":1,"cap":3000,"capKind":"seat","aLevel":null,"selfRun":null,"variety":2,"night":null,"smart":null},
+  {"name":"龙华中学","beds":4,"bath":null,"ac":true,"wash":null,"elev":null,"new":2,"ctN":1,"cap":null,"capKind":null,"aLevel":true,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"益新中学","beds":4,"bath":null,"ac":null,"wash":null,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"深一职","beds":10,"bath":null,"ac":null,"wash":null,"elev":null,"new":1,"ctN":2,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":2,"night":null,"smart":null},
+  {"name":"聚龙科中","beds":6,"bath":3,"ac":null,"wash":true,"elev":null,"new":1,"ctN":1,"cap":3500,"capKind":"seat","aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"光明中学","beds":6,"bath":null,"ac":true,"wash":true,"elev":null,"new":1,"ctN":2,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":2,"night":null,"smart":null},
+  {"name":"启元中学","beds":6,"bath":null,"ac":null,"wash":null,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":true},
+  {"name":"横岗高级","beds":8,"bath":null,"ac":null,"wash":null,"elev":null,"new":1,"ctN":2,"cap":2500,"capKind":"seat","aLevel":null,"selfRun":true,"variety":null,"night":null,"smart":null},
+  {"name":"沙井中学","beds":8,"bath":3,"ac":null,"wash":true,"elev":null,"new":1,"ctN":2,"cap":1600,"capKind":"seat","aLevel":true,"selfRun":null,"variety":null,"night":null,"smart":null}
+]

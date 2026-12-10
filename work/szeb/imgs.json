@@ -1,0 +1,88 @@
+{
+ "松岗中学": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12094456.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4295/4295523/12094456.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289756/12094456.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289696/12094456.jpg"
+  ],
+  "found": true
+ },
+ "福田中学": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12093967.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4294/4294985/12093967.jpg",
+   "https://szeb.sz.gov.cn/img/4/4288/4288970/12093967.jpg",
+   "https://szeb.sz.gov.cn/img/4/4288/4288971/12093967.jpg"
+  ],
+  "found": true
+ },
+ "龙津中学": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12098594.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4297/4297174/12098594.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289890/12098594.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289892/12098594.jpg"
+  ],
+  "found": true
+ },
+ "罗湖外语": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12728143.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4434/4434980/12728143.jpg",
+   "https://szeb.sz.gov.cn/img/4/4430/4430290/12728143.png",
+   "https://szeb.sz.gov.cn/img/4/4430/4430292/12728143.png"
+  ],
+  "found": true
+ },
+ "深二外": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12094010.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4298/4298421/12094010.jpg",
+   "https://szeb.sz.gov.cn/img/4/4292/4292206/12094010.jpg",
+   "https://szeb.sz.gov.cn/img/4/4292/4292207/12094010.jpg"
+  ],
+  "found": true
+ },
+ "龙实高": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12093934.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4287/4287031/12093934.jpg",
+   "/zkbimages2021/zkb20220510_121.png",
+   "/images2021/jyj20211014_117.png"
+  ],
+  "found": true
+ },
+ "深理工附中": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12741500.html",
+  "imgs": [],
+  "found": false
+ },
+ "高级理慧": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12096551.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4294/4294510/12096551.png",
+   "https://szeb.sz.gov.cn/img/4/4290/4290028/12096551.png",
+   "https://szeb.sz.gov.cn/img/4/4290/4290026/12096551.png"
+  ],
+  "found": true
+ },
+ "高级创新": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12090401.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4294/4294700/12090401.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289924/12090401.jpg",
+   "https://szeb.sz.gov.cn/img/4/4289/4289925/12090401.jpg"
+  ],
+  "found": true
+ },
+ "宝一外": {
+  "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726258.html",
+  "imgs": [
+   "https://szeb.sz.gov.cn/img/4/4434/4434717/12726258.png",
+   "https://szeb.sz.gov.cn/img/4/4429/4429335/12726258.png",
+   "https://szeb.sz.gov.cn/img/4/4429/4429336/12726258.png"
+  ],
+  "found": true
+ }
+}

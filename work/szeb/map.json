@@ -1,0 +1,56 @@
+{
+ "s01": {
+  "name": "松岗中学",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12094456.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4295/4295523/12094456.jpg",
+  "file": "work/szeb/s01_jpg.jpg"
+ },
+ "s02": {
+  "name": "福田中学",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12093967.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4294/4294985/12093967.jpg",
+  "file": "work/szeb/s02_jpg.jpg"
+ },
+ "s03": {
+  "name": "龙津中学",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12098594.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4297/4297174/12098594.jpg",
+  "file": "work/szeb/s03_jpg.jpg"
+ },
+ "s04": {
+  "name": "罗湖外语",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12728143.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4434/4434980/12728143.jpg",
+  "file": "work/szeb/s04_jpg.jpg"
+ },
+ "s05": {
+  "name": "深二外",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12094010.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4298/4298421/12094010.jpg",
+  "file": "work/szeb/s05_jpg.jpg"
+ },
+ "s06": {
+  "name": "龙实高",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12093934.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4287/4287031/12093934.jpg",
+  "file": "work/szeb/s06_jpg.jpg"
+ },
+ "s08": {
+  "name": "高级理慧",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12096551.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4294/4294510/12096551.png",
+  "file": "work/szeb/s08_png.png"
+ },
+ "s09": {
+  "name": "高级创新",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12090401.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4294/4294700/12090401.jpg",
+  "file": "work/szeb/s09_jpg.jpg"
+ },
+ "s10": {
+  "name": "宝一外",
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726258.html",
+  "img": "https://szeb.sz.gov.cn/img/4/4434/4434717/12726258.png",
+  "file": "work/szeb/s10_png.png"
+ }
+}

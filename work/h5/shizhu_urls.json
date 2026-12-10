@@ -1,0 +1,85 @@
+{
+ "二高宝安": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12729756.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4431/4431102/12729756.jpg"
+   ]
+  ]
+ },
+ "燕川中学": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12729206.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4435/4435243/12729206.jpg"
+   ]
+  ]
+ },
+ "高级有为": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12099553.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4295/4295331/12099553.png"
+   ]
+  ]
+ },
+ "罗湖高级": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12090871.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4308/4308691/12090871.jpg"
+   ]
+  ]
+ },
+ "平冈中学": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726832.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4446/4446750/12726832.jpg"
+   ],
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4446/4446751/12726832.jpg"
+   ]
+  ]
+ },
+ "西乡中学": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12728410.html",
+  "shizhu": [
+   [
+    "校园食住",
+    "https://szeb.sz.gov.cn/img/4/4435/4435040/12728410.png"
+   ]
+  ]
+ },
+ "龙华外国语": {
+  "page": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12097425.html",
+  "all_imgs": [
+   "https://weather.sz.gov.cn/images/'+icon1+'.png",
+   "http://weather.sz.gov.cn/images/'+todayWeather.nextIcon+'.png",
+   "http://weather.sz.gov.cn/images/'\n            +icon1+'.png",
+   "/zkbimages2021/zkw20220505_01.png",
+   "/zkbimages2021/zkw20220505_09.png",
+   "/zkbimages2021/zkw20220505_07.png",
+   "/zkbimages2021/zkw20220505_08.png",
+   "/zkbimages2021/zkbgzh.jpg",
+   "/zkbimages2021/zkw20220505_12.png",
+   "/zkbimages2021/gzts_20250403162338.jpg",
+   "https://szeb.sz.gov.cn/img/4/4298/4298783/12097425.jpg",
+   "https://szeb.sz.gov.cn/img/4/4298/4298940/12097425.jpg",
+   "/zkbimages2021/zkb20220510_121.png",
+   "/images2021/jyj20211014_117.png",
+   "/zkbimages2021/zkw20220505_15.png",
+   "/zkbimages2021/zkw20220505_16.png",
+   "/zkbimages2021/airoboot.gif",
+   "/zkbimages2021/zkbgzh.jpg",
+   "/zkbimages2021/zkw20220505_27.png",
+   "/zkbimages2021/zkw20220505_25.png"
+  ]
+ }
+}

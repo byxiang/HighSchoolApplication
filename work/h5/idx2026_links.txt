@@ -1,0 +1,22 @@
+入学考试	https://search.gd.gov.cn/search/all/755020?keywords=入学考试
+招生考试	https://search.gd.gov.cn/search/all/755020?keywords=招生考试
+志愿填报	https://search.gd.gov.cn/search/all/755020?keywords=志愿填报
+首页	https://szeb.sz.gov.cn/
+深圳市招生考试办公室	https://szeb.sz.gov.cn/szzkw/
+2026年高中阶段学校办学特色介绍	https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/
+网站导航	http://szeb.sz.gov.cn/szzkw/fzlm/wzdh/index.html
+关于我们	http://szeb.sz.gov.cn/szzkw/zsbjs/index.html
+备案号：粤ICP备05138396号	http://beian.miit.gov.cn
+放弃	javascript:;
+继续访问	javascript:;
+放弃	javascript:;
+继续访问	javascript:;
+放弃	javascript:;
+继续访问	javascript:;
+' + jsonExt.name + '	' + content.url + '
+官方网站	' + jsonExt.xxwz + '
+VR看校	' + jsonExt.vr_link + '
+首页	javascript:void(0)
+上一页	javascript:void(0)
+下一页	javascript:void(0)
+尾页	javascript:void(0)

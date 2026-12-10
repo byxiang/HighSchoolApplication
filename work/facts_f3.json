@@ -1,0 +1,14 @@
+[
+  {"name":"科高龙岗","beds":4,"bath":null,"ac":null,"wash":null,"elev":true,"new":1,"ctN":4,"cap":null,"capKind":null,"aLevel":true,"selfRun":true,"variety":2,"night":null,"smart":null},
+  {"name":"深高东","beds":6,"bath":3,"ac":true,"wash":true,"elev":null,"new":1,"ctN":2,"cap":null,"capKind":null,"aLevel":true,"selfRun":true,"variety":3,"night":true,"smart":null},
+  {"name":"中科附高","beds":6,"bath":2,"ac":null,"wash":null,"elev":null,"new":1,"ctN":2,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":1,"night":true,"smart":null},
+  {"name":"省实深圳","beds":4,"bath":2,"ac":null,"wash":null,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":true,"smart":true},
+  {"name":"深大附实验","beds":6,"bath":3,"ac":true,"wash":null,"elev":true,"new":1,"ctN":5,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":2,"night":null,"smart":true},
+  {"name":"深北莫","beds":4,"bath":3,"ac":true,"wash":null,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":true,"variety":1,"night":null,"smart":null},
+  {"name":"港中深明德","beds":8,"bath":1,"ac":null,"wash":null,"elev":null,"new":2,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":1,"night":null,"smart":null},
+  {"name":"华附龙岗","beds":6,"bath":null,"ac":null,"wash":null,"elev":null,"new":1,"ctN":2,"cap":1850,"capKind":"seat","aLevel":true,"selfRun":null,"variety":1,"night":null,"smart":null},
+  {"name":"盐田高级","beds":6,"bath":2,"ac":true,"wash":true,"elev":null,"new":1,"ctN":3,"cap":3000,"capKind":"seat","aLevel":true,"selfRun":null,"variety":null,"night":true,"smart":null},
+  {"name":"侨高","beds":8,"bath":2,"ac":true,"wash":null,"elev":null,"new":1,"ctN":3,"cap":null,"capKind":null,"aLevel":null,"selfRun":true,"variety":null,"night":null,"smart":null},
+  {"name":"红山中学","beds":4,"bath":3,"ac":true,"wash":true,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null},
+  {"name":"东师附深","beds":6,"bath":3,"ac":true,"wash":true,"elev":null,"new":1,"ctN":1,"cap":null,"capKind":null,"aLevel":null,"selfRun":null,"variety":null,"night":null,"smart":null}
+]

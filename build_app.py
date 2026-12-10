@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 """生成单文件可运行 H5：志愿参谋.html（双击即用，无需服务器）"""
+
+import json as _json
+_FACTS = _json.load(open("data/facts.json", encoding="utf-8"))
+_FACTS_JS = _json.dumps(_FACTS, ensure_ascii=False)
+
 import json, io
 from school_profiles import PROFILES
 from school_metrics import METRICS
@@ -199,7 +204,8 @@ EXTRA_INFO = {
 def _metric(name):
     m = METRICS.get(name) or (None,) * 7
     return {"tk": m[0], "p600": m[1], "n600": m[2], "beds": m[3],
-            "ctN": m[4], "noDorm": m[5], "mnote": m[6]}
+            "ctN": m[4], "noDorm": m[5], "mnote": m[6],
+            "ctA": (m[7] if len(m) > 7 else False)}
 
 # PROF 覆盖两边的并集：画像库 84 所 + 结构化数据 100 所，
 # 否则新校只有 METRICS 没有 PROFILES，页面显示不出来
@@ -593,6 +599,8 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
 const DATA = __DATA__;
 const PROF = __PROF__;
 const BUILD = "__BUILD__";
+
+const FACTS = __FACTS__;
 window.__APP_BUILD__ = "__BUILD_ID__";
 // 用户定稿方案（600 分口径）
 const DEFAULT_PLAN = ["深中","深实验","深外","红岭中学","育才中学","南外",
@@ -1461,23 +1469,87 @@ function dormLabel(p){
   if (p.beds == null) return '<span class="meta">待补</span>';
   return p.beds + ' 人间' + (p.dormNote ? '' : '');
 }
-function dormStars(p){
-  if (p.noDorm || p.beds === 0) return '—';
-  const b = p.beds;
-  if (b == null) return '<span class="meta">待补</span>';
-  const s = b <= 4 ? '★★★★★' : b === 5 ? '★★★★' : b === 6 ? '★★★☆' : b <= 8 ? '★★☆' : '★★';
-  return s;
+// ── 食宿评分：只读事实表 FACTS，不再从描述文本里猜 ──
+// 原则：事实缺失（null）给中性分，不当作「差」；描述文本只负责展示。
+function dormScore(name){
+  const f = FACTS[name] || {};
+  if (f.noDorm) return null;
+  let s = 0; const parts = [];
+  const b = f.beds;
+  const r = b == null ? 22 : b <= 4 ? 40 : b === 5 ? 33 : b === 6 ? 27 : b <= 8 ? 18 : 10;
+  s += r; parts.push('房型 ' + r);
+  const w = f.bath == null ? 13 : f.bath === 3 ? 22 : f.bath === 2 ? 17 : 8;
+  s += w; parts.push('卫浴 ' + w);
+  let fa = 0;
+  fa += f.ac === true ? 9 : 4;
+  fa += f.wash === true ? 9 : 4;
+  s += fa; parts.push('设施 ' + fa);
+  const n = f.new === 2 ? 12 : f.new === 0 ? 2 : 7;
+  s += n; parts.push('新旧 ' + n);
+  s += f.elev === true ? 8 : 4; parts.push('电梯 ' + (f.elev === true ? 8 : 4));
+  return { score: Math.min(100, s), parts };
 }
-function ctLabel(p){
-  if (p.ctN) return p.ctN + ' 个食堂' + (p.ctA ? ' · A 级' : '');
-  return '<span class="meta">待补</span>';
+function ctScore(name){
+  const f = FACTS[name] || {};
+  if (!f.ctN) return null;
+  let s = 0; const parts = [];
+  let q = f.ctN >= 4 ? 18 : f.ctN === 3 ? 15 : f.ctN === 2 ? 12 : 8;
+  let capBonus = 4;
+  if (f.cap != null) capBonus = (f.capKind === 'm2' ? f.cap >= 4000 : f.cap >= 3000) ? 12 : (f.cap >= 2000 ? 8 : 5);
+  s += Math.min(30, q + capBonus); parts.push('规模 ' + Math.min(30, q + capBonus));
+  const a = f.aLevel === true ? 18 : f.aLevel === false ? 10 : 15;
+  s += a; parts.push('A级 ' + a);
+  const v = f.variety == null ? 16 : f.variety === 3 ? 30 : f.variety === 2 ? 22 : 14;
+  s += v; parts.push('菜式 ' + v);
+  const m = f.selfRun === true ? 14 : f.selfRun === false ? 9 : 12;
+  s += m; parts.push('管理 ' + m);
+  let t = 0;
+  t += f.night === true ? 4 : 2;
+  t += f.smart === true ? 4 : 1;
+  s += t; parts.push('特色 ' + t);
+  return { score: Math.min(100, s), parts };
 }
-function ctStars(p){
-  if (!p.ctN) return '<span class="meta">待补</span>';
-  let n = 2 + (p.ctN >= 2 ? 1 : 0) + (p.ctN >= 3 ? 1 : 0) + (p.ctA ? 1 : 0);
-  n = Math.min(5, n);
-  return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+// 星级按全市分位：前 10% 五星、10-28% 四星半 …… 保证区分度且不受绝对值尺度影响
+const DORM_RANK = (function(){
+  const arr = DATA.map(r => ({ n: r[0], s: (dormScore(r[0]) || {}).score }))
+                  .filter(x => x.s != null).sort((a, b) => b.s - a.s);
+  const m = {};
+  arr.forEach((x, i) => { const p = i / arr.length;
+    m[x.n] = p < 0.10 ? 5 : p < 0.28 ? 4.5 : p < 0.50 ? 4 : p < 0.72 ? 3.5 : p < 0.90 ? 3 : 2.5; });
+  return m;
+})();
+const CT_RANK = (function(){
+  const arr = DATA.map(r => ({ n: r[0], s: (ctScore(r[0]) || {}).score }))
+                  .filter(x => x.s != null).sort((a, b) => b.s - a.s);
+  const m = {};
+  arr.forEach((x, i) => { const p = i / arr.length;
+    m[x.n] = p < 0.10 ? 5 : p < 0.28 ? 4.5 : p < 0.50 ? 4 : p < 0.72 ? 3.5 : p < 0.90 ? 3 : 2.5; });
+  return m;
+})();
+function starOf(v){
+  const full = Math.floor(v), half = v - full >= 0.5;
+  return '★★★★★'.slice(0, full) + (half ? '☆' : '') + '☆☆☆☆☆'.slice(0, 5 - full - (half ? 1 : 0));
 }
+function dormStars(name){
+  const r = dormScore(name);
+  if (!r) return '—';
+  return starOf(DORM_RANK[name] || 3);
+}
+function dormBreakdown(name){
+  const r = dormScore(name);
+  return r ? r.score + ' 分（' + r.parts.join('、') + '）' : '';
+}
+function ctStars(name){
+  const r = ctScore(name);
+  if (!r) return '<span class="meta">待补</span>';
+  return starOf(CT_RANK[name] || 3);
+}
+function ctBreakdown(name){
+  const r = ctScore(name);
+  return r ? r.score + ' 分（' + r.parts.join('、') + '）' : '';
+}
+
+
 // 同类对比：同一分档内的学校横向比较出口/住宿/食堂
 function bandCompare(name){
   // 以「本校在全部学校按线排序中的位置」为中心，取前后各 4 所（共 9 所）。
@@ -1569,8 +1641,8 @@ function showProfile(name){
     <div class="pgrid">
       ${cell('宿舍', dormLabel(p))}
       ${cell('食堂', ctLabel(p))}
-      ${cell('住宿条件', dormStars(p))}
-      ${cell('食堂条件', ctStars(p))}
+      ${cell('住宿条件', dormStars(name) + '<div class="meta" style="font-size:11px;line-height:1.4">' + dormBreakdown(name) + '</div>')}
+      ${cell('食堂条件', ctStars(name) + '<div class="meta" style="font-size:11px;line-height:1.4">' + ctBreakdown(name) + '</div>')}
     </div>
     <div class="psec">校园</div>
     <div class="prow2"><span class="c3">地址</span><span style="text-align:right;max-width:72%">${p.addr || '待补'}</span></div>
@@ -2918,7 +2990,8 @@ import datetime
 BUILD_ID = datetime.datetime.now().strftime("%Y%m%d-%H%M")
 
 out_html = (HTML.replace("__DATA__", DATA).replace("__PROF__", PROF)
-                .replace("__BUILD__", BUILD_ID).replace("__BUILD_ID__", BUILD_ID))
+                .replace("__BUILD__", BUILD_ID).replace("__BUILD_ID__", BUILD_ID)
+                .replace("__FACTS__", _FACTS_JS))
 io.open("志愿参谋.html", "w", encoding="utf-8").write(out_html)
 io.open("app.html", "w", encoding="utf-8").write(out_html)
 
