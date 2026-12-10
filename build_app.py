@@ -1539,6 +1539,10 @@ function dormBreakdown(name){
   const r = dormScore(name);
   return r ? r.score + ' 分（' + r.parts.join('、') + '）' : '';
 }
+function ctLabel(p){
+  if (p.ctN) return p.ctN + ' 个食堂' + (p.ctA ? ' · A 级' : '');
+  return '<span class="meta">待补</span>';
+}
 function ctStars(name){
   const r = ctScore(name);
   if (!r) return '<span class="meta">待补</span>';
