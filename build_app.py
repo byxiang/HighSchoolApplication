@@ -1193,6 +1193,13 @@ function setSchool(v){
   if (r > (+sizeEl.value || 900)) document.getElementById('rank').value = sizeEl.value;
   const rk0 = +document.getElementById('rank').value || 1;
   const sz0 = +sizeEl.value || 900;
+  // 刚从存档恢复：保留恢复的分数与 12 个志愿，不要按新校重新生成
+  if (state.keepPlan){
+    state.keepPlan = false;
+    render();
+    return;
+  }
+
   const sc = suggestScore(rk0, sz0);
   document.getElementById('est').value = sc;
 
@@ -2755,6 +2762,7 @@ function load(){
     state.keepWalk = true;      // 保护存档里的走读勾选，避免启动时被自动重选覆盖
     state.__restored = true;
     state.__loadFrom = s.from || 'plan';
+    state.keepPlan = true;        // 启动时 setSchool 不要重新生成方案
     if (s.sg) state.sigma = s.sg;
     state.estRaw = s.e || 600; state.est = state.estRaw;
     document.getElementById('est').value = state.estRaw;
