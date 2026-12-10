@@ -602,10 +602,27 @@ const TIERS = {
 const BA_RE = /宝安|新安|南科大附中|松岗|龙津|燕川|西乡|福海|第七高级|石岩/;
 const SOUTH_RE = /南山|深大附|南外|育才|南头|华侨城/;
 // 真实近距离（不考虑租房）：宝安 / 南山
-function walkNear(name){
+// 相邻行政区（地铁/公交可接受的范围）
+const DIST_ADJ = {
+  '宝安': ['南山', '光明', '龙华', '福田'],
+  '南山': ['宝安', '福田', '罗湖', '龙华'],
+};
+function homeDistrict(){
+  return String(districtOf(state.school) || '宝安区').replace('区', '');
+}
+// 通勤三档：同区 / 相邻区 / 远
+function commuteOf(name){
   const p = (typeof PROF !== 'undefined') && PROF[name];
-  if (p && p.d) return (p.d === '宝安' || p.d === '南山');
-  return BA_RE.test(name) || SOUTH_RE.test(name);
+  const home = homeDistrict();
+  if (!p || !p.d) return 'unknown';
+  if (p.d === home) return 'same';
+  if ((DIST_ADJ[home] || []).includes(p.d)) return 'adj';
+  return 'far';
+}
+function walkNear(name){
+  const c = commuteOf(name);
+  if (c === 'unknown') return BA_RE.test(name) || SOUTH_RE.test(name);
+  return c === 'same' || c === 'adj';
 }
 // 走读是否可选：勾选「愿意租房」则不再限制距离
 function walkReach(name){ return state.rent ? true : walkNear(name); }
@@ -2656,7 +2673,8 @@ function renderGain(){
     i, name: v[0], on: state.walk.has(i),
     stay: v[2] || null, walk: v[3] || null,
     gap: v[3] ? Math.max(0, v[2] - v[3]) : -1,
-    near: walkReach(v[0])
+    near: walkReach(v[0]),
+    commute: commuteOf(v[0])
   })).sort((a, b) => b.gap - a.gap || a.i - b.i);
 
   document.getElementById('gain').innerHTML = rows.map(r => `
@@ -2667,12 +2685,17 @@ function renderGain(){
       <td>${r.stay || '—'}</td>
       <td>${r.walk || '<span class="meta">无走读</span>'}</td>
       <td style="font-weight:700;color:${r.gap > 0 ? 'var(--safe)' : 'var(--ink3)'}">${r.gap > 0 ? '−' + r.gap + ' 分' : '—'}</td>
-      <td>${r.gap <= 0 ? '<span class="meta">—</span>'
-          : (r.near
-              ? '<span style="color:var(--safe)">可达</span>'
-              : (state.rent
-                  ? '<span style="color:var(--pri)">租房</span><div class="meta">非宝安/南山</div>'
-                  : '<span style="color:#C2410C">距离太远</span>'))}</td></tr>`).join('')
+      <td>${(() => {
+        if (r.gap <= 0) return '<span class="meta">—</span>';
+        const c = r.commute;
+        const home = homeDistrict();
+        if (c === 'same') return '<span style="color:var(--safe)">同区</span><div class="meta">走读可行</div>';
+        if (c === 'adj')  return '<span style="color:var(--pri)">相邻区</span><div class="meta">通勤较远</div>';
+        if (c === 'unknown') return '<span class="meta">—</span>';
+        return state.rent
+          ? '<span style="color:var(--pri)">需租房</span><div class="meta">非' + home + '</div>'
+          : '<span style="color:#C2410C">距离太远</span><div class="meta">不建议走读</div>';
+      })()}</td></tr>`).join('')
     || '<tr><td colspan="7" class="meta">当前方案没有志愿</td></tr>';
 }
 
