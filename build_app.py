@@ -2707,7 +2707,20 @@ function save(){
 }
 function load(){
   try{
-    const s=JSON.parse(localStorage.getItem('zk_plan')||'null');
+    // 优先恢复「定稿方案」：那是用户明确点过保存的一份，
+    // 自动存档（zk_plan）只是每次重排时的快照，容易被后续试算覆盖成别的方案。
+    let s = null;
+    try {
+      const fin = JSON.parse(localStorage.getItem('zk_final') || 'null');
+      if (fin && fin.v && fin.v.length === 12){
+        s = { v: fin.v, w: fin.w, e: fin.e, ind: fin.ind,
+              sch: fin.sc, sz: fin.sz, rk: fin.r, cat: fin.cat, sg: fin.sg, from: 'final' };
+      }
+    } catch(e){}
+    if (!s){
+      s = JSON.parse(localStorage.getItem('zk_plan')||'null');
+      if (s) s.from = 'plan';
+    }
     if(!s || !s.v || s.v.length!==12) return false;
     // 不再按版本号丢弃：只要存档结构还在就恢复，避免每次改版都把用户填的东西清掉
     if(s.cat && s.cat !== state.cat && typeof setCat === 'function'){
@@ -2741,6 +2754,8 @@ function load(){
     state.walk = new Set((s.w||[]).filter(i => i < 12));
     state.keepWalk = true;      // 保护存档里的走读勾选，避免启动时被自动重选覆盖
     state.__restored = true;
+    state.__loadFrom = s.from || 'plan';
+    if (s.sg) state.sigma = s.sg;
     state.estRaw = s.e || 600; state.est = state.estRaw;
     document.getElementById('est').value = state.estRaw;
     state.ind = s.ind ? (byName.get(s.ind)||null) : null;
@@ -2847,7 +2862,8 @@ initSchool();
   if (!ok){
     el.innerHTML = '⚠ 当前浏览器禁止本地存储（用 file:// 打开时常见）：换行/刷新会丢失填写内容，建议直接访问线上地址。';
   } else if (had){
-    el.innerHTML = '✓ 已自动恢复上次的填写（学校、校排、分数、12 个志愿、走读勾选）' + (state.__loadNote || '') + '。';
+    const src = state.__loadFrom === 'final' ? '定稿方案' : '上次的自动存档';
+    el.innerHTML = `✓ 已自动恢复<b>${src}</b>（学校、校排、分数、12 个志愿、走读勾选）` + (state.__loadNote || '') + '。';
   } else {
     el.innerHTML = '本地存储可用，但没找到上次的记录——<b>本地存储按网址隔离</b>：file:// 打开和线上 https 地址是两套存储，互不相通。';
   }
