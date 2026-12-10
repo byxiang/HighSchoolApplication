@@ -1653,6 +1653,15 @@ function showProfile(name){
     <div class="prow2"><span class="c3">宿舍</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.dorm || '待补'}</span></div>
     <div class="prow2"><span class="c3">食堂</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.canteen || '待补'}</span></div>
     <div class="note" style="margin-top:14px">地址、所属区、建校年、宿舍、食堂来自 pszhongkao.com 各区页面与学校招生问答（2026-10 / 11 更新）；高考出口（特控率 / 600 分率）来自学校喜报、家委统计与媒体汇总，2025–2026 届口径，<b>教育局不统一公布，属自媒体口径</b>；部分学校只公布单项，出口分按可用维度归一计算。建校年取该校区首次招生年份；录取线与排位为本项目数据计算。地图按钮按校名调起高德搜索，不是精确坐标。</div>`;
+  // 每次打开详情都回到顶部：页面级滚动 + 详情容器自身滚动
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const se = document.scrollingElement || document.documentElement;
+    if (se) se.scrollTop = 0;
+    box.scrollTop = 0;
+    const host = box.parentElement;
+    if (host) host.scrollTop = 0;
+  } catch (e) { window.scrollTo(0, 0); }
 }
 function backToPicker(){
   const bb = document.getElementById('backBtn'); if (bb) bb.style.display = 'none';
