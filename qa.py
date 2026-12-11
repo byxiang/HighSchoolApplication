@@ -13,7 +13,8 @@
   4. 上修方向（各校 3 档位次，不允许出现「下修」）
   5. 学校详情页（100 所逐个 showProfile，捕获 window.onerror）
   6. 食宿事实表完整性（100 所、取值合法性、评分有值）
-  7. 存档往返（学校/校排/分数/志愿/走读）
+  7. 已填报学校对比弹层（12/13 行、11 列、住宿房型、26 分）
+  8. 存档往返（学校/校排/分数/志愿/走读）
 """
 import io
 import json
@@ -112,6 +113,29 @@ PROBE = r"""
                   dormMax: ds.length ? Math.max.apply(null, ds) : null,
                   ctN2: cs.length, ctMin: cs.length ? Math.min.apply(null, cs) : null,
                   ctMax: cs.length ? Math.max.apply(null, cs) : null };
+
+    // ---- 4b. 已填报学校对比弹层 ----
+    out.plan = { rows: 0, bad: [] };
+    try {
+      openPlanData();
+      const trs = document.querySelectorAll('#planBody tbody tr');
+      out.plan.rows = trs.length;
+      if (trs.length !== 12 && trs.length !== 13)
+        out.plan.bad.push('行数=' + trs.length);
+      trs.forEach(function(tr, i){
+        const tds = Array.prototype.map.call(tr.children, function(td){
+          return td.innerText.replace(/\s+/g, ' ').trim();
+        });
+        if (tds.length !== 11) out.plan.bad.push('第' + (i+1) + '行列数=' + tds.length);
+        if (!/人间|走读/.test(tds[8])) out.plan.bad.push('第' + (i+1) + '行住宿无房型');
+        if (!tds[3] || tds[3] === '—') out.plan.bad.push('第' + (i+1) + '行无 26 分');
+      });
+      if (/undefined|NaN/.test(document.getElementById('planBody').innerText))
+        out.plan.bad.push('表格含 undefined/NaN');
+      closePlanData();
+      if (document.getElementById('planModal').classList.contains('on'))
+        out.plan.bad.push('关闭失败');
+    } catch(e) { out.plan.bad.push('异常: ' + e.message); }
 
     // ---- 5. 存档往返 ----
     try {
@@ -232,6 +256,9 @@ def main():
     line("", d["uptune"]["bad"], d["uptune"]["n"], "上修方向")
     if not quick:
         line("", d["prof"]["bad"], d["prof"]["n"], "学校详情页")
+
+    pl = d.get("plan") or {"rows": 0, "bad": ["未执行"]}
+    line("", pl["bad"], pl["rows"], "已填报学校对比弹层")
 
     f = d["facts"]
     fb = []

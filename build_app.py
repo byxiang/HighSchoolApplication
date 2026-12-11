@@ -536,7 +536,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <button class="wbtn" style="background:var(--safe);border-color:var(--safe);color:#fff" onclick="saveFinal()">保存定稿方案</button>
       <button class="wbtn ghost" onclick="restoreFinal()">恢复定稿方案</button>
       <span class="meta" id="finalTip">未保存定稿</span>
-      <button class="wbtn" style="margin-left:auto;background:var(--rush);border-color:var(--rush);color:#fff;font-weight:600" onclick="openPlanData()">已填报志愿数据</button>
+      <button class="wbtn" style="margin-left:auto;background:var(--rush);border-color:var(--rush);color:#fff;font-weight:600" onclick="openPlanData()">已填报学校对比</button>
     </div>
     <div class="meta" style="margin-top:6px">改分数/校排会重排这 12 个志愿；调到满意后点保存，之后怎么试算都能一键恢复。</div>
     <div id="planWarn"></div>
@@ -557,7 +557,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
 <div class="modal" id="planModal" onclick="if(event.target===this)closePlanData()">
   <div class="sheet" style="max-width:940px">
     <div class="sheet-h">
-      <b style="font-size:14px">已填报志愿数据</b>
+      <b style="font-size:14px">已填报学校对比</b>
       <span class="meta" id="planSub" style="margin-left:8px"></span>
       <button class="x" onclick="closePlanData()">关闭</button>
     </div>
@@ -1365,7 +1365,15 @@ function clearWalk(){ state.walk.clear(); render(); }
 function clearInd(){ state.ind = null; render(); }
 
 /* ---------- 学校选择器 ---------- */
-/* ---------- 已填报志愿数据弹层 ---------- */
+/* ---------- 已填报学校对比弹层 ---------- */
+// 几人间文字：优先事实表，其次结构化字段；全走读显示「走读」
+function bedTxt(nm){
+  const f = (typeof FACTS === 'object' && FACTS[nm]) ? FACTS[nm] : {};
+  if (f.noDorm) return '全走读';
+  const b = f.beds != null ? f.beds : ((PROF[nm] || {}).beds);
+  if (b == null) return '—';
+  return b + ' 人间';
+}
 function openPlanData(){
   const box = document.getElementById('planBody');
   const sub = document.getElementById('planSub');
@@ -1394,7 +1402,7 @@ function openPlanData(){
     }).join('<span style="color:var(--ink3)">→</span>');
     const tk = p.tk == null ? '—' : p.tk.toFixed(1) + '%';
     const p6 = p.p600 == null ? '—' : p.p600.toFixed(1) + '%';
-    const n6 = p.n600 == null ? '' : `<div class="meta" style="font-size:10px">${p.n600} 人</div>`;
+    const n6 = p.n600 == null ? '' : `<div class="meta" style="font-size:10px">600+ ${p.n600} 人</div>`;
     const plan = (rr[19] || 0) + (rr[20] || 0);
     const quota = rr[6] == null ? '—' : rr[6] + ' 个';
     const walk = rr[3] ? `${rr[3]} 分` : '无';
@@ -1413,9 +1421,9 @@ function openPlanData(){
       <td style="text-align:center;white-space:nowrap;font-size:11px">${rkStr}</td>
       <td style="text-align:center;white-space:nowrap">${tk}</td>
       <td style="text-align:center;white-space:nowrap">${p6}${n6}</td>
-      <td style="text-align:center;white-space:nowrap">${dormStars(nm)}</td>
+      <td style="text-align:center;white-space:nowrap">${dormStars(nm)}<div class="meta" style="font-size:10px">${bedTxt(nm)}</div></td>
       <td style="text-align:center;white-space:nowrap">${ctStars(nm)}<div class="meta" style="font-size:10px">${ctLabel(p, nm).replace(/<[^>]+>/g,'')}</div></td>
-      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">本校名额 ${quota}</div></td>
+      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">本校指标名额 ${quota}</div></td>
     </tr>`;
   }).join('');
 
@@ -1427,16 +1435,17 @@ function openPlanData(){
           <th>学校</th><th style="width:52px">区</th>
           <th style="width:56px">26 分</th><th style="width:60px">26 走读</th>
           <th style="width:150px">近 5 年全市排名<br><span style="font-weight:400;font-size:9px">22→26</span></th>
-          <th style="width:64px">特控率</th><th style="width:64px">600 分率</th>
+          <th style="width:74px">26 届特控率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
+          <th style="width:80px">26 届 600 分率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
           <th style="width:66px">住宿</th><th style="width:76px">食堂</th>
-          <th style="width:86px">招生计划</th>
+          <th style="width:96px">26 年招生计划<br><span style="font-weight:400;font-size:9px">本校指标名额</span></th>
         </tr></thead>
         <tbody>${body}</tbody>
       </table>
     </div>
     <div class="note" style="margin-top:10px">
       排名为全市<b>AC 类住宿线</b>排名（2022–2026，分数已折算 630）；26 分为 2026 年 AC 类住宿线；走读线为空表示 2026 年无走读计划。<br>
-      出口率取 <b>2026 届</b>公开口径（特控率 / 600 分率），部分学校只公布其一，缺失显示「—」。住宿 / 食堂星级为本站内部多因子评分，仅用于横向比较。<br>
+      <b>特控率、600 分率、招生计划均为 2026 年口径</b>：特控率与 600 分率取自 <b>2026 届高考</b>公开数据（特控线即原一本线；600 分率为 600 分以上人数 ÷ 该校毕业人数），部分学校只公布其一，缺失显示「—」；<b>600+ 人数</b>为 2026 届高考 600 分以上绝对人数；<b>招生计划</b>为 2026 年招生计划表合计（AC＋D）。住宿 / 食堂星级为本站内部多因子评分，仅用于横向比较。<br>
       指标生一行为<b>名额分配批次</b>志愿，与第一批 12 个平行志愿<b>互不影响</b>；标「指标」表示该校同时出现在两批里（双填）。
     </div>`;
 
