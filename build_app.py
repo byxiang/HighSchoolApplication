@@ -531,7 +531,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <th style="width:66px">26年分数线<br><span style="font-weight:400;font-size:9px">与预估分差</span></th>
       <th style="width:36px">档位</th><th style="width:72px">走读</th><th style="width:38px"></th>
     </tr></thead><tbody id="tb"></tbody></table></div>
-    <div class="note">勾选「走读」= 第一批的“接受走读调剂”。<b>走读勾选框下的小字就是勾选理由</b>：<b>低 N 分</b> = 走读线比住宿线低多少；勾上后追加 <b>+Mpp</b> = 勾了能多出多少个百分点的命中概率。<b>正式政策上限 4 个</b>，本工具为了方便做敏感性分析<b>不做拦截</b>，只在校验区提示；填报时请自行压回 4 个。</div>
+    <div class="note">勾选「走读」= 第一批的“接受走读调剂”。<b>走读勾选框下的小字就是勾选理由</b>：<b>低 N 分</b> = 走读线比住宿线低多少。<b>正式政策上限 4 个</b>，本工具为了方便做敏感性分析<b>不做拦截</b>，只在校验区提示；填报时请自行压回 4 个。</div>
     <div class="rowbar" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
       <button class="wbtn" style="background:var(--safe);border-color:var(--safe);color:#fff" onclick="saveFinal()">保存定稿方案</button>
       <button class="wbtn ghost" onclick="restoreFinal()">恢复定稿方案</button>
@@ -548,7 +548,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     <div class="note" id="walkNote">走读占比取自 <b>2026 年招生计划表</b>的「总人数 / 住宿生 / 走读生」，并扣掉备注里 D 类那部分（AC 走读 = 总走读 − D 走读）。<br>
     <b>多数学校在 6.4–6.6%</b>（深实验 6.47%、宝安中学 6.54%、红岭 6.53%），但差异极大：<b>深中 15.07%、南头中学 36.30%、龙华中学 28.52%、燕川 13.41%</b>。全市 AC 类走读约 6.25%（3498/55987）。<br>
     计划表未覆盖的学校退回 2025 口径，标 <b>*</b>。κ = 0.6 × min(1, 占比 ÷ 6.25%)——占比越高，走读名额越多、越容易兑现。<br>
-    <b>走读的价值集中在「卡线志愿」上</b>：表里的「勾了多赚」就是这个志愿勾上走读后多出的命中概率——越是卡线的学校，这一栏越大；末位兜底本来就是 100%，勾了等于浪费。政策上限 4 个，超过请回到 ⑤ 按这一栏取舍。</div>
+    <b>走读的价值集中在「卡线志愿」上</b>：表里的「勾了多赚」就是这个志愿走读线比住宿线低多少分——越是卡线的学校，这一栏越大。政策上限 4 个，超过请回到 ⑤ 按这一栏取舍。</div>
   </div>
 
 </div>
@@ -1345,7 +1345,7 @@ function setCat(c){
     : '控制线 = 该校前三年 AC 线（折算 630）均值 − 20，是<b>资格线不是录取线</b>；名额按 2025 招生计划估算（深中 8、实验 2、外语 3、高级 4、红岭 5、宝中 4、新安 6 为实测，其余 est=总计划×0.41%）。<b>建议填比第一批第 1 志愿高一档的学校</b>——它决定了你的分数上限。';
   document.getElementById('walkNote').innerHTML = (c === 'D')
     ? '走读占比使用 <b>D 类口径</b>（2025 计划表备注中的 D 类住宿 / 走读拆分）。<b>D 类走读比例普遍略高于 AC 类</b>：深实验 AC 4.6% / D 5.6%，深外 AC 5.9% / D 6.3%，红岭 AC 4.6% / D 5.0%。原因是 D 类总盘子小，走读配额摊下去反而占比更高。'
-    : '走读占比使用 <b>AC 类口径</b>，<b>逐校实测</b>：取自 <b>2026 年招生计划表</b>的「总人数 / 住宿生 / 走读生」，并扣掉备注中 D 类那部分（AC 走读 = 总走读 − D 走读）。<br>多数学校在 6.4–6.6%（深实验 6.47%、宝安中学 6.54%、红岭 6.53%），但差异极大：<b>深中 15.1%、南头中学 36.3%、龙华中学 28.5%、燕川 13.4%</b>。<b>计划表未覆盖的学校退回 2025 口径，标 *</b>。占比越高，走读名额越多、命中概率越高，因此 κ = 0.6 × min(1, 占比 ÷ 6.25%)。<br>走读的价值集中在你“卡线”的志愿上；末位兜底本来就是 100%，勾了也没有增量。通勤距离是硬约束。';
+    : '走读占比使用 <b>AC 类口径</b>，<b>逐校实测</b>：取自 <b>2026 年招生计划表</b>的「总人数 / 住宿生 / 走读生」，并扣掉备注中 D 类那部分（AC 走读 = 总走读 − D 走读）。<br>多数学校在 6.4–6.6%（深实验 6.47%、宝安中学 6.54%、红岭 6.53%），但差异极大：<b>深中 15.1%、南头中学 36.3%、龙华中学 28.5%、燕川 13.4%</b>。<b>计划表未覆盖的学校退回 2025 口径，标 *</b>。占比越高，走读名额越多，走读的价值越大，因此 κ = 0.6 × min(1, 占比 ÷ 6.25%)。<br>走读的价值集中在你“卡线”的志愿上；末位兜底本来就是 100%，勾了也没有增量。通勤距离是硬约束。';
   autoRecommend();
 }
 
@@ -1542,9 +1542,11 @@ function dormBreakdown(name){
   const r = dormScore(name);
   return r ? r.score + ' 分（' + r.parts.join('、') + '）' : '';
 }
-function ctLabel(p){
-  if (p.ctN) return p.ctN + ' 个食堂' + (p.ctA ? ' · A 级' : '');
-  return '<span class="meta">待补</span>';
+function ctLabel(p, name){
+  if (!p.ctN) return '<span class="meta">待补</span>';
+  const f = (typeof FACTS === 'object' && name) ? (FACTS[name] || {}) : {};
+  const A = f.aLevel === true || p.ctA;
+  return p.ctN + ' 个食堂' + (A ? ' · A 级' : (f.aLevel === false ? ' · 非 A 级' : ''));
 }
 function ctStars(name){
   const r = ctScore(name);
@@ -1648,7 +1650,7 @@ function showProfile(name){
     <div class="psec">住宿与食堂</div>
     <div class="pgrid">
       ${cell('宿舍', dormLabel(p))}
-      ${cell('食堂', ctLabel(p))}
+      ${cell('食堂', ctLabel(p, name))}
       ${cell('住宿条件', dormStars(name) + '<div class="meta" style="font-size:11px;line-height:1.4">' + dormBreakdown(name) + '</div>')}
       ${cell('食堂条件', ctStars(name) + '<div class="meta" style="font-size:11px;line-height:1.4">' + ctBreakdown(name) + '</div>')}
     </div>
@@ -2036,21 +2038,21 @@ const TIER_GUIDE = {
     feat: '目标校线差只有 2–3 分，学校密到 1 分一所。前 10 所挤在 13 分里——填满等于拿多个位置赌同一件事。',
     sigma: '2.4 分（最稳定）', gap: '2–4 分', mix: '冲 1–2 / 稳 3–5 / 保 3–4 / 兜 1–2',
     indTip: '可冲高：指标校线可比你高 2–5 分（前 20 名学校降分空间只有这么多）。但名额通常只有 4–8 个，校排必须在校内前列才轮得到——超出名额的只能算彩票。',
-    walkTip: '勾在前 4 志愿（住宿概率 40–90% 的那几所）。末位兜底本来 100%，勾了是浪费。',
+    walkTip: '勾在前 4 志愿（线最接近预估分的那几所）。末位兜底本来就稳，勾了收益不大。',
     risk: '最大风险是“前 10 名占位过密”，而不是滑档。',
   },
   'A': {
     feat: '可选学校最多的一档，也是指标生“跳一档”红利最大的区间。每分人数最密，一分之差能差出 2–3 所。',
     sigma: '3.7 分', gap: '3–5 分', mix: '冲 2 / 稳 3 / 保 4 / 兜 3',
     indTip: '宜求稳：选一所线比你低 3–10 分的学校，把名额当保险——这一段学校密，冲高的边际收益不如锁定一所稳妥的。',
-    walkTip: '勾在 1–4 志愿，这一段住宿概率多在 40–80%，走读增益 15–21pp。',
+    walkTip: '勾在 1–4 志愿——这一段走读线普遍比住宿线低 15–21 分，收益最高。',
     risk: '最大风险是“稳保段扎堆”——两所只差 1 分的学校占掉两个位置。',
   },
   'B+': {
     feat: '这一档的核心是“保住公办”，不是冲名校。指标生一旦落空，可能直接掉到民办。',
     sigma: '6.4 分（开始不稳）', gap: '6–10 分', mix: '冲 3 / 稳 3 / 保 3 / 兜 3',
     indTip: '可略冲：线比你高 3–8 分（这一段学校降分空间较大）。名额越多越好，优先名额 ≥3 的。',
-    walkTip: '走读价值很高（+16~+22pp），因为住宿概率已在 50–70% 的卡线区间。4 个位尽量用满。',
+    walkTip: '走读价值很高（低 16–22 分），这一段正是卡线区间。4 个位尽量用满。',
     risk: '最大风险是“指标生落空 + 第一批滑档”的双重打击，兜底必须厚。',
   },
   'B': {
@@ -2093,7 +2095,7 @@ function renderTierGuide(){
   // 走读结论
   const wl = [...state.walk].map(i => ({n:v[i]?v[i][0]:'', g:Math.round((pEff(i)-pStay(v[i][2]))*100)}));
   const walkTxt = wl.length
-    ? wl.map(x=>`${x.n} <b style="color:var(--safe)">+${x.g}pp</b>`).join(' · ')
+    ? wl.map(x=>`${x.n} <b style="color:var(--safe)">低 ${x.d||x.g} 分</b>`).join(' · ')
     : '当前没有勾选';
 
   document.getElementById('tgTag').textContent = tier + ' 档 · ' + (TIERS[tier]||{}).range;
@@ -2232,7 +2234,7 @@ function render(){
     const gs = state.vols.map((v,i)=> (v[3] && walkReach(v[0])) ? (pEff(i)-pStay(v[2])) : 0);
     const mx = Math.max(...gs, 0);
     if (state.walk.size < 4 && mx < 0.03 && mx > 0)
-      warn.push(`走读对你价值有限——住宿命中率已经很高（最高一档只多 <b>${Math.round(mx*100)}pp</b>），只勾了 ${state.walk.size} 个，属于正常`);
+      warn.push(`走读对你价值有限——你选的学校住宿线已经很好够，走读降分幅度不大（最高一档只低 <b>${Math.round(mx*100)}</b> 分），只勾了 ${state.walk.size} 个，属于正常`);
   }
   // 前 10 名挤占：从体检移到风险条，避免和「稳/保占位」混在一起看
   if (state.vols.length){
@@ -2649,7 +2651,7 @@ function renderChecks(){
   add(state.walk.size<=4,'走读勾选',`${state.walk.size} 个`+
       (state.walk.size>4?'（超出政策上限 4 个，正式填报只能保留 4 个；工具不拦截，仅供分析）':''));
   const lastEst=v.length?pEff(v.length-1):1;
-  add(lastEst>=0.97,'保底充分',`末位概率 ${Math.round(lastEst*100)}%`);
+  add(lastEst>=0.97,'保底充分','末位志愿兜底到位');
   if(maxgap>15) add(false,'中段断层',`志愿 ${gi+1}→${gi+2} 落差 ${maxgap} 分`);
   // —— 档位配比校验：实际 vs 建议 ——
   (function mixCheck(){
@@ -2696,43 +2698,6 @@ function renderChecks(){
       out.push(`<div class="chk-row"><span class="dot ok">✓</span><span>梯度连续<span class="meta" style="margin-left:6px">最大间距 ${Math.max(...gaps.map(g => g.d))} 分 / 平均 ${avg.toFixed(1)} 分</span></span></div>`);
   })();
 
-  // —— 数据口径提示：出口分是否可比 ——
-  (function covCheck(){
-    const v = state.vols;
-    let none = 0, single = 0;
-    v.forEach(x => {
-      const c = gkCov(x[0]);
-      if (c === 0) none++;
-      else if (c !== 3) single++;
-    });
-    const msg = [];
-    if (none) msg.push(`${none} 所无出口数据`);
-    if (single) msg.push(`${single} 所只有单项口径`);
-    if (msg.length)
-      out.push(`<div class="chk-row"><span class="dot no2">!</span><span>出口数据不全<span class="meta" style="margin-left:6px">${msg.join(' · ')}</span><div style="margin-top:3px;font-size:12px;color:var(--ink2)">这些学校的「出口分」不能与双口径学校直接横比，仅供参考</div></span></div>`);
-    else
-      out.push(`<div class="chk-row"><span class="dot ok">✓</span><span>出口数据完整<span class="meta" style="margin-left:6px">12 所都是双口径</span></span></div>`);
-  })();
-
-  // —— 整体出口：与同分数段的学校均值对比（信息性，不做对错判断）——
-  (function planGk(){
-    const v = state.vols;
-    if (!v.length) return;
-    const lines = v.map(x => x[2]);
-    const lo = Math.min(...lines), hi = Math.max(...lines);
-    const mine = v.map(x => gkScoreOf(x[0])).filter(x => x != null);
-    const base = [];
-    CUR.forEach(y => {
-      if (gkCov(y[0]) !== 3) return;
-      if (y[2] >= lo && y[2] <= hi) base.push(gkScoreOf(y[0]));
-    });
-    if (!mine.length || base.length < 8) return;
-    const avgMine = mine.reduce((a, b) => a + b, 0) / mine.length;
-    const avgBase = base.reduce((a, b) => a + b, 0) / base.length;
-    const d = avgMine - avgBase;
-    out.push(`<div class="chk-row"><span class="dot ok">i</span><span>方案整体出口<span class="meta" style="margin-left:6px">${hi}–${lo} 分这段的平均出口 ${avgBase.toFixed(1)}</span><div style="margin-top:3px;font-size:12px;color:var(--ink2)">你选的 12 所平均 <b>${avgMine.toFixed(1)}</b> 分，${d >= 0 ? `高于` : `低于`}这段均值 <b>${Math.abs(d).toFixed(1)}</b> 分（只统计双口径学校；低分段学校普遍出口偏弱，这个差值主要反映分数位置，不全是选择问题）</div></span></div>`);
-  })();
-
   // —— 同档出口 review：线相近但出口明显更强的学校 ——
   (function reviewByGk(){
     const rows = [];
@@ -2743,6 +2708,7 @@ function renderChecks(){
       const mineCov = gkCov(v[0]);
       const better = pool.filter(x =>
         x[0] !== v[0] &&
+        !state.vols.some(z => z[0] === x[0]) &&   // 已在志愿里的学校不再推荐
         gkCov(x[0]) === mineCov &&        // 必须同口径，否则不可比
         x[2] <= v[2] + 2 &&               // 分数线不高于该志愿（+2 分容差）
         gkScoreOf(x[0]) >= mine + 8        // 出口分高出 8 分以上才算明显
