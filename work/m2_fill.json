@@ -1,0 +1,22 @@
+[
+ {"name":"龙城高级","field":"bath","value":3,"src":"http://mp.weixin.qq.com/s?__biz=MzA4MzA2OTkxMA==&mid=2649466220&idx=1&sn=d2a4e49e9b50079a7974292a6bb123d1"},
+ {"name":"龙城高级","field":"wash","value":true,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12804552.html"},
+ {"name":"南科大附中","field":"bath","value":2,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12725590.html"},
+ {"name":"南科大附中","field":"wash","value":true,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12725590.html"},
+ {"name":"南科大附中","field":"elev","value":true,"src":"http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202409/t20240927_23258807.htm"},
+ {"name":"龙华高级","field":"elev","value":true,"src":"https://ygp.gdzwfw.gov.cn/zjfwcs/gd-zjcs-pub/bidResultNotice/view/440309MB2D886262607280858"},
+ {"name":"深二实","field":"ac","value":true,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12725612.html"},
+ {"name":"人附深","field":"ac","value":true,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726849.html"},
+ {"name":"育才一中","field":"selfRun","value":true,"src":"http://mp.weixin.qq.com/s?__biz=Mzk4ODI1MTY2Mw==&mid=2247490546&idx=1&sn=450cce046059ed37994411b41a37cf3c"},
+ {"name":"翠园东门","field":"night","value":true,"src":"https://pc.nfnews.com/39/6540688.html"},
+ {"name":"深实验光明","field":"wash","value":true,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12729732.html"},
+ {"name":"深实验光明","field":"variety","value":3,"src":"https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12729732.html"},
+ {"name":"深实验光明","field":"night","value":true,"src":"https://www.sizebid.com/001/guangdong/guangdong/2026/54f87997a794a487fa7d563060875066.html"},
+ {"name":"新安中学","field":"cap","value":3000,"src":"http://mp.weixin.qq.com/s?__biz=MzA4Nzk0ODI3OA==&mid=2650733484&idx=1&sn=24ddb115ba95f835b02278bc24858101"},
+ {"name":"新安中学","field":"capKind","value":"seat","src":"http://mp.weixin.qq.com/s?__biz=MzA4Nzk0ODI3OA==&mid=2650733484&idx=1&sn=24ddb115ba95f835b02278bc24858101"},
+ {"name":"新安中学","field":"variety","value":3,"src":"http://mp.weixin.qq.com/s?__biz=MzA4Nzk0ODI3OA==&mid=2650733484&idx=1&sn=24ddb115ba95f835b02278bc24858101"},
+ {"name":"新安中学","field":"elev","value":true,"src":"http://info.jzonline.com.cn/project/PrjInfo.aspx?sourceid=3&gcbh=XX20230427007"},
+ {"name":"深外龙华","field":"night","value":true,"src":"http://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247483987&idx=1&sn=c930c75f7d2f461e4c1352bd691923eb"},
+ {"name":"南头中学","field":"cap","value":3000,"src":"https://pc.nfnews.com/39/6540688.html"},
+ {"name":"南头中学","field":"capKind","value":"seat","src":"https://pc.nfnews.com/39/6540688.html"}
+]
