@@ -535,6 +535,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     <div class="rowbar" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
       <button class="wbtn" style="background:var(--safe);border-color:var(--safe);color:#fff" onclick="saveFinal()">保存定稿方案</button>
       <button class="wbtn ghost" onclick="restoreFinal()">恢复定稿方案</button>
+      <button class="wbtn ghost" style="margin-left:auto" onclick="openPlanData()">已填报志愿数据</button>
       <span class="meta" id="finalTip">未保存定稿</span>
     </div>
     <div class="meta" style="margin-top:6px">改分数/校排会重排这 12 个志愿；调到满意后点保存，之后怎么试算都能一键恢复。</div>
@@ -551,6 +552,17 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     <b>走读的价值集中在「卡线志愿」上</b>：表里的「勾了多赚」就是这个志愿走读线比住宿线低多少分——越是卡线的学校，这一栏越大。政策上限 4 个，超过请回到 ⑤ 按这一栏取舍。</div>
   </div>
 
+</div>
+
+<div class="modal" id="planModal" onclick="if(event.target===this)closePlanData()">
+  <div class="sheet" style="max-width:940px">
+    <div class="sheet-h">
+      <b style="font-size:14px">已填报志愿数据</b>
+      <span class="meta" id="planSub" style="margin-left:8px"></span>
+      <button class="x" onclick="closePlanData()">关闭</button>
+    </div>
+    <div id="planBody" style="padding:12px 14px;overflow:auto"></div>
+  </div>
 </div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closePicker()">
@@ -1353,6 +1365,89 @@ function clearWalk(){ state.walk.clear(); render(); }
 function clearInd(){ state.ind = null; render(); }
 
 /* ---------- 学校选择器 ---------- */
+/* ---------- 已填报志愿数据弹层 ---------- */
+function openPlanData(){
+  const box = document.getElementById('planBody');
+  const sub = document.getElementById('planSub');
+  const vols = state.vols || [];
+  if (!vols.length){ box.innerHTML = '<div class="meta">还没有志愿</div>'; sub.textContent = ''; return; }
+  const indName = state.ind ? state.ind[0] : null;
+  const inVols = indName ? vols.some(v => v[0] === indName) : false;
+
+  // 行：指标生单独一行（未双填时），否则在对应志愿上打标
+  const rows = [];
+  if (indName && !inVols) rows.push({ name: indName, no: '指标', ind: true });
+  vols.forEach((v, i) => rows.push({ name: v[0], no: String(i + 1), ind: (indName === v[0]) }));
+
+  const yrs = ['2022','2023','2024','2025','2026'];
+  const cell = (k, v) => `<td style="text-align:center">${v}</td>`;
+
+  const body = rows.map(r => {
+    const nm = r.name;
+    const rr = byName.get(nm) || [];
+    const p = PROF[nm] || {};
+    const rank = p.rank || {};
+    const rk = yrs.map(y => rank[y] || '—');
+    const rkStr = rk.map((x, i) => {
+      const col = (i === rk.length - 1) ? 'var(--ink)' : 'var(--ink3)';
+      return `<span style="color:${col};font-weight:${i === rk.length - 1 ? 700 : 400}">${x}</span>`;
+    }).join('<span style="color:var(--ink3)">→</span>');
+    const tk = p.tk == null ? '—' : p.tk.toFixed(1) + '%';
+    const p6 = p.p600 == null ? '—' : p.p600.toFixed(1) + '%';
+    const n6 = p.n600 == null ? '' : `<div class="meta" style="font-size:10px">${p.n600} 人</div>`;
+    const plan = (rr[19] || 0) + (rr[20] || 0);
+    const quota = rr[6] == null ? '—' : rr[6] + ' 个';
+    const walk = rr[3] ? `${rr[3]} 分` : '无';
+    const tag = r.ind
+      ? '<span style="background:#FEF3C7;color:#92400E;border-radius:4px;padding:0 5px;font-size:10px;margin-left:4px">指标</span>'
+      : '';
+    const posn = r.no === '指标'
+      ? '<span style="color:#92400E;font-weight:700">指标生</span>'
+      : `<span style="font-weight:700">${r.no}</span>`;
+    return `<tr>
+      <td style="text-align:center;white-space:nowrap">${posn}</td>
+      <td style="white-space:nowrap"><b>${nm}</b>${tag}</td>
+      <td style="text-align:center;white-space:nowrap">${p.d || '—'}</td>
+      <td style="text-align:center;white-space:nowrap"><b>${rr[2] || '—'}</b></td>
+      <td style="text-align:center;white-space:nowrap">${walk}</td>
+      <td style="text-align:center;white-space:nowrap;font-size:11px">${rkStr}</td>
+      <td style="text-align:center;white-space:nowrap">${tk}</td>
+      <td style="text-align:center;white-space:nowrap">${p6}${n6}</td>
+      <td style="text-align:center;white-space:nowrap">${dormStars(nm)}</td>
+      <td style="text-align:center;white-space:nowrap">${ctStars(nm)}<div class="meta" style="font-size:10px">${ctLabel(p, nm).replace(/<[^>]+>/g,'')}</div></td>
+      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">本校名额 ${quota}</div></td>
+    </tr>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="tscroll">
+      <table style="font-size:12px">
+        <thead><tr>
+          <th style="width:44px">#</th>
+          <th>学校</th><th style="width:52px">区</th>
+          <th style="width:56px">26 分</th><th style="width:60px">26 走读</th>
+          <th style="width:150px">近 5 年全市排名<br><span style="font-weight:400;font-size:9px">22→26</span></th>
+          <th style="width:64px">特控率</th><th style="width:64px">600 分率</th>
+          <th style="width:66px">住宿</th><th style="width:76px">食堂</th>
+          <th style="width:86px">招生计划</th>
+        </tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:10px">
+      排名为全市<b>AC 类住宿线</b>排名（2022–2026，分数已折算 630）；26 分为 2026 年 AC 类住宿线；走读线为空表示 2026 年无走读计划。<br>
+      出口率取 <b>2026 届</b>公开口径（特控率 / 600 分率），部分学校只公布其一，缺失显示「—」。住宿 / 食堂星级为本站内部多因子评分，仅用于横向比较。<br>
+      指标生一行为<b>名额分配批次</b>志愿，与第一批 12 个平行志愿<b>互不影响</b>；标「指标」表示该校同时出现在两批里（双填）。
+    </div>`;
+
+  const nInd = rows.filter(r => r.no === '指标').length;
+  sub.textContent = `${vols.length} 个平行志愿` + (nInd ? ' ＋ 1 个指标生' : (indName ? '（指标生已双填）' : ''));
+  document.getElementById('planModal').classList.add('on');
+}
+function closePlanData(){
+  document.getElementById('planModal').classList.remove('on');
+}
+
 function openPicker(type, idx){
   state.pick = {type, idx};
   // 记住当前这格已选的学校，用来在列表里定位
