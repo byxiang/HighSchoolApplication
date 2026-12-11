@@ -1,0 +1,84 @@
+﻿            <div class="YYsearchlist" id="searchList" @click="toggleTooltip"><span>瀛︽牎鍚嶇О</span></div>
+            <input name="" id="key" autocomplete="off" placeholder="杈撳叆瀛︽牎鍚嶇О" type="text"><button class="btn" onclick="searchChapter()">妫€绱?/button>
+        </div>
+        <div class="YYconter">
+            <div class="saiCont">
+                <h1>鎵€ 鍦?鍖?i></i></h1>
+                <ul id="area">
+                    <li><a class="hover">涓嶉檺</a></li>
+                    <li><a>绂忕敯鍖?/a></li>
+                    <li><a>缃楁箹鍖?/a></li>
+                    <li><a>鐩愮敯鍖?/a></li>
+                    <li><a>鍗楀北鍖?/a></li>
+                    <li><a>瀹濆畨鍖?/a></li>
+                    <li><a>榫欏矖鍖?/a></li>
+                    <li><a>榫欏崕鍖?/a></li>
+                    <li><a>鍧北鍖?/a></li>
+                    <li><a>鍏夋槑鍖?</a></li>
+                    <li><a>澶ч箯鏂板尯</a></li>
+                    <li><a>娣辨睍鐗瑰埆鍚堜綔鍖?/a></li>
+                </ul>
+                <div class="moreSchool ALLYdCont">鈻?/div>
+            </div>
+            <!--div class="saiCont">
+                <h1>涓婄骇涓荤閮ㄩ棬<i></i></h1>
+                <ul id="sjzgbm">
+                    <li><a class="hover">涓嶉檺</a></li>
+                    <li><a>娣卞湷甯傛暀鑲插眬</a></li>
+                    <li><a>绂忕敯鍖烘暀鑲插眬</a></li>
+                    <li><a>缃楁箹鍖烘暀鑲插眬</a></li>
+                    <li><a>鐩愮敯鍖烘暀鑲插眬</a></li>
+                    <li><a>鍗楀北鍖烘暀鑲插眬</a></li>
+                    <li><a>瀹濆畨鍖烘暀鑲插眬</a></li>
+                    <li><a>榫欏矖鍖烘暀鑲插眬</a></li>
+                    <li><a>榫欏崕鍖烘暀鑲插眬</a></li>
+                    <li><a>鍧北鍖烘暀鑲插眬</a></li>
+                    <li><a>鍏夋槑鍖烘暀鑲插眬</a></li>
+                </ul>
+                <div class="moreSchool ALLYdCont">鈻?/div>
+            </div-->
+            <div class="saiCont">
+                <h1>瀛︽牎鎬ц川<i></i></h1>
+                <ul id="xxxz">
+                    <li><a class="hover">涓嶉檺</a></li>
+                    <li><a>鍏姙</a></li>
+                    <li><a>姘戝姙</a></li>
+                </ul>
+                <div class="moreSchool ALLYdCont">鈻?/div>
+            </div>
+            <div class="saiCont">
+                <h1>瀛︽牎绫诲埆<i></i></h1>
+                <ul id="xxlb">
+                    <li><a class="hover">涓嶉檺</a></li>
+                    <li><a>鏅珮</a></li>
+                    <li><a>涓笓</a></li>
+                    <li><a>涓亴</a></li>
+                    <li><a>楂樻妧</a></li>
+                    <li><a>涓妧</a></li>
+                </ul>
+                <div class="moreSchool ALLYdCont">鈻?/div>
+            </div>
+        </div>
+        
+        <div class="YYconter">
+
+            <div class="YYrightCont AllLeftCont">
+                <div id="dataList" style="display: block;">
+
+                    
+                    </div>
+                    <div class="page"></div>
+            </div>
+        </div>
+    </div>
+</div>
+  
+</div> 
+</div>
+</div>
+</div>
+<div class="footer">
+	<div class="footer_bg"></div>
+	<div class="footer_con">
+		<div class="con_left AllLeftCon">
+			<p><a target="_blank" href="http://szeb.sz.gov.cn/szzkw/fzlm/wzdh/index.html">缃戠珯瀵艰埅</a>

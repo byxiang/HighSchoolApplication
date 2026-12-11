@@ -1,0 +1,27 @@
+﻿
+<script>
+    $(function () {
+		$(".tab_tit span").on('click', function () {
+			var i = $(this).index();
+			if(i == 0){
+				$(".tab_tit a").attr("href","https://szeb.sz.gov.cn/szzkw/qt/tzgg/index.html")
+			}else if(i == 1){
+				$(".tab_tit a").attr("href","https://szeb.sz.gov.cn/szzkw/zcwj/index.html")
+			}else if(i == 2){
+				$(".tab_tit a").attr("href","https://szeb.sz.gov.cn/szzkw/qtxx/index.html")
+			}else {}
+		});
+  });
+</script>
+<script>
+    var pagesize = 20; // 姣忛〉鏉℃暟
+    var totalPage = 0; // 鎬婚〉鏁?
+    var newPage = ''; // 瀛樺偍涓棿鏁板瓧椤?
+    var params = {
+        order: 1,
+        position: 'all',
+        text: '',
+        page: 1,
+        pagesize: pagesize,
+        including_link_doc: 1,
+        sites: "755020", // 绔欑偣id锛屽绔欑偣鐢ㄩ€楀彿鍒嗛殧锛屽競鏀垮簻id锛?55001

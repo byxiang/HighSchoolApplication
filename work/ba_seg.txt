@@ -1,0 +1,91 @@
+﻿  if (p.noDorm || p.beds === 0) return '<span style="color:#B45309">鏃犲鑸?路 鍏ㄨ蛋璇?/span>';
+  if (p.beds == null) return '<span class="meta">寰呰ˉ</span>';
+  return p.beds + ' 浜洪棿' + (p.dormNote ? '' : '');
+}
+// 鈹€鈹€ 椋熷璇勫垎锛氬彧璇讳簨瀹炶〃 FACTS锛屼笉鍐嶄粠鎻忚堪鏂囨湰閲岀寽 鈹€鈹€
+// 鍘熷垯锛氫簨瀹炵己澶憋紙null锛夌粰涓€у垎锛屼笉褰撲綔銆屽樊銆嶏紱鎻忚堪鏂囨湰鍙礋璐ｅ睍绀恒€?
+function dormScore(name){
+  const f = FACTS[name] || {};
+  if (f.noDorm) return null;
+  let s = 0; const parts = [];
+  const b = f.beds;
+  const r = b == null ? 22 : b <= 4 ? 40 : b === 5 ? 33 : b === 6 ? 27 : b <= 8 ? 18 : 10;
+  s += r; parts.push('鎴垮瀷 ' + r);
+  const w = f.bath == null ? 13 : f.bath === 3 ? 22 : f.bath === 2 ? 17 : 8;
+  s += w; parts.push('鍗荡 ' + w);
+  let fa = 0;
+  fa += f.ac === true ? 9 : 4;
+  fa += f.wash === true ? 9 : 4;
+  s += fa; parts.push('璁炬柦 ' + fa);
+  const n = f.new === 2 ? 12 : f.new === 0 ? 2 : 7;
+  s += n; parts.push('鏂版棫 ' + n);
+  s += f.elev === true ? 8 : 4; parts.push('鐢垫 ' + (f.elev === true ? 8 : 4));
+  return { score: Math.min(100, s), parts };
+}
+function ctScore(name){
+  const f = FACTS[name] || {};
+  if (!f.ctN) return null;
+  let s = 0; const parts = [];
+  let q = f.ctN >= 4 ? 18 : f.ctN === 3 ? 15 : f.ctN === 2 ? 12 : 8;
+  let capBonus = 4;
+  if (f.cap != null) capBonus = (f.capKind === 'm2' ? f.cap >= 4000 : f.cap >= 3000) ? 12 : (f.cap >= 2000 ? 8 : 5);
+  s += Math.min(30, q + capBonus); parts.push('瑙勬ā ' + Math.min(30, q + capBonus));
+  const a = f.aLevel === true ? 18 : f.aLevel === false ? 10 : 15;
+  s += a; parts.push('A绾?' + a);
+  const v = f.variety == null ? 16 : f.variety === 3 ? 30 : f.variety === 2 ? 22 : 14;
+  s += v; parts.push('鑿滃紡 ' + v);
+  const m = f.selfRun === true ? 14 : f.selfRun === false ? 9 : 12;
+  s += m; parts.push('绠＄悊 ' + m);
+  let t = 0;
+  t += f.night === true ? 4 : 2;
+  t += f.smart === true ? 4 : 1;
+  s += t; parts.push('鐗硅壊 ' + t);
+  return { score: Math.min(100, s), parts };
+}
+// 鏄熺骇鎸夊叏甯傚垎浣嶏細鍓?10% 浜旀槦銆?0-28% 鍥涙槦鍗?鈥︹€?淇濊瘉鍖哄垎搴︿笖涓嶅彈缁濆鍊煎昂搴﹀奖鍝?
+const DORM_RANK = (function(){
+  const arr = DATA.map(r => ({ n: r[0], s: (dormScore(r[0]) || {}).score }))
+                  .filter(x => x.s != null).sort((a, b) => b.s - a.s);
+  const m = {};
+  arr.forEach((x, i) => { const p = i / arr.length;
+    m[x.n] = p < 0.10 ? 5 : p < 0.28 ? 4.5 : p < 0.50 ? 4 : p < 0.72 ? 3.5 : p < 0.90 ? 3 : 2.5; });
+  return m;
+})();
+const CT_RANK = (function(){
+  const arr = DATA.map(r => ({ n: r[0], s: (ctScore(r[0]) || {}).score }))
+                  .filter(x => x.s != null).sort((a, b) => b.s - a.s);
+  const m = {};
+  arr.forEach((x, i) => { const p = i / arr.length;
+    m[x.n] = p < 0.10 ? 5 : p < 0.28 ? 4.5 : p < 0.50 ? 4 : p < 0.72 ? 3.5 : p < 0.90 ? 3 : 2.5; });
+  return m;
+})();
+function starOf(v){
+  const full = Math.floor(v), half = v - full >= 0.5;
+  return '鈽呪槄鈽呪槄鈽?.slice(0, full) + (half ? '鈽? : '') + '鈽嗏槅鈽嗏槅鈽?.slice(0, 5 - full - (half ? 1 : 0));
+}
+function dormStars(name){
+  const r = dormScore(name);
+  if (!r) return '鈥?;
+  return starOf(DORM_RANK[name] || 3);
+}
+function dormBreakdown(name){
+  const r = dormScore(name);
+  return r ? r.score + ' 鍒嗭紙' + r.parts.join('銆?) + '锛? : '';
+}
+function ctLabel(p){
+  if (p.ctN) return p.ctN + ' 涓鍫? + (p.ctA ? ' 路 A 绾? : '');
+  return '<span class="meta">寰呰ˉ</span>';
+}
+function ctStars(name){
+  const r = ctScore(name);
+  if (!r) return '<span class="meta">寰呰ˉ</span>';
+  return starOf(CT_RANK[name] || 3);
+}
+function ctBreakdown(name){
+  const r = ctScore(name);
+  return r ? r.score + ' 鍒嗭紙' + r.parts.join('銆?) + '锛? : '';
+}
+
+
+// 鍚岀被瀵规瘮锛氬悓涓€鍒嗘。鍐呯殑瀛︽牎妯悜姣旇緝鍑哄彛/浣忓/椋熷爞
+function bandCompare(name){

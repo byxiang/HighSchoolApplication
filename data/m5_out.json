@@ -1,0 +1,50 @@
+[
+ {
+  "name": "深技大附中",
+  "field": "aLevel",
+  "value": true,
+  "src": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_12297203.html"
+ },
+ {
+  "name": "高级有为",
+  "field": "wash",
+  "value": true,
+  "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12099553.html"
+ },
+ {
+  "name": "二高宝安",
+  "field": "wash",
+  "value": true,
+  "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12729756.html"
+ },
+ {
+  "name": "三高",
+  "field": "smart",
+  "value": true,
+  "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726927.html"
+ },
+ {
+  "name": "深外弘知",
+  "field": "smart",
+  "value": true,
+  "src": "http://www.swgzy.com/xxzx/tzgg/content/post_1635636.html"
+ },
+ {
+  "name": "红岭大鹏",
+  "field": "elev",
+  "value": true,
+  "src": "https://mp.weixin.qq.com/s?__biz=MzkzOTYyMjI3OQ==&mid=2247564871&idx=1&sn=5c59f99c0b1d6fee6b86709d7754d04d"
+ },
+ {
+  "name": "燕川中学",
+  "field": "night",
+  "value": true,
+  "src": "https://mp.weixin.qq.com/s?__biz=Mzg5MjcwMTcyMQ==&mid=2247573804&idx=1&sn=3ec1c84e378a2d90573edbb7d19543b9"
+ },
+ {
+  "name": "西浦高中",
+  "field": "ac",
+  "value": true,
+  "src": "https://mp.weixin.qq.com/s?__biz=MzA4NTIyOTMwNw==&mid=2651092414&idx=1&sn=c1d2bdbcde59e6d59b1b0a9c5f1a49a5"
+ }
+]

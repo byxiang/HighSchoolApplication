@@ -1,0 +1,81 @@
+﻿        including_link_doc: 1,
+        sites: "755020", // 绔欑偣id锛屽绔欑偣鐢ㄩ€楀彿鍒嗛殧锛屽競鏀垮簻id锛?55001
+        category_id: "187066,187067,187068,187069,187070,187071,187072,187073,187065", // 鏍忕洰id锛屽鏍忕洰鐢ㄩ€楀彿鍒嗛殧
+        json_ext_in: {}
+    };
+     const urlParams = new URLSearchParams(window.location.search);
+     const key1 =  urlParams.get('keywords');
+    
+    $(document).ready(function(){
+        searchChapter();
+    });
+
+    function initSearchValue(){
+        $("#dataList").hide();
+        $(".page").hide();
+        $(".loading").show();
+    
+        var key2 = $("#key").val();
+        var keyWord = key2  ||  key1; // 鍏抽敭瀛楁煡璇?
+        var area = $("#area").find(".hover").text(); // 鍖?
+       // var sjzgbm = $("#sjzgbm").find(".hover").text(); // 涓婄骇涓荤閮ㄩ棬
+        var xxlb = $("#xxlb").find(".hover").text(); // 瀛︽牎绫诲埆
+        var xxxz = $("#xxxz").find(".hover").text(); // 瀛︽牎鎬ц川
+        var json_ext_in = {};
+
+        if(keyWord){
+            json_ext_in["name"] = [keyWord]; 
+             $('#key').val(keyWord)
+        }
+        // if(key2){
+        //     json_ext_in["name"] = [key2]; 
+        //      $('#key').val(key2)
+        // }else{
+
+        // }
+        if(area != "涓嶉檺"){ json_ext_in["szq"] = [area]; }
+       // if(sjzgbm != "涓嶉檺"){ json_ext_in["sjzgbm"] = [sjzgbm]; }
+        if(xxlb != "涓嶉檺"){ json_ext_in["xxlb"] = [xxlb]; }
+        if(xxxz != "涓嶉檺"){ json_ext_in["xxxz"] = [xxxz]; }
+
+        params.json_ext_in = JSON.stringify(json_ext_in);
+
+        $.ajax({
+            url: 'https://search.gd.gov.cn/jsonp/sites?calback=success',
+            dataType: 'jsonp',
+            type: 'post',
+            data: params,
+            success: function(res) {
+                var listHtml = "";
+                if(res.count == 0){
+                    listHtml += '<div class="noData" style="text-align: center;font-size: 18px;margin-top:20px; ">鏈煡璇㈠埌绗﹀悎鏉′欢瀛︽牎!</div>';
+                } else {
+                    $.each(res.results, function(index, content) {
+                        var jsonExt = $.parseJSON(content.json_ext);
+                        var yyImg = res.results[index].cover_url; // 缂虹渷鍥剧墖
+
+                        listHtml += '<div class="cont">';
+                        listHtml += '    <h1><a href="' + content.url + '" target="_blank"><img src="' + yyImg + '" /></a></h1>';
+                        listHtml += '    <div class="text">';
+                        listHtml += '        <h3><a href="' + content.url + '" target="_blank">' + jsonExt.name + '</a></h3>';
+                        listHtml += '        <p>' + jsonExt.xxdz + '</p>';
+                        listHtml += '        <div class="bottom">';
+                        listHtml += '            <ul>';
+                        listHtml += '                <li>鈻?鎵€鍦ㄥ尯锛?' + jsonExt.szq + '</li>';
+                        listHtml += '                <li>鈻?瀛︽牎鎬ц川锛?' + jsonExt.xxxz + '</li>';
+                        listHtml += '                <li class="w40">鈻?瀛︽牎绫诲埆锛?' + jsonExt.xxlb + '</li>';
+                       
+                        listHtml += '                <li class="w40">鈻?涓婄骇涓荤閮ㄩ棬锛?' + jsonExt.sjzgbm + '</li>';
+                        listHtml += '            </ul>';
+                        listHtml += '            <div class="right">';
+                        if(jsonExt.xxwz != undefined && jsonExt.xxwz != '' && jsonExt.xxwz != '鏃?){
+                            listHtml += '                <a href="' + jsonExt.xxwz + '" target="_blank">瀹樻柟缃戠珯</a>';
+                        }
+                        if(jsonExt.wxgzh != undefined && jsonExt.wxgzh != '[]'){
+                            var jsonExtWxgzh = $.parseJSON(jsonExt.wxgzh);
+                            if(jsonExtWxgzh.length > 0 && jsonExtWxgzh[0].type == "image"){
+                                var fileType = (jsonExtWxgzh[0].name).substring((jsonExtWxgzh[0].name).lastIndexOf("."), (jsonExtWxgzh[0].name).length);
+                                var wxImg = "/attachment/" + Math.floor(jsonExtWxgzh[0].id/1000000) + "/" + Math.floor(jsonExtWxgzh[0].id/1000) + "/" + jsonExtWxgzh[0].id + "/" + content.id + fileType;
+                                listHtml += '                <span class="ewmBtn">瀹樻柟寰俊</span> <div class="ewmCont" style="display: none;"><img src="' + wxImg + '" /></div>';
+                            }
+                        }
