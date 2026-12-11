@@ -536,7 +536,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <button class="wbtn" style="background:var(--safe);border-color:var(--safe);color:#fff" onclick="saveFinal()">保存定稿方案</button>
       <button class="wbtn ghost" onclick="restoreFinal()">恢复定稿方案</button>
       <span class="meta" id="finalTip">未保存定稿</span>
-      <button class="wbtn ghost" style="margin-left:auto" onclick="openPlanData()">已填报志愿数据</button>
+      <button class="wbtn" style="margin-left:auto;background:var(--rush);border-color:var(--rush);color:#fff;font-weight:600" onclick="openPlanData()">已填报志愿数据</button>
     </div>
     <div class="meta" style="margin-top:6px">改分数/校排会重排这 12 个志愿；调到满意后点保存，之后怎么试算都能一键恢复。</div>
     <div id="planWarn"></div>
