@@ -1410,7 +1410,11 @@ function openPlanData(){
     }).join('<span style="color:var(--ink3)">→</span>');
     const tk = p.tk == null ? '—' : p.tk.toFixed(1) + '%';
     const p6 = p.p600 == null ? '—' : p.p600.toFixed(1) + '%';
-    const n6 = p.n600 == null ? '' : `<div class="meta" style="font-size:10px">600+ ${p.n600} 人</div>`;
+    // 毕业人数 ≈ 600 分以上人数 ÷ 600 分率；再乘特控率得到特控上线人数
+    const gradN = (p.n600 && p.p600) ? Math.round(p.n600 / (p.p600 / 100)) : null;
+    const tkN = (gradN && p.tk != null) ? Math.round(p.tk / 100 * gradN) : null;
+    const tkCell = tk + (tkN ? `<div class="meta" style="font-size:10px">${tkN} 人</div>` : '');
+    const p6Cell = p6 + (p.n600 ? `<div class="meta" style="font-size:10px">${p.n600} 人</div>` : '');
     const plan = planN;
     const quota = quotaN ? quotaN + ' 个' : '—';
     const walk = walkScore ? `${walkScore} 分` : '无';
@@ -1424,14 +1428,14 @@ function openPlanData(){
       <td style="text-align:center;white-space:nowrap">${posn}</td>
       <td style="white-space:nowrap"><b>${nm}</b>${tag}</td>
       <td style="text-align:center;white-space:nowrap">${p.d || '—'}</td>
-      <td style="text-align:center;white-space:nowrap"><b>${lineScore}</b></td>
-      <td style="text-align:center;white-space:nowrap">${walk}</td>
+      <td style="text-align:center;white-space:nowrap"><b>${lineScore}</b><div class="meta" style="font-size:10px">${planN - walkN} 人</div></td>
+      <td style="text-align:center;white-space:nowrap">${walk}<div class="meta" style="font-size:10px">${walkN} 人</div></td>
       <td style="text-align:center;white-space:nowrap;font-size:11px">${rkStr}</td>
-      <td style="text-align:center;white-space:nowrap">${tk}</td>
-      <td style="text-align:center;white-space:nowrap">${p6}${n6}</td>
+      <td style="text-align:center;white-space:nowrap">${tkCell}</td>
+      <td style="text-align:center;white-space:nowrap">${p6Cell}</td>
       <td style="text-align:center;white-space:nowrap">${dormStars(nm)}<div class="meta" style="font-size:10px">${bedTxt(nm)}</div></td>
       <td style="text-align:center;white-space:nowrap">${ctStars(nm)}<div class="meta" style="font-size:10px">${ctLabel(p, nm).replace(/<[^>]+>/g,'')}</div></td>
-      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">住宿 ${plan - walkN} · 走读 ${walkN}</div><div class="meta" style="font-size:10px">${quotaLabel} ${quota}</div></td>
+      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">${quotaLabel} ${quota}</div></td>
     </tr>`;
   }).join('');
 
@@ -1454,7 +1458,7 @@ function openPlanData(){
     </div>
     <div class="note" style="margin-top:10px">
       排名为全市<b>AC 类住宿线</b>排名（2022–2026，分数已折算 630）；26 分为 2026 年 AC 类住宿线；走读线为空表示 2026 年无走读计划。<br>
-      <b>特控率、600 分率、招生计划均为 2026 年口径</b>：特控率与 600 分率取自 <b>2026 届高考</b>公开数据（特控线即原一本线；600 分率为 600 分以上人数 ÷ 该校毕业人数），部分学校只公布其一，缺失显示「—」；<b>600+ 人数</b>为 2026 届高考 600 分以上绝对人数；<b>招生计划</b>为 2026 年招生计划表合计（AC＋D）。住宿 / 食堂星级为本站内部多因子评分，仅用于横向比较。<br>
+      <b>特控率、600 分率、招生计划均为 2026 年口径</b>：特控率与 600 分率取自 <b>2026 届高考</b>公开数据（特控线即原一本线；600 分率为 600 分以上人数 ÷ 该校毕业人数）；<b>特控率下方的数字</b>为特控上线人数（由「600 分以上人数 ÷ 600 分率」推出毕业人数后乘以特控率估算，非校方公布），<b>600 分率下方</b>为 600 分以上人数；<b>招生计划</b>为 2026 年招生计划表合计（AC＋D）。住宿 / 食堂星级为本站内部多因子评分，仅用于横向比较。<br>
       指标生一行为<b>名额分配批次</b>志愿，与第一批 12 个平行志愿<b>互不影响</b>；标「指标」表示该校同时出现在两批里（双填）。
     </div>`;
 
