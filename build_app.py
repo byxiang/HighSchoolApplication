@@ -1435,8 +1435,8 @@ function openPlanData(){
           <th>学校</th><th style="width:52px">区</th>
           <th style="width:56px">26 分</th><th style="width:60px">26 走读</th>
           <th style="width:150px">近 5 年全市排名<br><span style="font-weight:400;font-size:9px">22→26</span></th>
-          <th style="width:74px">26 届特控率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
-          <th style="width:80px">26 届 600 分率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
+          <th style="width:74px">特控率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
+          <th style="width:80px">600 分率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
           <th style="width:66px">住宿</th><th style="width:76px">食堂</th>
           <th style="width:96px">26 年招生计划<br><span style="font-weight:400;font-size:9px">本校指标名额</span></th>
         </tr></thead>
