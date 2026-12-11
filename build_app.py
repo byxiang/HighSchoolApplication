@@ -1394,6 +1394,14 @@ function openPlanData(){
     const nm = r.name;
     const rr = byName.get(nm) || [];
     const p = PROF[nm] || {};
+    const isD = state.cat === 'D';
+    // 分数线 / 招生计划 / 走读人数：按当前类别取；排名与出口固定用 AC 口径
+    const lineScore = isD ? (rr[10] || '—') : (rr[2] || '—');
+    const walkScore = isD ? (rr[11] || 0) : (rr[3] || 0);
+    const planN = isD ? (rr[20] || 0) : (rr[19] || 0);
+    const walkN = isD ? (rr[22] || 0) : (rr[21] || 0);
+    const quotaN = isD ? (rr[7] || 0) : (rr[6] || 0);
+    const quotaLabel = isD ? '到区名额' : '本校指标名额';
     const rank = p.rank || {};
     const rk = yrs.map(y => rank[y] || '—');
     const rkStr = rk.map((x, i) => {
@@ -1403,9 +1411,9 @@ function openPlanData(){
     const tk = p.tk == null ? '—' : p.tk.toFixed(1) + '%';
     const p6 = p.p600 == null ? '—' : p.p600.toFixed(1) + '%';
     const n6 = p.n600 == null ? '' : `<div class="meta" style="font-size:10px">600+ ${p.n600} 人</div>`;
-    const plan = (rr[19] || 0) + (rr[20] || 0);
-    const quota = rr[6] == null ? '—' : rr[6] + ' 个';
-    const walk = rr[3] ? `${rr[3]} 分` : '无';
+    const plan = planN;
+    const quota = quotaN ? quotaN + ' 个' : '—';
+    const walk = walkScore ? `${walkScore} 分` : '无';
     const tag = r.ind
       ? '<span style="background:#FEF3C7;color:#92400E;border-radius:4px;padding:0 5px;font-size:10px;margin-left:4px">指标</span>'
       : '';
@@ -1416,14 +1424,14 @@ function openPlanData(){
       <td style="text-align:center;white-space:nowrap">${posn}</td>
       <td style="white-space:nowrap"><b>${nm}</b>${tag}</td>
       <td style="text-align:center;white-space:nowrap">${p.d || '—'}</td>
-      <td style="text-align:center;white-space:nowrap"><b>${rr[2] || '—'}</b></td>
+      <td style="text-align:center;white-space:nowrap"><b>${lineScore}</b></td>
       <td style="text-align:center;white-space:nowrap">${walk}</td>
       <td style="text-align:center;white-space:nowrap;font-size:11px">${rkStr}</td>
       <td style="text-align:center;white-space:nowrap">${tk}</td>
       <td style="text-align:center;white-space:nowrap">${p6}${n6}</td>
       <td style="text-align:center;white-space:nowrap">${dormStars(nm)}<div class="meta" style="font-size:10px">${bedTxt(nm)}</div></td>
       <td style="text-align:center;white-space:nowrap">${ctStars(nm)}<div class="meta" style="font-size:10px">${ctLabel(p, nm).replace(/<[^>]+>/g,'')}</div></td>
-      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">本校指标名额 ${quota}</div></td>
+      <td style="text-align:center;white-space:nowrap">${plan} 人<div class="meta" style="font-size:10px">住宿 ${plan - walkN} · 走读 ${walkN}</div><div class="meta" style="font-size:10px">${quotaLabel} ${quota}</div></td>
     </tr>`;
   }).join('');
 
@@ -1433,12 +1441,13 @@ function openPlanData(){
         <thead><tr>
           <th style="width:44px">#</th>
           <th>学校</th><th style="width:52px">区</th>
-          <th style="width:66px">26 住宿线</th><th style="width:66px">26 走读线</th>
+          <th style="width:70px">26 住宿线<br><span style="font-weight:400;font-size:9px" id="hdCat">AC 类</span></th>
+          <th style="width:70px">26 走读线<br><span style="font-weight:400;font-size:9px" id="hdCat2">AC 类</span></th>
           <th style="width:150px">近 5 年全市排名<br><span style="font-weight:400;font-size:9px">22→26</span></th>
           <th style="width:74px">特控率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
           <th style="width:80px">600 分率<br><span style="font-weight:400;font-size:9px">2026 高考</span></th>
           <th style="width:66px">住宿</th><th style="width:76px">食堂</th>
-          <th style="width:96px">26 年招生计划<br><span style="font-weight:400;font-size:9px">本校指标名额</span></th>
+          <th style="width:96px">26 年招生计划<br><span style="font-weight:400;font-size:9px" id="hdQuota">本校指标名额</span></th>
         </tr></thead>
         <tbody>${body}</tbody>
       </table>
@@ -1450,7 +1459,12 @@ function openPlanData(){
     </div>`;
 
   const nInd = rows.filter(r => r.no === '指标').length;
-  sub.textContent = `${vols.length} 个平行志愿` + (nInd ? ' ＋ 1 个指标生' : (indName ? '（指标生已双填）' : ''));
+  const catTxt = state.cat === 'D' ? 'D 类' : 'AC 类';
+  sub.textContent = catTxt + ' ｜ ' + `${vols.length} 个平行志愿` + (nInd ? ' ＋ 1 个指标生' : (indName ? '（指标生已双填）' : ''));
+  const e1 = document.getElementById('hdCat'), e2 = document.getElementById('hdCat2'), e3 = document.getElementById('hdQuota');
+  if (e1) e1.textContent = catTxt;
+  if (e2) e2.textContent = catTxt;
+  if (e3) e3.textContent = state.cat === 'D' ? '到区名额' : '本校指标名额';
   document.getElementById('planModal').classList.add('on');
 }
 function closePlanData(){
