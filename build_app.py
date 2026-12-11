@@ -601,6 +601,9 @@ const PROF = __PROF__;
 const BUILD = "__BUILD__";
 
 const FACTS = __FACTS__;
+// 推算值：非校方公布，由分科数据或第三方推算，展示时加 * 号
+const DERIVED_TK = { '北大附深': '特控率由第三方推算', '省实深圳': '特控率由物理/历史分科数据推算' };
+
 window.__APP_BUILD__ = "__BUILD_ID__";
 // 用户定稿方案（600 分口径）
 const DEFAULT_PLAN = ["深中","深实验","深外","红岭中学","育才中学","南外",
@@ -1608,7 +1611,8 @@ function showProfile(name){
   box.style.display = 'block';
   box.innerHTML = `
     <h3>${name}</h3>
-    <div class="sub2">${p.d ? dName(p) + ' · ' : ''}公办${p.y ? ' · ' + p.y + ' 年建校' : ''}${p.scale ? ' · ' + p.scale : ''}</div>
+    <div class="sub2">${p.d ? dName(p) + (p.perm ? '<b style="color:#B45309">（借址）*</b>' : '') + ' · ' : ''}公办${p.y ? ' · ' + p.y + ' 年建校' : ''}${p.scale ? ' · ' + p.scale : ''}</div>
+    ${p.perm ? '<div class="meta" style="margin-top:4px;color:#B45309">* 现借址办学，永久校区：' + p.perm + '</div>' : ''}
     <div class="pgrid">
       ${cell('2026 AC 住宿线', r[2] + ' 分')}
       ${cell('2026 AC 走读线', r[3] || '无走读')}
@@ -1636,7 +1640,7 @@ function showProfile(name){
     <div class="meta" style="margin-top:6px;line-height:1.6">
       口径：<b>600 分率 = 600 分以上普通类人数 ÷ 普通类应届毕业人数</b>（纯文化，不含艺体、国际课程）。
       深圳公办高中不统一发布高考喜报，以上均为学校喜报 / 家委会统计的网传口径，各校之间可能存在统计范围差异。
-      标注「纯文化」的学校只统计文化类考生。
+      标注「纯文化」的学校只统计文化类考生。带 <b>*</b> 的数值为推算值，非校方公布。
     </div>
     <div class="prow2"><span style="line-height:1.6;color:var(--ink2)">${p.gk || p.mnote || '待补'}</span></div>
     <div class="psec">同类对比 · 同一分数段</div>

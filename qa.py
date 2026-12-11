@@ -1,0 +1,279 @@
+# -*- coding: utf-8 -*-
+"""志愿参谋 · 发布前回归脚本
+
+用法：
+    python qa.py            # 构建 + 全量回归
+    python qa.py --no-build # 不重新构建，直接测当前 app.html
+    python qa.py --quick    # 只跑结构扫描（跳过 100 所详情页）
+
+覆盖：
+  1. 构建与语法（build_app.py / node --check）
+  2. 版本号一致（app.html 的 BUILD 与 index.html 的 EXPECTED）
+  3. 志愿结构（6 校 × 2 类 × 逐分）：12 志愿、无倒挂、无重复、指标双填、配比同源、⑤⑧ 行数
+  4. 上修方向（各校 3 档位次，不允许出现「下修」）
+  5. 学校详情页（100 所逐个 showProfile，捕获 window.onerror）
+  6. 食宿事实表完整性（100 所、取值合法性、评分有值）
+  7. 存档往返（学校/校排/分数/志愿/走读）
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+
+PROBE = r"""
+<script>
+(function(){
+  window.__err = null;
+  window.onerror = function(m, s, l, c){ window.__err = (m + ' @' + l + ':' + c); };
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  window.addEventListener('load', function(){ setTimeout(async function(){
+    const out = { sweep: { n: 0, bad: [] }, uptune: { n: 0, bad: [] },
+                  prof: { n: 0, bad: [] }, facts: {}, boot: null, err: undefined };
+    const SCH = ['海湾中学','宝安中学','宝一外','宝中外','南外文华','南实南海'];
+    const ALL = DATA.map(function(r){ return r[0]; });
+
+    // ---- 1. 志愿结构扫描 ----
+    for (const cat of ['AC','D']){
+      document.querySelector('[data-cat="'+cat+'"]').click();
+      await wait(320);
+      for (const v of SCH){
+        document.getElementById('school').value = v;
+        setSchool(v);
+        await wait(260);
+        const size = +document.getElementById('size').value;
+        for (let sc = 630; sc >= 448; sc -= 10){
+          setEst(String(sc)); recommendAll(); out.sweep.n++;
+          const k = v + '/' + cat + '/' + sc;
+          if (state.vols.length !== 12) out.sweep.bad.push(k + ':志愿数=' + state.vols.length);
+          for (let i = 1; i < state.vols.length; i++)
+            if (state.vols[i-1][2] < state.vols[i][2]) { out.sweep.bad.push(k + ':倒挂'); break; }
+          if (new Set(state.vols.map(function(x){return x[0];})).size !== 12) out.sweep.bad.push(k + ':重复');
+          if (state.ind && !state.vols.some(function(x){ return x[0] === state.ind[0]; })) out.sweep.bad.push(k + ':未双填');
+          if (state.rank > size) out.sweep.bad.push(k + ':校排超人数');
+          if (/undefined|NaN/.test(document.body.innerText)) out.sweep.bad.push(k + ':文本含undefined/NaN');
+          const m4 = document.getElementById('cnt').innerText.match(/冲 (\d+) 稳 (\d+) 保 (\d+) 兜 (\d+)/);
+          const m6 = document.getElementById('checks').innerText.replace(/\s+/g,' ')
+                       .match(/冲 (\d+)\/\d+ · 稳 (\d+)\/\d+ · 保 (\d+)\/\d+ · 兜 (\d+)\/\d+/);
+          if (m4 && m6 && m4.slice(1).join() !== m6.slice(1).join()) out.sweep.bad.push(k + ':配比不同源');
+          const gainRows = document.querySelectorAll('#gain tr').length;
+          if (gainRows !== 12) out.sweep.bad.push(k + ':⑤行数=' + gainRows);
+          const simRows = document.querySelectorAll('#simTb tr').length;
+          if (simRows !== 12) out.sweep.bad.push(k + ':⑧行数=' + simRows);
+        }
+      }
+    }
+
+    // ---- 2. 上修方向 ----
+    for (const v of SCH){
+      document.getElementById('school').value = v; setSchool(v);
+      await wait(240);
+      const size = +document.getElementById('size').value;
+      for (const pct of [0.05, 0.2, 0.5]){
+        const rk = Math.max(1, Math.round(size * pct));
+        document.getElementById('rank').value = rk; setRank(rk);
+        await wait(280); out.uptune.n++;
+        const tip = (document.getElementById('kAdjTip') || {}).innerText || '';
+        if (tip.indexOf('下修') >= 0) out.uptune.bad.push(v + '@' + pct + ':出现下修');
+      }
+    }
+
+    // ---- 3. 详情页（100 所）----
+    if (!window.__QUICK__) {
+      for (const n of ALL){
+        try {
+          showProfile(n); out.prof.n++;
+          if (/undefined|NaN/.test(document.body.innerText)) out.prof.bad.push(n + ':文本');
+        } catch(e) { out.prof.bad.push(n + ': ' + e.message); }
+      }
+    }
+
+    // ---- 4. 事实表 ----
+    let noFacts = 0; const badVal = [];
+    for (const r of DATA){
+      const f = FACTS[r[0]];
+      if (!f){ noFacts++; continue; }
+      if (f.bath != null && [1,2,3].indexOf(f.bath) < 0) badVal.push(r[0] + '.bath');
+      if (f.variety != null && [1,2,3].indexOf(f.variety) < 0) badVal.push(r[0] + '.variety');
+      if (f.new != null && [0,1,2].indexOf(f.new) < 0) badVal.push(r[0] + '.new');
+      if (f.ctN != null && (f.ctN < 1 || f.ctN > 12)) badVal.push(r[0] + '.ctN');
+      if (f.beds != null && (f.beds < 2 || f.beds > 16)) badVal.push(r[0] + '.beds');
+    }
+    const ds = DATA.map(function(r){ return dormScore(r[0]); }).filter(Boolean).map(function(x){ return x.score; });
+    const cs = DATA.map(function(r){ return ctScore(r[0]); }).filter(Boolean).map(function(x){ return x.score; });
+    out.facts = { total: Object.keys(FACTS).length, noFacts: noFacts, badVal: badVal.slice(0, 8),
+                  dormN: ds.length, dormMin: ds.length ? Math.min.apply(null, ds) : null,
+                  dormMax: ds.length ? Math.max.apply(null, ds) : null,
+                  ctN2: cs.length, ctMin: cs.length ? Math.min.apply(null, cs) : null,
+                  ctMax: cs.length ? Math.max.apply(null, cs) : null };
+
+    // ---- 5. 存档往返 ----
+    try {
+      document.getElementById('school').value = '南外文华'; setSchool('南外文华');
+      await wait(300);
+      document.getElementById('rank').value = 66; setRank(66);
+      await wait(300);
+      state.walk = new Set([2, 5]);
+      saveFinal();
+      const before = { s: state.school, r: state.rank, e: state.estRaw,
+                       v: state.vols.map(function(x){return x[0];}).join(),
+                       w: Array.from(state.walk).sort().join() };
+      state.vols = []; state.walk = new Set(); state.estRaw = 0; state.school = '海湾中学';
+      const ok = load();
+      const after = { s: state.school, r: state.rank, e: state.estRaw,
+                      v: state.vols.map(function(x){return x[0];}).join(),
+                      w: Array.from(state.walk).sort().join() };
+      out.boot = { ok: !!ok, same: JSON.stringify(before) === JSON.stringify(after) };
+    } catch(e) { out.boot = { ok: false, same: false, error: e.message }; }
+
+    out.err = window.__err;
+    const pre = document.createElement('pre');
+    pre.textContent = '@@' + JSON.stringify(out) + '@@';
+    document.body.appendChild(pre);
+  }, 1200); });
+})();
+</script>
+"""
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", **kw)
+
+
+def main():
+    args = sys.argv[1:]
+    quick = "--quick" in args
+    do_build = "--no-build" not in args
+    fails = []
+    notes = []
+
+    print("=" * 60)
+    print("志愿参谋 · 发布前回归" + ("（quick）" if quick else ""))
+    print("=" * 60)
+
+    # 1. 构建
+    if do_build:
+        r = run([PY, "build_app.py"])
+        if r.returncode != 0:
+            print("[FAIL] 构建失败")
+            print(r.stdout[-2000:]); print(r.stderr[-2000:])
+            return 1
+        print("[OK]   构建完成：" + (r.stdout.strip().splitlines() or [""])[-1][:90])
+    else:
+        print("[--]   跳过构建")
+
+    # 2. 语法
+    if os.path.exists(os.path.join(ROOT, "_check_js.py")):
+        r = run([PY, "_check_js.py"])
+        if r.returncode != 0:
+            fails.append("JS 语法检查失败")
+            print("[FAIL] JS 语法\n" + (r.stdout + r.stderr)[-1500:])
+        else:
+            print("[OK]   JS 语法")
+    else:
+        notes.append("未找到 _check_js.py，跳过语法检查")
+
+    # 3. 版本一致
+    app = io.open(os.path.join(ROOT, "app.html"), encoding="utf-8").read()
+    idx = io.open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    mb = re.search(r'const BUILD = "([^"]+)"', app)
+    me = re.search(r'EXPECTED = "([^"]+)"', idx)
+    if not mb or not me:
+        fails.append("读不到版本号")
+        print("[FAIL] 版本号读取失败")
+    elif mb.group(1) != me.group(1):
+        fails.append("版本号不一致 app=%s index=%s" % (mb.group(1), me.group(1)))
+        print("[FAIL] 版本号不一致：%s vs %s" % (mb.group(1), me.group(1)))
+    else:
+        print("[OK]   版本号一致 v" + mb.group(1))
+
+    # 4. 浏览器回归
+    flag = "<script>window.__QUICK__=%s;</script>" % ("true" if quick else "false")
+    probe = app.replace("</body>", flag + PROBE + "</body>")
+    tmp = os.path.join(ROOT, "_qa_probe.html")
+    io.open(tmp, "w", encoding="utf-8").write(probe)
+    try:
+        r = subprocess.run([EDGE, "--headless=new", "--disable-gpu",
+                            "--virtual-time-budget=300000", "--dump-dom",
+                            "file:///" + tmp.replace("\\", "/")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        dom = r.stdout or ""
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+
+    m = re.search(r"@@(\{.*?\})@@", dom, re.S)
+    if not m:
+        fails.append("回归探针没有返回结果（页面可能崩溃）")
+        print("[FAIL] 探针无返回；DOM 尾部：")
+        print(dom[-800:])
+        return report(fails, notes)
+
+    d = json.loads(m.group(1))
+
+    def line(tag, bad, total, label):
+        if bad:
+            fails.append("%s：%d 个问题" % (label, len(bad)))
+            print("[FAIL] %s %d/%d 有问题" % (label, len(bad), total))
+            for x in bad[:6]:
+                print("        · " + str(x))
+        else:
+            print("[OK]   %s %d 项" % (label, total))
+
+    line("", d["sweep"]["bad"], d["sweep"]["n"], "志愿结构扫描")
+    line("", d["uptune"]["bad"], d["uptune"]["n"], "上修方向")
+    if not quick:
+        line("", d["prof"]["bad"], d["prof"]["n"], "学校详情页")
+
+    f = d["facts"]
+    fb = []
+    if f["noFacts"]: fb.append("无事实记录 %d 所" % f["noFacts"])
+    if f["badVal"]: fb.append("非法取值 %s" % f["badVal"])
+    if f["dormN"] != f["total"]: fb.append("宿舍评分覆盖 %d/%d" % (f["dormN"], f["total"]))
+    if f["ctN2"] != f["total"]: fb.append("食堂评分覆盖 %d/%d" % (f["ctN2"], f["total"]))
+    line("", fb, f["total"], "食宿事实表")
+
+    b = d.get("boot") or {}
+    if not b.get("ok") or not b.get("same"):
+        fails.append("存档往返不一致")
+        print("[FAIL] 存档往返：%s" % json.dumps(b, ensure_ascii=False))
+    else:
+        print("[OK]   存档往返（学校/校排/分数/志愿/走读）")
+
+    if d.get("err"):
+        fails.append("运行时错误：" + str(d["err"]))
+        print("[FAIL] window.onerror：" + str(d["err"]))
+
+    return report(fails, notes, d)
+
+
+def report(fails, notes, d=None):
+    print("-" * 60)
+    if d:
+        print("小结：结构 %d 项 / 上修 %d 项 / 详情 %d 所 / 事实 %d 所"
+              % (d["sweep"]["n"], d["uptune"]["n"], d["prof"]["n"], d["facts"]["total"]))
+        fa = d["facts"]
+        if fa.get("dormMin") is not None:
+            print("      宿舍分 %s–%s ｜ 食堂分 %s–%s"
+                  % (fa["dormMin"], fa["dormMax"], fa["ctMin"], fa["ctMax"]))
+    for n in notes:
+        print("[NOTE] " + n)
+    if fails:
+        print("结论：FAIL（%d 项）" % len(fails))
+        for x in fails:
+            print("   - " + x)
+        return 1
+    print("结论：PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
