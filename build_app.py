@@ -764,10 +764,17 @@ function recommendAll(){
       const isTop10 = r[2] >= city10;
       if (isTop10 && top10 >= rule.top10) continue;     // 前 10 名限量
       let dist = Math.abs(r[2]-target);
-      if (BA_RE.test(r[0])) dist -= 1.5;                // 本区偏好
-      // 出口加权：同分数线时优先出口强的学校；出口差很多时允许跨 1 分取舍（最多 1.2 分等效）
+      // 通勤偏好：同区 > 相邻区 > 远（相邻区按 DIST_ADJ 判定，如宝安↔南山/光明/龙华/福田）
+      const _cm = commuteOf(r[0]);
+      if (_cm === 'same') dist -= 1.8;
+      else if (_cm === 'adj') dist -= 0.8;
+      // 出口加权：同档次（与目标线相差 ≤3 分）时大幅倾斜到出口强的学校；
+      // 跨档次只保留很小的权重，避免用出口把分数线排序搅乱
       const _gk = gkScoreOf(r[0]);
-      if (_gk != null) dist -= (_gk / 100) * 1.2;
+      if (_gk != null){
+        const sameTier = Math.abs(r[2] - target) <= 3;
+        dist -= (_gk / 100) * (sameTier ? 4.5 : 1.2);
+      }
       // 梯队聚集：优先本档对应区段，明显偏离则加罚（末两格放开，保证兜底深度）
       if (!noBand){
         if (r[1] >= band[0] && r[1] <= band[1]) dist -= 2.2;
