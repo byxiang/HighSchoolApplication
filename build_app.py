@@ -747,23 +747,32 @@ function recommendAll(){
   const city10 = CUR[Math.min(9, CUR.length-1)][2];
 
   const used = new Set(); const out = [];
-  let lastLine = Infinity, top10 = 0;
+  let lastLine = Infinity, lastRaw = Infinity, top10 = 0;
+  // 走读：住宿线够不着、但走读线够得着时，按走读线参与比较（官方最多 4 个）
+  const walkPick = new Set();
+  const effMap = new Map();
+  const WALK_MAX = 4;
   const BAD = /留学|出国班|国际课程/;
   // 按配比生成 12 个位置的“目标档位”序列
   const seq = [];
   (MIX[tier] || MIX['A']).forEach((c,b)=>{ for (let j=0;j<c;j++) seq.push(b); });
   while (seq.length < 12) seq.push(3);
   function pick(gapMin, target, want, noBand){
-    let best=null, bd=1e9;
+    let best=null, bd=1e9, bestEff=null, bestWalk=false;
     for (const r of CUR){
       if (used.has(r[0]) || BAD.test(r[0])) continue;
       if (state.noVoc && isVoc(r[0])) continue;          // 排除中职/艺体
-      if (r[2] >= lastLine) continue;                   // 严格递减
-      if (lastLine !== Infinity && lastLine - r[2] < gapMin) continue;
+      // 有效线：住宿线够不着（>S）但走读线够得着时，按走读线比较，并占用一个走读名额
+      let eff = r[2];
+      const walkable = r[3] && r[3] < r[2] && walkReach(r[0]);
+      if (walkable && r[2] > S && r[3] <= S && walkPick.size < WALK_MAX) eff = r[3];
+      if (eff >= lastLine) continue;                    // 有效线严格递减
+      if (r[2] >= lastRaw) continue;                    // 住宿线也必须递减，避免倒挂
+      if (lastLine !== Infinity && lastLine - eff < gapMin) continue;
       if (want != null && bucketOf(S - r[2]) !== want) continue;   // 配比约束
       const isTop10 = r[2] >= city10;
       if (isTop10 && top10 >= rule.top10) continue;     // 前 10 名限量
-      let dist = Math.abs(r[2]-target);
+      let dist = Math.abs(eff-target);
       // 通勤偏好：同区 > 相邻区 > 远（相邻区按 DIST_ADJ 判定，如宝安↔南山/光明/龙华/福田）
       const _cm = commuteOf(r[0]);
       if (_cm === 'same') dist -= 1.8;
@@ -781,8 +790,9 @@ function recommendAll(){
         else if (r[1] > band[1]) dist += Math.min(6, (r[1]-band[1]) * 0.18);
         else dist += Math.min(6, (band[0]-r[1]) * 0.12);
       }
-      if (dist < bd){ bd=dist; best=r; }
+      if (dist < bd){ bd=dist; best=r; bestEff=eff; bestWalk=(eff !== r[2]); }
     }
+    if (best){ effMap.set(best[0], bestEff); if (bestWalk) walkPick.add(best[0]); }
     return best;
   }
   // 目标线：把 z 序列线性映射到「S+4 ~ 可用最低线（且不深于 S−42）」这段可用区间。
@@ -815,7 +825,8 @@ function recommendAll(){
     if (!best) break;
     used.add(best[0]); out.push(best);
     if (best[2] >= city10) top10++;
-    lastLine = best[2];
+    lastLine = (effMap.get(best[0]) != null) ? effMap.get(best[0]) : best[2];
+    lastRaw = best[2];
   }
   state.vols = out;
   state.mix = seq.slice(0, out.length);
@@ -834,7 +845,7 @@ function recommendAll(){
       used.add(pick1[0]); out.push(pick1);
       last = Math.min(last, pick1[2]);
     }
-    out.sort((a,b)=> b[2]-a[2]);
+    out.sort((a,b)=> b[2] - a[2]);
     state.vols = out;
   }
 
@@ -882,7 +893,13 @@ function recommendAll(){
   }).filter(Boolean).sort((x,y)=> y.g - x.g);
   // 刚从存档恢复时不要覆盖用户上次的勾选（只有一次机会）
   if (state.keepWalk) { state.keepWalk = false; }
-  else { state.walk = new Set(gains.slice(0,4).map(x=>x.i)); }
+  else {
+    const gs = gains.slice(0, 4).map(x => x.i);
+    const must = out.map((v, i) => walkPick.has(v[0]) ? i : -1).filter(i => i >= 0);
+    const set = new Set(must);
+    for (const i of gs){ if (set.size >= 4) break; set.add(i); }
+    state.walk = set;
+  }
 
   state.tier = tier;
   render();
