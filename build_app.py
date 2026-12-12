@@ -551,7 +551,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <span class="meta" id="finalTip">未保存定稿</span>
       <button class="wbtn" style="margin-left:auto;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600" onclick="openPlanData()">已填报学校对比</button>
     </div>
-    <div class="meta" style="margin-top:6px">改分数/校排会重排这 12 个志愿；调到满意后点保存，之后怎么试算都能一键恢复。</div>
+    <div class="meta" style="margin-top:6px">只有改<b>预估分</b>或<b>校排名</b>才会重排这 12 个志愿；改学校、类别、年级人数只刷新数据，不会动你已经选好的志愿。调到满意后点保存，之后怎么试算都能一键恢复。</div>
     <div id="planWarn"></div>
   </div>
 
@@ -984,7 +984,7 @@ function onSizeChange(v){
   if (r > size){
     setRank(size);
     showErr('rankErr', `原校排名 ${r} 已超出新的年级人数（${size} 人），已按第 ${size} 名计算`);
-  } else { showErr('rankErr', ''); autoRecommend(); }
+  } else { showErr('rankErr', ''); render(); }   // 年级人数不触发重排
 }
 // 输入变化后自动重排（防抖 240ms，避免连续输入时闪烁）
 let _autoT = null;
@@ -1309,7 +1309,7 @@ function setSchool(v){
   document.getElementById('est').value = sc;
 
   render();
-  autoRecommend();
+  render();
 }
 
 // 让竞争力下拉始终能显示当前值（各校 k 值不在固定选项里时动态补一个）
@@ -1415,7 +1415,7 @@ function setCat(c){
   document.getElementById('walkNote').innerHTML = (c === 'D')
     ? '走读占比使用 <b>D 类口径</b>（2025 计划表备注中的 D 类住宿 / 走读拆分）。<b>D 类走读比例普遍略高于 AC 类</b>：深实验 AC 4.6% / D 5.6%，深外 AC 5.9% / D 6.3%，红岭 AC 4.6% / D 5.0%。原因是 D 类总盘子小，走读配额摊下去反而占比更高。'
     : '走读占比使用 <b>AC 类口径</b>，<b>逐校实测</b>：取自 <b>2026 年招生计划表</b>的「总人数 / 住宿生 / 走读生」，并扣掉备注中 D 类那部分（AC 走读 = 总走读 − D 走读）。<br>多数学校在 6.4–6.6%（深实验 6.47%、宝安中学 6.54%、红岭 6.53%），但差异极大：<b>深中 15.1%、南头中学 36.3%、龙华中学 28.5%、燕川 13.4%</b>。<b>计划表未覆盖的学校退回 2025 口径，标 *</b>。占比越高，走读名额越多，走读的价值越大，因此 κ = 0.6 × min(1, 占比 ÷ 6.25%)。<br>走读的价值集中在你“卡线”的志愿上；末位兜底本来就是 100%，勾了也没有增量。通勤距离是硬约束。';
-  autoRecommend();
+  render();
 }
 
 function clearWalk(){ state.walk.clear(); render(); }
