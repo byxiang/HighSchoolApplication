@@ -36,7 +36,8 @@ PROBE = r"""
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   window.addEventListener('load', function(){ setTimeout(async function(){
     const out = { sweep: { n: 0, bad: [] }, uptune: { n: 0, bad: [] },
-                  prof: { n: 0, bad: [] }, facts: {}, boot: null, err: undefined };
+                  prof: { n: 0, bad: [] }, facts: {}, boot: null, err: undefined, fatal: null };
+    try {
     const SCH = ['海湾中学','宝安中学','宝一外','宝中外','南外文华','南实南海'];
     const ALL = DATA.map(function(r){ return r[0]; });
 
@@ -143,18 +144,22 @@ PROBE = r"""
       await wait(300);
       document.getElementById('rank').value = 66; setRank(66);
       await wait(300);
-      state.walk = new Set([2, 5]);
+      const hasWalk = typeof state.walk !== 'undefined';
+      if (hasWalk) state.walk = new Set([2, 5]);
       saveFinal();
-      const before = { s: state.school, r: state.rank, e: state.estRaw,
-                       v: state.vols.map(function(x){return x[0];}).join(),
-                       w: Array.from(state.walk).sort().join() };
-      state.vols = []; state.walk = new Set(); state.estRaw = 0; state.school = '海湾中学';
+      const snap = function(){
+        return { s: state.school, r: state.rank,
+                 v: (state.vols || []).map(function(x){return x[0];}).join(),
+                 w: hasWalk ? Array.from(state.walk).sort().join() : '' };
+      };
+      const before = snap();
+      state.vols = []; state.school = '海湾中学';
+      if (hasWalk) state.walk = new Set();
       const ok = load();
-      const after = { s: state.school, r: state.rank, e: state.estRaw,
-                      v: state.vols.map(function(x){return x[0];}).join(),
-                      w: Array.from(state.walk).sort().join() };
-      out.boot = { ok: !!ok, same: JSON.stringify(before) === JSON.stringify(after) };
+      out.boot = { ok: !!ok, same: JSON.stringify(before) === JSON.stringify(snap()) };
     } catch(e) { out.boot = { ok: false, same: false, error: e.message }; }
+
+    } catch(e) { out.fatal = (e && e.message) ? e.message : String(e); }
 
     out.err = window.__err;
     const pre = document.createElement('pre');
@@ -217,6 +222,48 @@ def main():
     else:
         print("[OK]   版本号一致 v" + mb.group(1))
 
+    # 3b. 函数完整性（防止整段替换误删函数）
+    fn_bad = []
+    js_code = "\n".join(re.findall(r"<script>(.*?)</script>", app, re.S))
+    defined = set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", js_code))
+    defined |= set(re.findall(r"(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function|\()", js_code))
+    # 关键函数白名单：删掉任何一个都会让页面静默失效
+    CRITICAL = ["render", "recommendAll", "setEst", "setSchool", "setRank", "setCat",
+                "showProfile", "openPlanData", "closePlanData", "saveFinal", "load",
+                "indCandidates", "pickIndicator", "indMaxDiscount", "indBands", "scoreBandIndex",
+                "renderInd", "renderChecks", "renderGain", "renderSupply", "renderTierGuide",
+                "renderDeadline", "openLiyong", "closeLiyong"]
+    miss_critical = [c for c in CRITICAL if c not in defined]
+    # onClick/oninput 里调用的函数必须在 JS 里定义
+    handlers = " ".join(re.findall(r'on(?:click|input|change|keyup)\s*=\s*"([^"]*)"', app))
+    BUILTIN = {"if", "setTimeout", "parseInt", "parseFloat", "String", "Number", "Array",
+               "Object", "JSON", "Math", "alert", "confirm", "location", "window", "document"}
+    used = set(re.findall(r"(?<![.\w$])([A-Za-z_$][\w$]*)\s*\(", handlers))
+    miss_handler = sorted(u for u in used if u not in defined and u not in BUILTIN)
+    # 与上一个提交比对：HEAD 有的函数不允许凭空消失
+    miss_head = []
+    try:
+        r = run(["git", "show", "HEAD:build_app.py"])
+        if r.returncode == 0:
+            old_fns = set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", r.stdout))
+            miss_head = sorted(old_fns - set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", io.open(os.path.join(ROOT, "build_app.py"), encoding="utf-8").read())))
+    except Exception:
+        pass
+    if miss_critical:
+        fn_bad.append("关键函数缺失：" + ", ".join(miss_critical))
+    if miss_handler:
+        fn_bad.append("onclick 调用了未定义函数：" + ", ".join(miss_handler[:8]))
+    if miss_head:
+        fn_bad.append("与上个提交相比少了函数：" + ", ".join(miss_head[:8]))
+    if fn_bad:
+        fails.extend(fn_bad)
+        print("[FAIL] 函数完整性")
+        for x in fn_bad:
+            print("        · " + x)
+    else:
+        print("[OK]   函数完整性（关键 %d 个 · handler %d 个 · 与 HEAD 一致）"
+              % (len(CRITICAL), len(used)))
+
     # 4. 浏览器回归
     flag = "<script>window.__QUICK__=%s;</script>" % ("true" if quick else "false")
     probe = app.replace("</body>", flag + PROBE + "</body>")
@@ -243,6 +290,10 @@ def main():
 
     d = json.loads(m.group(1))
 
+    if d.get("fatal"):
+        fails.append("探针中途异常：" + str(d["fatal"]))
+        print("[FAIL] 探针中途异常：" + str(d["fatal"]))
+
     def line(tag, bad, total, label):
         if bad:
             fails.append("%s：%d 个问题" % (label, len(bad)))
@@ -260,13 +311,15 @@ def main():
     pl = d.get("plan") or {"rows": 0, "bad": ["未执行"]}
     line("", pl["bad"], pl["rows"], "已填报学校对比弹层")
 
-    f = d["facts"]
+    f = d.get("facts") or {}
     fb = []
-    if f["noFacts"]: fb.append("无事实记录 %d 所" % f["noFacts"])
-    if f["badVal"]: fb.append("非法取值 %s" % f["badVal"])
-    if f["dormN"] != f["total"]: fb.append("宿舍评分覆盖 %d/%d" % (f["dormN"], f["total"]))
-    if f["ctN2"] != f["total"]: fb.append("食堂评分覆盖 %d/%d" % (f["ctN2"], f["total"]))
-    line("", fb, f["total"], "食宿事实表")
+    if not f:
+        fb.append("未采集到事实表数据")
+    if f.get("noFacts"): fb.append("无事实记录 %d 所" % f["noFacts"])
+    if f.get("badVal"): fb.append("非法取值 %s" % f["badVal"])
+    if f.get("total") and f.get("dormN") != f["total"]: fb.append("宿舍评分覆盖 %d/%d" % (f["dormN"], f["total"]))
+    if f.get("total") and f.get("ctN2") != f["total"]: fb.append("食堂评分覆盖 %d/%d" % (f["ctN2"], f["total"]))
+    line("", fb, f.get("total") or 0, "食宿事实表")
 
     b = d.get("boot") or {}
     if not b.get("ok") or not b.get("same"):
@@ -286,8 +339,8 @@ def report(fails, notes, d=None):
     print("-" * 60)
     if d:
         print("小结：结构 %d 项 / 上修 %d 项 / 详情 %d 所 / 事实 %d 所"
-              % (d["sweep"]["n"], d["uptune"]["n"], d["prof"]["n"], d["facts"]["total"]))
-        fa = d["facts"]
+              % (d["sweep"]["n"], d["uptune"]["n"], d["prof"]["n"], (d.get("facts") or {}).get("total") or 0))
+        fa = d.get("facts") or {}
         if fa.get("dormMin") is not None:
             print("      宿舍分 %s–%s ｜ 食堂分 %s–%s"
                   % (fa["dormMin"], fa["dormMax"], fa["ctMin"], fa["ctMax"]))

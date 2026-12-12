@@ -4,9 +4,14 @@
 import json as _json
 _FACTS = _json.load(open("data/facts.json", encoding="utf-8"))
 _FACTS_JS = _json.dumps(_FACTS, ensure_ascii=False)
+_LIYONG_JS = _json.dumps(_json.load(open("data/liyong_2026.json", encoding="utf-8")), ensure_ascii=False)
+_IND26_JS = _json.dumps(_json.load(open("data/indicator_2026.json", encoding="utf-8")), ensure_ascii=False)
+_IND25_JS = _json.dumps(_json.load(open("data/indicator_2025.json", encoding="utf-8")), ensure_ascii=False)
+_IND25T_JS = _json.dumps(_json.load(open("data/indicator_2025_total.json", encoding="utf-8")), ensure_ascii=False)
 
 import json, io
 from school_profiles import PROFILES
+from school_extras import EXTRAS
 from school_metrics import METRICS
 
 R = json.load(open("lines_2022_2026.json", encoding="utf-8"))
@@ -211,7 +216,7 @@ def _metric(name):
 # 否则新校只有 METRICS 没有 PROFILES，页面显示不出来
 PROF_NAMES = list(dict.fromkeys(list(PROFILES.keys()) + list(METRICS.keys())))
 PROF = json.dumps(
-    {name: dict(EXTRA_INFO.get(name, {}), **PROFILES.get(name, {}), **_metric(name),
+    {name: dict(EXTRA_INFO.get(name, {}), **PROFILES.get(name, {}), **EXTRAS.get(name, {}), **_metric(name),
                 hist={str(y): (round((x.get(k) or 0) * (630/610 if y < 2026 else 1)) or 0)
                       for y, k in [(2022,"l22"),(2023,"l23"),(2024,"l24"),(2025,"l25"),(2026,"l26")]},
                 rank={str(y): r for y, r in rank_of.get(name, {}).items()})
@@ -379,6 +384,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
 
   <div class="card">
     <h2>① 输入 <span class="tag">改数字即时重算</span></h2>
+    <div id="deadlineBar" style="margin-bottom:10px"></div>
     <div class="ctrl" style="margin-bottom:10px">
       <div style="grid-column:span 2">
         <label>考生类别</label>
@@ -504,6 +510,13 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     <div id="indWhy" class="note" style="background:#F8FAFD;margin-top:10px;line-height:1.8"></div>
     <div id="indSchoolNote"></div>
     <div class="note" id="indNote">控制线 = 该校前三年 AC 线（折算 630）均值 − 20，是<b>资格线不是录取线</b>；新建公办普高没有往年线，按官方口径用「当年全市公办普高第一批最低线」补齐后再降 20。<br><b>为什么这样选</b>：全市高中按统招线自然成档（592–587 是四大、584–579 是红岭/宝中/育才档……），每档 4–6 所。你的<b>预估分落在哪一档，就在那一档里挑</b>，同时把高一档和低一档的学校一并列出——想冲就点高一档的，想稳就点低一档的。档位按全市百分位判定，已按本校竞争力折算。</div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)">
+        <button class="wbtn" onclick="openLiyong()" style="height:30px;font-size:12px;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600">
+          查看 2026 指标生使用情况
+        </button>
+        <span class="meta" style="font-size:11px;margin-left:8px">全部学校 · 按 2026 排名 · 各区名额与使用情况</span>
+      </div>
+    </div>
   </div>
 
     
@@ -552,6 +565,17 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     <b>走读的价值集中在「卡线志愿」上</b>：表里的「勾了多赚」就是这个志愿走读线比住宿线低多少分——越是卡线的学校，这一栏越大。政策上限 4 个，超过请回到 ⑤ 按这一栏取舍。</div>
   </div>
 
+</div>
+
+<div class="modal" id="lyModal" onclick="if(event.target===this)closeLiyong()">
+  <div class="sheet" style="max-width:1000px">
+    <div class="sheet-h">
+      <b style="font-size:14px">2026 指标生（名额分配）使用情况</b>
+      <span class="meta" id="lySub" style="margin-left:8px"></span>
+      <button class="x" onclick="closeLiyong()">关闭</button>
+    </div>
+    <div id="lyBody" style="padding:12px 14px;overflow:auto"></div>
+  </div>
 </div>
 
 <div class="modal" id="planModal" onclick="if(event.target===this)closePlanData()">
@@ -613,6 +637,15 @@ const PROF = __PROF__;
 const BUILD = "__BUILD__";
 
 const FACTS = __FACTS__;
+const LIYONG = __LIYONG__;
+const IND26 = __IND26__;
+const IND25 = __IND25__;
+const IND25T = __IND25T__;
+// 2027 年深圳中考文化课考试首日（预计，官方公布后修改此常量即可）
+const EXAM_DATE = '2027-06-26';
+// 志愿填报截止（预计）
+const PLAN_DEADLINE = '2027-05-28';
+
 // 推算值：非校方公布，由分科数据或第三方推算，展示时加 * 号
 const DERIVED_TK = { '北大附深': '特控率由第三方推算', '省实深圳': '特控率由物理/历史分科数据推算' };
 
@@ -1063,7 +1096,7 @@ function districtOf(sch){ return SCHOOL_DISTRICT[sch] || '宝安区'; }   // 全
 
 // 把当前初中的指标名额写回 CUR 的 [6]
 function applyQuota(){
-  const rec = (typeof QI_FULL !== 'undefined') ? QI_FULL[state.school] : null;
+  const rec = (typeof QI_FULL !== 'undefined') ? QI_FULL[(state.school || (document.getElementById('school') || {}).value || '海湾中学')] : null;
   const size = state.size || 900;
   CUR.forEach(r => {
     if (state.cat === 'D'){
@@ -1769,6 +1802,10 @@ function showProfile(name){
     <div class="prow2"><span style="line-height:1.6;color:var(--ink2)">${p.gk || p.mnote || '待补'}</span></div>
     <div class="psec">同类对比 · 同一分数段</div>
     ${bandCompare(name)}
+    ${(p.cls || p.mgmt) ? `<div class="psec">班型与管理</div>
+    <div class="prow2"><span class="c3">班型 / 分班</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.cls || '待补'}</span></div>
+    <div class="prow2"><span class="c3">管理风格</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.mgmt || '待补'}</span></div>` : ''}
+    ${p.metro ? `<div class="prow2"><span class="c3">最近站点</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.metro}</span></div>` : ''}
     <div class="psec">住宿与食堂</div>
     <div class="pgrid">
       ${cell('宿舍', dormLabel(p))}
@@ -2264,6 +2301,229 @@ function renderTierGuide(){
       <div class="pcell"><div class="k">志愿数</div><div class="v">${v.length} / 12</div></div>
     </div>
     <div class="note" style="margin-top:6px"><b>本档最大风险：</b>${g.risk}</div>`;
+}
+
+// 顶部：距中考天数
+function renderDeadline(){
+  const el = document.getElementById('deadlineBar');
+  if (!el) return;
+  const now = new Date();
+  const exam = new Date(EXAM_DATE + 'T09:00:00');
+  const end = new Date(PLAN_DEADLINE + 'T23:59:59');
+  const dExam = Math.ceil((exam - now) / 86400000);
+  const dPlan = Math.ceil((end - now) / 86400000);
+  const fmt = n => n < 0 ? '已结束' : n + ' 天';
+  const urgent = dExam >= 0 && dExam <= 100;
+  const bg = urgent ? 'var(--rushbg)' : 'var(--soft)';
+  const col = urgent ? 'var(--rush)' : 'var(--pri)';
+  el.innerHTML = `<div style="background:${bg};border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <span style="font-weight:700;color:${col};font-size:15px">距中考 ${fmt(dExam)}</span>
+    <span class="meta" style="font-size:11px">预计 ${EXAM_DATE} 开考（以官方公布为准）</span>
+    <span style="width:1px;height:14px;background:var(--line)"></span>
+    <span class="meta" style="font-size:11px">距志愿填报截止 ${fmt(dPlan)}（预计 ${PLAN_DEADLINE}）</span>
+  </div>`;
+}
+
+// ③ 2026 指标生使用率（名额到区）
+function renderLiyong(){
+  const box = document.getElementById('liyongBox');
+  if (!box || typeof LIYONG === 'undefined') return;
+  const dist = ['宝安区','南山区'];
+  const pct = (a,b) => b ? Math.round(a/b*100) + '%' : '—';
+
+  const block = q => {
+    const rows = [];
+    LIYONG.schools.forEach(sc => {
+      const r = (sc.rows || []).find(x => x.q === q);
+      if (!r) return;
+      if (r.ap == null && r.dp == null) return;   // 该区无分配数据
+      rows.push({ name: sc.short, qu: sc.qu, ac: r.ap, acU: r.ap == null ? null : (r.au || 0),
+                  d: r.dp, dU: r.dp == null ? null : (r.du || 0) });
+    });
+    if (!rows.length) return '';
+    rows.sort((a,b) => {
+      const ra = (a.ac == null || !a.ac) ? -1 : a.acU / a.ac;
+      const rb = (b.ac == null || !b.ac) ? -1 : b.acU / b.ac;
+      return rb - ra;
+    });
+    const body = rows.map(r => {
+      const acR = (r.ac && r.acU != null) ? r.acU / r.ac : null;
+      const dR = (r.d && r.dU != null) ? r.dU / r.d : null;
+      const full = (acR != null && acR >= 0.999) && (dR == null || dR >= 0.999);
+      const col = acR == null ? 'var(--ink3)' : (acR >= 0.999 ? 'var(--safe)' : (acR < 0.8 ? 'var(--rush)' : 'var(--strive)'));
+      const status = acR == null ? '—' : (full ? '用满' : (acR < 0.8 ? '剩得多' : '有剩余'));
+      return `<tr>
+        <td style="white-space:nowrap"><b>${r.name}</b></td>
+        <td style="text-align:center">${r.ac == null ? '—' : r.acU + ' / ' + r.ac}</td>
+        <td style="text-align:center;color:${col};font-weight:700">${r.ac == null ? '—' : pct(r.acU, r.ac)}</td>
+        <td style="text-align:center">${r.d == null ? '—' : r.dU + ' / ' + r.d}</td>
+        <td style="text-align:center">${r.d == null ? '—' : pct(r.dU, r.d)}</td>
+        <td style="text-align:center;white-space:nowrap;color:${full?'var(--safe)':'var(--ink2)'}">${status}</td>
+      </tr>`;
+    }).join('');
+    return `<div style="margin-top:10px">
+      <div class="meta" style="margin-bottom:4px"><b>${q}</b> 的名额分配（按 AC 使用率排序）</div>
+      <div class="tscroll"><table style="font-size:12px">
+        <thead><tr><th>高中</th><th style="width:78px">AC 录取/名额</th><th style="width:70px">AC 使用率</th><th style="width:78px">D 录取/名额</th><th style="width:70px">D 使用率</th><th style="width:64px">状态</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>
+    </div>`;
+  };
+
+  box.innerHTML = dist.map(block).join('') +
+    `<div class="note" style="margin-top:10px">
+      2026 年全市有 <b>${LIYONG.schools.length}</b> 所高中公布了分区使用率（其余高中未公开），上表只列你所在两个区的数据。<br>
+      <b>AC 名额是到校的</b>：分配到自己初中的名额，最终用满还是浪费，取决于本校填这所高中的人数与是否过控制线——这部分<b>官方不公开到校级</b>，只能看到区级合计。<br>
+      <b>名额没用完不退回初中</b>，自动转入第一批普通生计划——所以利用率低的学校，第一批名额反而更多。利用率低 + 控制线离正取线远，才是真正的「捡漏」机会。
+    </div>`;
+}
+
+// 本校视角：预计指标生使用率（估算，非官方）
+// 逻辑：某高中分给本校 q 个名额，控制线 L；本校预估达 L 分的人数 N；
+//       预计使用 = min(q, N)。达线人数由「位次法锚点 + 本校竞争力」换算。
+function renderLiyongLocal(){
+  const box = document.getElementById('liyongLocal');
+  if (!box) return;
+  const rec = (typeof QI_FULL !== 'undefined') ? QI_FULL[(state.school || (document.getElementById('school') || {}).value || '海湾中学')] : null;
+  if (!rec || !rec.d){ box.innerHTML = '<div class="meta">本校暂无名额分配数据</div>'; return; }
+  const size = +document.getElementById('size').value || 900;
+  const rows = [];
+  Object.keys(rec.d).forEach(name => {
+    const q = rec.d[name] || 0;
+    if (!q) return;
+    const r = byName.get(name);
+    if (!r) return;
+    const L = r[5];               // 名额分配录取控制线
+    if (!L) return;
+    // 本校有多少人达到/超过控制线 L
+    // rankForScore(L) = 考到 L 分对应的校排；名次 ≤ 该值的学生都达到控制线
+    const rankAtL = rankForScore(L, size);
+    const N = Math.max(0, Math.round(rankAtL));
+    const used = Math.min(q, N);
+    rows.push({ name, line: r[2], ctrl: L, q, N, used, rate: used / q });
+  });
+  rows.sort((a, b) => b.line - a.line);
+  const show = rows.filter(x => x.line >= (state.est - 80) && x.line <= (state.est + 40)).slice(0, 18);
+
+  const body = show.map(x => {
+    const col = x.rate >= 0.999 ? 'var(--safe)' : (x.rate < 0.6 ? 'var(--rush)' : 'var(--strive)');
+    const tag = x.rate >= 0.999 ? '大概率用满' : (x.rate < 0.6 ? '可能剩' : '临界');
+    return `<tr>
+      <td style="white-space:nowrap"><b>${x.name}</b></td>
+      <td style="text-align:center">${x.ctrl}</td>
+      <td style="text-align:center">${x.line}</td>
+      <td style="text-align:center">${x.q}</td>
+      <td style="text-align:center">${x.N}</td>
+      <td style="text-align:center;color:${col};font-weight:700">${x.used}/${x.q}</td>
+      <td style="text-align:center;white-space:nowrap;color:${col}">${tag}</td>
+    </tr>`;
+  }).join('');
+
+  box.innerHTML = `<div class="meta" style="margin-bottom:4px"><b>${state.school}</b> 视角：预估本校可达控制线的人数与名额是否匹配（按分数线由高到低）</div>
+    <div class="tscroll"><table style="font-size:12px">
+      <thead><tr><th>高中</th><th style="width:64px">控制线</th><th style="width:64px">26 正取线</th><th style="width:52px">名额</th><th style="width:88px">本校达线人数</th><th style="width:70px">预计使用</th><th style="width:86px">判断</th></tr></thead>
+      <tbody>${body || '<tr><td colspan="7" style="text-align:center;color:var(--ink3)">当前分数段内无名额分配学校</td></tr>'}</tbody>
+    </table></div>
+    <div class="note" style="margin-top:8px">
+      这张表是<b>估算</b>，不是官方数据：官方只公布「名额分配到校」和考生个人录取结果，<b>不公布某所初中实际录取几个名额</b>。<br>
+      估算逻辑：控制线是硬门槛，本校预估达线人数 <b>少于名额</b>时大概率剩；<b>远多于名额</b>时基本用满。达线人数由位次法锚点与本校竞争力换算，误差随本校与海湾中学的差距放大。<br>
+      实际还会受「有没有人敢报」影响——达线人数够但没人填，名额照样浪费。所以本表只能看<b>天花板</b>。
+    </div>`;
+}
+
+// 指标生使用情况：默认收起
+function toggleLiyong(){
+  const w = document.getElementById('lyWrap');
+  const b = document.getElementById('lyBtn');
+  if (!w) return;
+  const open = w.style.display !== 'none';
+  w.style.display = open ? 'none' : 'block';
+  b.textContent = open ? '查看 2026 指标生使用情况 ▾' : '收起使用情况 ▴';
+  if (!open){ renderLiyong(); renderLiyongLocal(); }
+}
+
+// 指标生使用情况弹层：按 2026 排名列出全部学校
+const JUNIOR_DIST = { '海湾中学':'宝安','宝安中学':'宝安','宝一外':'宝安','宝中外':'宝安',
+                      '南外文华':'南山','南实南海':'南山' };
+function openLiyong(){
+  const body = document.getElementById('lyBody');
+  const curSchool = state.school || (document.getElementById('school') || {}).value || '海湾中学';
+  const dShort = JUNIOR_DIST[curSchool] || '';
+  const D_FULL = { '大鹏':'大鹏新区', '深汕':'深汕特别合作区' };
+  const qDist = D_FULL[dShort] || (dShort ? dShort + '区' : '');
+  const rec = (typeof QI_FULL !== 'undefined') ? QI_FULL[curSchool] : null;
+
+  const rows = DATA.filter(r => !isVoc(r[0])).slice().sort((a, b) => (a[1] || 999) - (b[1] || 999));
+  let nAlloc = 0, nAct = 0;
+
+  const cellOf = (ap, au, y25) => {
+    const extra = y25 ? `<div class="meta" style="font-size:9px;color:var(--ink3)">25年 ${y25}</div>` : '';
+    if (ap == null) return '<span style="color:var(--ink3)">—</span>' + extra;
+    if (au == null) return `${ap} 个名额<div class="meta" style="font-size:10px;color:var(--ink3)">录取未公开</div>${extra}`;
+    const pv = Math.round(au / ap * 100);
+    const col = pv >= 100 ? 'var(--safe)' : (pv < 80 ? 'var(--rush)' : 'var(--strive)');
+    return `${au} / ${ap}<div class="meta" style="font-size:10px;color:${col};font-weight:600">${pv}%</div>${extra}`;
+  };
+
+  const y25ac = (nm) => {
+    // ① 25 年全校口径（优先）
+    const t = (typeof IND25T !== 'undefined') ? IND25T[nm] : null;
+    if (t && t.used != null && t.plan){
+      const r = t.used / t.plan * 100;
+      const txt = r > 100 ? '100%+' : Math.round(r) + '%';
+      return txt + '（全校' + (t.scope === 'ACD' ? '含D' : '') + '）';
+    }
+    // ② 25 年分区口径
+    const d25 = (typeof IND25 !== 'undefined' && IND25[nm]) ? IND25[nm][qDist] : null;
+    if (d25 && d25.au != null && d25.ap) return Math.round(d25.au / d25.ap * 100) + '%（本区）';
+    if (d25 && d25.tot) return d25.tot.replace('%', '%（本区含D）');
+    // ③ 只有全市百分比
+    if (t && t.rate != null) return t.rate + '%（全市' + (t.scope === 'ACD' ? '含D' : '') + '）';
+    return '';
+  };
+  const bodyRows = rows.map(r => {
+    const nm = r[0];
+    const p = PROF[nm] || {};
+    const q = (rec && rec.d) ? (rec.d[nm] || 0) : 0;
+    const d = (typeof IND26 !== 'undefined' && IND26.data[nm]) ? (IND26.data[nm][qDist] || {}) : {};
+    if (d.ap != null) nAlloc++;
+    if (d.au != null || d.du != null) nAct++;
+    return `<tr>
+      <td style="text-align:center;color:var(--ink3)">${r[1] || '—'}</td>
+      <td style="white-space:nowrap"><b>${nm}</b></td>
+      <td style="text-align:center;white-space:nowrap">${p.d || '—'}</td>
+      <td style="text-align:center">${r[5] || '—'}</td>
+      <td style="text-align:center"><b>${r[2] || '—'}</b></td>
+      <td style="text-align:center">${q || '—'}</td>
+      <td style="text-align:center;white-space:nowrap">${cellOf(d.ap, d.au, y25ac(nm))}</td>
+      <td style="text-align:center;white-space:nowrap">${cellOf(d.dp, d.du)}</td>
+    </tr>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="tscroll"><table style="font-size:12px">
+      <thead><tr>
+        <th style="width:42px">排名</th><th>学校</th><th style="width:56px">区</th>
+        <th style="width:64px">控制线</th><th style="width:64px">26 正取线</th>
+        <th style="width:62px">本校名额</th>
+        <th style="width:110px">到区 AC 录取/名额</th><th style="width:96px">到区 D 录取/名额</th>
+      </tr></thead>
+      <tbody>${bodyRows}</tbody>
+    </table></div>
+    <div class="note" style="margin-top:10px">
+      <b>排名</b>=2026 年 AC 类录取线全市排名；<b>控制线</b>=该校名额分配录取控制线；<b>本校名额</b>=分到 ${curSchool} 的 AC 指标数。<br>
+      <b>到区名额</b>取官方《2026 名额分配招生计划表》按 ${qDist || '本区'} 各初中加区共享汇总，<b>${nAlloc}</b> 所高中已有名额数据。<br>
+      <b>到区录取</b>仅 <b>${nAct}</b> 所高中公开（其余官方未按区公布，只能查考生个人录取结果），显示为「名额 + 录取未公开」。<br>
+      百分比 = 实际录取 ÷ 到区名额；100% 用满为绿色，低于 80% 标红。<br><b>「25年 xx%」</b>是上年指标生使用率，<b>优先取全校口径</b>（AC 实际录取 ÷ AC 计划），无全校数据时退回本区口径，再退回全市百分比（媒体整理，仅部分学校公开），用于判断该校指标的「冷热」趋势——上年使用率只有三四成的学校，今年大概率也用不满；标「含D类」的表示原表未拆分 AC/D，为 ACD 合计使用率。
+    </div>`;
+
+  const sub = document.getElementById('lySub');
+  if (sub) sub.textContent = curSchool + ' · 全部 ' + rows.length + ' 所 · ' + (qDist || '');
+  document.getElementById('lyModal').classList.add('on');
+}
+function closeLiyong(){
+  const m = document.getElementById('lyModal');
+  if (m) m.classList.remove('on');
 }
 
 function render(){
@@ -3096,7 +3356,7 @@ BUILD_ID = datetime.datetime.now().strftime("%Y%m%d-%H%M")
 
 out_html = (HTML.replace("__DATA__", DATA).replace("__PROF__", PROF)
                 .replace("__BUILD__", BUILD_ID).replace("__BUILD_ID__", BUILD_ID)
-                .replace("__FACTS__", _FACTS_JS))
+                .replace("__FACTS__", _FACTS_JS).replace("__LIYONG__", _LIYONG_JS).replace("__IND26__", _IND26_JS).replace("__IND25__", _IND25_JS).replace("__IND25T__", _IND25T_JS))
 io.open("志愿参谋.html", "w", encoding="utf-8").write(out_html)
 io.open("app.html", "w", encoding="utf-8").write(out_html)
 

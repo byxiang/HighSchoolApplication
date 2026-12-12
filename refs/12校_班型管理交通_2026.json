@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "task": "12校 cls(班型与分班) / mgmt(管理风格) / metro(最近地铁公交+步行分钟)",
+    "date": "2026-12-11",
+    "rule": "只写有来源的；查不到写null；学校公众号、szeb.sz.gov.cn、sz.gov.cn、党媒优先；聚合号(pszhongkao/xiaohongshu/baike)仅作线索不单独立证",
+    "note": "深圳公办高中普遍不公开周考/月考频率与精确作息表，故mgmt中'周考/月考'多为未公开；metro的步行分钟多数来自校方入学须知/招生问答原文"
+  },
+  "schools": [
+    {
+      "name": "深外理工",
+      "cls": "深外高中园统一'1+X+N'课程+分层教学，设数理、文史、科创培优班；理工高中本部设1个科技班、1个工程班，高一后按选科组合重新分班；各层次班数未公布",
+      "mgmt": "园区'一园四校'统一精细化管理；坚决禁止在校期间携带和使用手机（含老人机）、平板电脑、多功能电话手表；全寄宿；周考/月考频率未公开",
+      "metro": "地铁6号线公明广场站C口，校门有校园定制巴士RS49线直达（深外高中园东门—光明峰荟—公明广场地铁站，仅3站，校门直达地铁站），步行距离未公布；13号线站点亦临近园区",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484303&idx=2&sn=41785cbc893912307ee3094e293f54ec",
+      "src_extra": [
+        "https://www.sz.gov.cn/school/ssxx/content/mpost_11021658.html",
+        "https://gmxw.sznews.com/PC/layout/202603/27/node_04.html"
+      ]
+    },
+    {
+      "name": "深外博雅",
+      "cls": "往年班型：实验班1-4班、重点班5-7班、小语种班8班、平行班9-20班（约20个班）；园区统一分层教学与数理/文史/科创培优班，博雅主打'人文+科学'",
+      "mgmt": "坚决禁止在校期间携带和使用手机（含老人机）、平板电脑、多功能电话手表；全寄宿；以'校长有约'做家校沟通；周考/月考频率未公开",
+      "metro": "地铁6号线公明广场站C口，校门有校园定制巴士RS49线直达（校门—公明广场地铁站）；13号线站点临近园区；步行距离未公布",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484313&idx=2&sn=7232fb2b49f3d396b15b25bdb0929b2e",
+      "src_extra": [
+        "https://www.sz.gov.cn/school/ssxx/content/mpost_11021658.html",
+        "https://gmxw.sznews.com/PC/layout/202603/27/node_04.html"
+      ]
+    },
+    {
+      "name": "坪山高级",
+      "cls": "全路径班级体系：云端班（与西北师大附中合作，下设龙腾班、格致理工班、博雅文史班、卓越艺体班四大班型）；青苗班（集中全校最优师资）；强基班（三个年级均开设）；另设弘毅班、平行班。不组织分班考试，按中考分数分班，报到前在QQ群公布查询方式",
+      "mgmt": "手机：全体学生原则上不得带入校园，确需带入须家长同意、进校后交班主任代管、放学离校前发还；强基班'强化作业设计与周测反馈'（有周测）；作息表与月考频率未公开",
+      "metro": "地铁14号线锦龙站步行约5分钟；16号线坪山围站亦近；B677、B678、B764、M220、M277、M322等多条公交校门停靠",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzA3NDEwODUxOQ==&mid=2650714400&idx=1&sn=6fc84c5661fb645de0ed729a68d611ec",
+      "src_extra": [
+        "https://mp.weixin.qq.com/s?__biz=MzA3NDEwODUxOQ==&mid=2650725533&idx=1&sn=4922beeb4bd8bcc9d0455269f7b2a05a",
+        "https://mp.weixin.qq.com/s?__biz=MzA3NDEwODUxOQ==&mid=2247499200&idx=2&sn=1b0e8356bfbbfd010f783b2df34ebf84",
+        "https://mp.weixin.qq.com/s?__biz=MjM5MDE3ODEyMA==&mid=2650535119&idx=8&sn=333f9b05a46faed983f8b2ae7801ee7f"
+      ]
+    },
+    {
+      "name": "观澜中学",
+      "cls": "设卓越班（目标名牌大学）、实验班（目标双一流）、特色班（目标体艺类一流大学）；体艺术科生按专项（跆拳道、田径、足球、体育舞蹈、自由式轮滑、跳绳、音乐、美术）单独编班、独立设置课程；高一按中考成绩分班，后续按选科组合再分",
+      "mgmt": "校园内禁止携带和使用手机、iPad、MP3、MP4、智能手表、无线蓝牙耳机等电子产品；因特殊原因确需携带须学生申请、家长与班主任及年级主任分别签字，到校后交班主任代管，周五或周六放学领取；违规按《深圳市观澜中学学生手机管理暂行规定》处分；周考/月考未公开",
+      "metro": "地铁4号线松元厦站E2出口出站即到",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzUyMjA2MzI3NQ==&mid=2247574762&idx=1&sn=d5968b8cab09e533963d4c3b6d0a800d",
+      "src_extra": [
+        "https://mp.weixin.qq.com/s?__biz=MzUyMjA2MzI3NQ==&mid=2247540055&idx=1&sn=2f6383e4a8778a7eda05088c8d989f10",
+        "https://www.xiaohongshu.com/discovery/item/68bfe6f2000000001d0156ce"
+      ]
+    },
+    {
+      "name": "龙华中学",
+      "cls": "设创新实验班、重点班、特色班；特色班含管乐、美术、传媒、跆拳道、日语特色班；高一上按中考成绩分班，高一下按选科情况与成绩分班，高二高三微调",
+      "mgmt": "严禁携带手机、PSP游戏机、多功能学习机等电子产品及不健康书籍入校；住宿生有特殊需求须书面申请，周日晚上统一交班主任、周五下午放学归还；配生活老师24小时值班与行政人员住校值班；周考/月考未公开",
+      "metro": "地铁4号线龙华站、6号线元芬站分列学校东、西两翼（学校紧邻深圳北站、依偎龙华公园）；校区在龙华街道公园路1号",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484428&idx=1&sn=b217f5c6c28fa2e14466af46bfcd3538",
+      "src_extra": [
+        "http://ilonghua.sznews.com/content/2026-04/09/content_32009105.htm",
+        "https://mp.weixin.qq.com/s?__biz=MzU4NDk2NTU4MQ==&mid=2247689422&idx=1&sn=e80c08cc58a7f9d4a7b5011236a515db"
+      ]
+    },
+    {
+      "name": "益新中学",
+      "cls": "2026年首届招770人（住宿600、走读170），规划42个班/2100学位；设2个'理工科创探索实验班'共110人（自主招生，'一生一课表'、学习指导师+项目引导师+知心导师三导师制、每周半天校外科创实践），其余为普通班；完整班型层级未公布",
+      "mgmt": "首届新生家长会由学生处系统解读学校管理规范，逐一解答手机管理、仪容仪表、宿舍内务、一卡通使用、周末离返校乘车安全等问题；教学处解读分班选科机制；具体作息与周考/月考频率未公开",
+      "metro": "地铁4号线长湖站D出口，沿福前路步行约1.7公里（学校位于龙华区福城街道勤思路1号；同址借址办学的过渡校区交通口径见sz.gov.cn）",
+      "src": "https://m.dutenews.com/n/article/10639754",
+      "src_extra": [
+        "https://www.sz.gov.cn/school/ssxx/content/mpost_12846464.html",
+        "https://lhxw.sznews.com/MB/content/202605/20/content_3448807.html",
+        "https://static.nfnews.com/content/202605/15/c12432981.html",
+        "http://mp.weixin.qq.com/s?__biz=MzcwMjMxMjE0MA==&mid=2247483707&idx=1&sn=9e205e2419ebbcdd4df9e5cecf3f370f"
+      ]
+    },
+    {
+      "name": "深一职",
+      "cls": "综合高中实验班（普高学籍，与中职分开编班、独立管理）：2024年招2个班100人、全寄宿、小班化+导师跟踪制；构建普通高考、艺术高考、体育高考多元通道，配艺体特长生专业培养；无文理分层班型",
+      "mgmt": "综合高中全寄宿管理，宿舍管理严格、纪律严明；与市直属学校联考联盟（共享教学进度与考试分析）、一对一辅导、导师引领；手机为限时/集中管理（媒体口径'半军事化管理'）；周考/月考未公开",
+      "metro": "地铁2/8号线、11号线、14号线岗厦北站15、16号口出站步行约15分钟到北门；地铁3/10号线莲花村站B1口出站步行约12分钟到北门（校址福田区福中路13号）",
+      "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12098333.html",
+      "src_extra": [
+        "https://www.sz1z.net.cn/main/zsjz/10414.html",
+        "http://mp.weixin.qq.com/s?__biz=MzUyMjQ5ODUxNQ==&mid=2247642664&idx=1&sn=953e45a0eeccc389a4c0173e4716f2e9"
+      ]
+    },
+    {
+      "name": "聚龙科中",
+      "cls": "'三层四类'班型计划：第一层次强基班、聚龙班；第二层次实验班；第三层次重点班，因材施教、分层教学；2026年招1100人",
+      "mgmt": "手机按教育部规定原则上不得带入校园，确有需求须家长同意并书面申请，进校后主动交学校统一代管、离校取回；作息与周考/月考频率未公开",
+      "metro": "地铁14号线快线沙田站B出口，转公交专线M427、M434直达学校（公交站：深技大附中站）",
+      "src": "https://mp.weixin.qq.com/s?__biz=Mzg5ODgwNjg5MQ==&mid=2247571624&idx=1&sn=590597a76a1f21b23e0fd643612e034a",
+      "src_extra": [
+        "https://wapbaike.baidu.com/item/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%81%9A%E9%BE%99%E7%A7%91%E5%AD%A6%E4%B8%AD%E5%AD%A6/61977142"
+      ]
+    },
+    {
+      "name": "光明中学",
+      "cls": "2024年高一12个班，班型为实验班、超越班、特色班；高一开学按中考成绩分班，后续按选科组合分班",
+      "mgmt": "严禁携带手机、iPad等电子产品入校；2026级高一家长会逐条解读仪容仪表、手机管理、作息纪律、走读安全，细化手机使用管理细则，'严管厚爱、规则先行'，并解读午休与课后延时服务要求；周考/月考频率未公开",
+      "metro": "地铁6号线光明大街站A出口约1公里（光明区政府页面记作'6号线光明街站步行500米'）；13号线凤凰城站；最近公交站为国科大东院区站、美景花园站",
+      "src": "https://mp.weixin.qq.com/s?__biz=Mzk3NTU5NTU1OQ==&mid=2247484828&idx=1&sn=25b884cd08d10e5040753571efaf5f4a",
+      "src_extra": [
+        "http://www.szgm.gov.cn/szgm/132104/jyfw/yzzy/czmdml/content/post_9771716.html",
+        "http://mp.weixin.qq.com/s?__biz=MzYyNTQyNzUxNA==&mid=2247519720&idx=1&sn=ebf7ed8c6c783d06fd5ca41d861b9e6d"
+      ]
+    },
+    {
+      "name": "启元中学",
+      "cls": "市二十九高，规划36个教学班/1800学位，2026年首届招660人（住宿600、走读60）；班型名称与各层次班数未公布，仅说明选科分班按相应政策要求执行；分班结果通过'深启中'服务号查询",
+      "mgmt": "严禁携带手机等电子产品进入校园（2026级新生入学指南）；宿舍4人间上床下桌、独立卫浴、空调；智慧一卡通、AI物联管理覆盖教室/宿舍/食堂；作息与周考/月考频率未公开",
+      "metro": "地铁16号线愉园站直线约1.3公里、步行约1.7公里（另有'校区距地铁站点约1.6公里'口径）；校门口规划公交接驳站点直达地铁站。2026年在过渡校区办学、位置待定，永久校区2027年7月竣工",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzY4NjMwMDY3NQ==&mid=2247483899&idx=1&sn=0a33c100d49e61b24be56768ce79f00c",
+      "src_extra": [
+        "https://www.dutenews.com/n/article/10633496",
+        "https://mp.weixin.qq.com/s?__biz=MzYyNTQyNzUxNA==&mid=2247484473&idx=1&sn=b4b5fefdf9f6d0add8ed4870630ea1de"
+      ]
+    },
+    {
+      "name": "横岗高级",
+      "cls": "2025级新高一：三航班1个、鲲鹏班1个、博雅班1个、数智创新班2个、音乐班1个、美术班1个，其余为平行班",
+      "mgmt": "严格管理手机，校门口设安检设备严控手机进校园；教学楼、宿舍楼等区域配可留言视频电话，特殊情况需单独申请；周考/月考频率未公开",
+      "metro": "地铁3号线六约站约100米；地铁14号线快线六约北站约900米；共18条公交线路可达",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzA4MDY1OTczOA==&mid=2650125474&idx=1&sn=50c46438737b10055f18dec08f63b206",
+      "src_extra": [
+        "https://mp.weixin.qq.com/s?__biz=MzA4MDY1OTczOA==&mid=2650120493&idx=1&sn=a1f6a0d350350e9648dde5cc20cbd951"
+      ]
+    },
+    {
+      "name": "沙井中学",
+      "cls": "设英才班、实验班、重点班、平行班；高一上按中考成绩与签约情况分班，高一下按选科情况与成绩再分；另实行'7+5'选科模式（7个纯文化班：6个物理班+1个历史班；5个术科班：3个美术班+1个体育班+1个传媒班）",
+      "mgmt": "手机原则上不得带入校园，确有需求须家长同意、书面申请，进校后交学校统一代管、离校取回；周考/月考频率未公开",
+      "metro": "地铁11号线沙井站D出口转M333路至'沙井中学'站；地铁12号线古墟站步行约15分钟（或转M333路）；公交M333、781路到沙井中学站",
+      "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12728358.html",
+      "src_extra": [
+        "https://mp.weixin.qq.com/s?__biz=MzI0MzE1NDk0NQ==&mid=2649355151&idx=1&sn=d944289a60728c657ab534066930e2af",
+        "http://mp.weixin.qq.com/s?__biz=MzI0MzE1NDk0NQ==&mid=2649295753&idx=1&sn=22f487c49833c8977aac657c0b3fe9e3"
+      ]
+    }
+  ]
+}

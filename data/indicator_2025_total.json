@@ -1,0 +1,188 @@
+{
+ "深高东": {
+  "plan": 404,
+  "used": 198,
+  "scope": "AC",
+  "rate": 49.0
+ },
+ "中科附高": {
+  "plan": 265,
+  "used": 280,
+  "scope": "AC",
+  "rate": 105.7
+ },
+ "深大附实验": {
+  "plan": 239,
+  "used": 196,
+  "scope": "AC",
+  "rate": 82.0
+ },
+ "侨高": {
+  "plan": 339,
+  "used": 154,
+  "scope": "AC",
+  "rate": 45.4
+ },
+ "红山中学": {
+  "plan": 227,
+  "used": 162,
+  "scope": "AC",
+  "rate": 71.4
+ },
+ "高级理慧": {
+  "plan": 362,
+  "used": 154,
+  "scope": "AC",
+  "rate": 42.5
+ },
+ "华附龙岗": {
+  "plan": 525,
+  "used": 409,
+  "scope": "ACD",
+  "rate": 77.9
+ },
+ "盐田高级": {
+  "plan": 525,
+  "used": 347,
+  "scope": "ACD",
+  "rate": 66.1
+ },
+ "高级创新": {
+  "plan": 440,
+  "used": 203,
+  "scope": "ACD",
+  "rate": 46.1
+ },
+ "格致中学": {
+  "plan": 316,
+  "used": 160,
+  "scope": "ACD",
+  "rate": 50.6
+ },
+ "燕川中学": {
+  "plan": 414,
+  "used": 372,
+  "scope": "AC",
+  "rate": 89.9
+ },
+ "高级有为": {
+  "plan": 199,
+  "used": 210,
+  "scope": "AC",
+  "rate": 105.5
+ },
+ "高级文博": {
+  "plan": 399,
+  "used": 192,
+  "scope": "AC",
+  "rate": 48.1
+ },
+ "实验至臻": {
+  "plan": 160,
+  "used": 140,
+  "scope": "AC",
+  "rate": 87.5
+ },
+ "实验明理": {
+  "plan": 404,
+  "used": 56,
+  "scope": "AC",
+  "rate": 13.9
+ },
+ "实验卓越": {
+  "plan": 304,
+  "used": 284,
+  "scope": "AC",
+  "rate": 93.4
+ },
+ "二高深汕": {
+  "plan": 313,
+  "used": 193,
+  "scope": "AC",
+  "rate": 61.7
+ },
+ "光明中学": {
+  "plan": 315,
+  "used": 84,
+  "scope": "ACD",
+  "rate": 26.7
+ },
+ "实验崇文": {
+  "plan": 473,
+  "used": 419,
+  "scope": "ACD",
+  "rate": 88.6
+ },
+ "龙岗二高": {
+  "plan": 525,
+  "used": 197,
+  "scope": "ACD",
+  "rate": 37.5
+ },
+ "深外弘知": {
+  "plan": null,
+  "used": null,
+  "scope": "AC",
+  "rate": 54.47
+ },
+ "深外致远": {
+  "plan": null,
+  "used": null,
+  "scope": "AC",
+  "rate": 63.03
+ },
+ "深外理工": {
+  "plan": null,
+  "used": null,
+  "scope": "AC",
+  "rate": 88.26
+ },
+ "深外博雅": {
+  "plan": null,
+  "used": null,
+  "scope": "AC",
+  "rate": 59.1
+ },
+ "深中": {
+  "plan": 856,
+  "used": 445,
+  "scope": "AC",
+  "rate": 52.0
+ },
+ "深高级": {
+  "plan": 384,
+  "used": 180,
+  "scope": "AC",
+  "rate": 46.9
+ },
+ "深外": {
+  "plan": 368,
+  "used": 226,
+  "scope": "AC",
+  "rate": 61.4
+ },
+ "红岭中学": {
+  "plan": 517,
+  "used": 458,
+  "scope": "AC",
+  "rate": 88.6
+ },
+ "宝安中学": {
+  "plan": 526,
+  "used": 498,
+  "scope": "ACD",
+  "rate": 94.7
+ },
+ "北师附中": {
+  "plan": 220,
+  "used": 211,
+  "scope": "ACD",
+  "rate": 95.9
+ },
+ "南头中学": {
+  "plan": 463,
+  "used": 249,
+  "scope": "ACD",
+  "rate": 53.8
+ }
+}

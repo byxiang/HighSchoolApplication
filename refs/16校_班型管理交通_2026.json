@@ -1,0 +1,184 @@
+{
+  "_meta": {
+    "task": "16校 cls(班型与分班) / mgmt(管理风格：手机、作息、周考月考) / metro(最近地铁公交+步行分钟)",
+    "date": "2026-12-11",
+    "rule": "只写有来源的；查不到写null；学校公众号、szeb.sz.gov.cn、sz.gov.cn、党媒优先；小红书/聚合号仅作线索",
+    "note": "深圳公办高中普遍不公开周考/月考频率与完整作息表，故多数学校此项标注未公开；metro 步行分钟多来自校方招生简章/入学须知或官方页面原文"
+  },
+  "schools": [
+    {
+      "name": "盐港中学",
+      "cls": "综合高中（普高＋职高双轨）：普高不开文化普高班，只办体育、美术、音乐三个艺体方向，学生只参加艺体类高考（2026 普高方向招107人）；职高另设专业班；具体班数与分班依据未公开",
+      "mgmt": "手机管理：校园内禁止违规使用手机、'手机不进课堂'，开学教育逐条解读请假、仪容仪表、手机管理与'六条红线'；作息时间与周考/月考频率未公开",
+      "metro": "地铁8号线鸿安围站B2出口，经盐田派出所沿盐田河步行5-10分钟到学校西南门；附近公交站'深圳市盐港中学'站、'盐田派出所'站",
+      "src": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12091721.html",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzA5NTQ1NjgxMQ==&mid=2247595510&idx=1&sn=b6dd43ee41de272a52932ce8baf26549"
+      ]
+    },
+    {
+      "name": "二实明远",
+      "cls": "创新班、领航班、精英班，另有卓越班、实验班、传媒美术班等特色班型；高一上按中考成绩与签约情况分班（往届1、2班重点班，3班次重点），高一下按选科重新分班",
+      "mgmt": "严格管控手机，要求学生不携带手机及其他电子产品进入校园；作息时间与周考/月考频率未公开",
+      "metro": "毗邻地铁大鹏站（2026年开通）；公交E11、E26、818、833、M423、M471至大鹏中心步行可达；另配29条定制通学巴士覆盖全市",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484368&idx=1&sn=963e97f0bcdd28299e8872fb84b9ab07",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzkzNzk2Mzk3Mw==&mid=2247484211&idx=7&sn=7f3928c101327c4e976201da48a83d4d"
+      ]
+    },
+    {
+      "name": "平湖外国语",
+      "cls": "重点班、平行班；高考选科分班前按中考成绩分层教学，高一下学期按选科组合分班（往届选科后不再设重点班）；实行全员导师制",
+      "mgmt": "不允许在校园使用手机，可带MP3听歌；周日返校后手机、充电宝等关机统一交宿管保管，周五下午放学前取回；作息时间与周考/月考频率未公开",
+      "metro": "地铁10号线平湖站C出口，沿新厦大道步行到校；自驾可导航'平湖外国语学校东南门'",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484392&idx=3&sn=105c63b7a54cf8a4175f3730475b4221",
+      "src_extra": [
+        "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12090878.html"
+      ]
+    },
+    {
+      "name": "实验崇文",
+      "cls": "深实高中园统一'融合分班'：报考明理/崇文/卓越/至臻任一校，入学后按中考成绩60%＋入学分班考40%的综合成绩分层；一般分卓越班、实验班、平行班、国际人才班四个层次，崇文本校口径为素养班、实验班、平行班、国际人才班，课程侧重文史哲贯通",
+      "mgmt": "不携带智能手机及一切电子产品入校；特殊情况须学生和家长向班主任申请报备，经同意后周日到校统一交班主任放入专用保管箱，每周五归还；作息时间与周考/月考频率未公开",
+      "metro": "园区周边无便捷公共交通，距地铁14号线锦龙站约2公里、步行约30分钟；逢周五、周日开行F520通学专线，园内直接上车直达锦龙地铁站；园南门有公交站'深圳实验学校高中园南门'",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484288&idx=1&sn=d56ca2131fe532df73fd613d65c213aa",
+      "src_extra": [
+        "https://wb.sznews.com/PC/layout/202309/05/node_A05.html",
+        "https://www.sz.gov.cn/school/ssxx/content/post_11021636.html",
+        "http://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484292&idx=1&sn=fd13dcd5968fa982d388dfee5918970f"
+      ]
+    },
+    {
+      "name": "龙岗二高",
+      "cls": "先锋班、实验班、超越班；新高一先按中考分数分英语班、日语班、俄语班，再分先锋班、实验班、超越班；先锋班小班教学＋一对一辅导，资源倾斜",
+      "mgmt": "管理严格，校门口设手机安检机，手机、充电宝、智能手表等电子设备一律不准带入校园；先锋班早6:30起床、晚22:30回宿舍，单周休1天、双周休2天，每周周测、每月大考，排名透明并动态调整",
+      "metro": "临近地铁3号线大芬站、丹竹头站，步行10-15分钟；27条公交线路可达（'龙岗区第二高级中学'站，或'南威中心花园北'站下车步行约500米）",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484408&idx=1&sn=a19b3bad2234b23e36ac48b60c00c8d1",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzA5MDc1MjQ4Nw==&mid=2652276349&idx=1&sn=0b95ec126a94c5c2deb8ffcbd7189dfc",
+        "http://mp.weixin.qq.com/s?__biz=MzkxMTY5MDc4NQ==&mid=2247485517&idx=1&sn=4dc0b7c31f245a8ceed014297c5913ca"
+      ]
+    },
+    {
+      "name": "艺术高中",
+      "cls": "分'纯文化班'与'纯艺术班'两类：文化类按中考成绩分特尖班、重点班、平行班；艺术类分美术、书法、音乐、舞蹈、传媒专业班（含日语高考班）；学生可自选参加文化高考或艺术类高考",
+      "mgmt": "严格手机管理，禁止学生在校内使用手机；教学区楼层办公室设固定电话供学生与家长通话；作息时间与周考/月考频率未公开",
+      "metro": "毗邻地铁4号线龙华站、规划22号线油松站（实际接驳距离约2-3公里）；公交M225、M302、M391、M424至'深圳市艺术高中'站，下车步行约375米",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484378&idx=1&sn=d7b470b738edc1cf3315a7f235701b63",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzI0MDE0ODc2OA==&mid=2247488848&idx=1&sn=9dd6bbf33c104abec5f811403d0ed0ab",
+        "http://mp.weixin.qq.com/s?__biz=MzI0MDE0ODc2OA==&mid=2247488688&idx=1&sn=b81e61d4b45763db1a3c50a377899cc5"
+      ]
+    },
+    {
+      "name": "二高深汕",
+      "cls": "卓越班、实验班、传媒美术班、日语班；各层次班数与分班依据未公开",
+      "mgmt": "严禁手机：周日晚返校第一时间由班主任集中收取、统一送入手机室存放，周五放学统一返还，私藏手机按校规处理；在自愿前提下实行间周留校制度，周末留校全程安排专人管理；作息时间与周考/月考频率未公开",
+      "metro": "无地铁直达：乘高铁至鲘门站，再转公交专线或的士约20分钟到校（公交7:00-8:00、13:00-14:00滚动发车）；另开通直达全市50余个地铁站点的接驳大巴",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484368&idx=2&sn=db926741362f98fe1632d731ae95a57a",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzkyNTQwMDg1MQ==&mid=2247552318&idx=1&sn=777b7ac043f0cf5d524e9bc59e738a76",
+        "http://mp.weixin.qq.com/s?__biz=MzkyNTQwMDg1MQ==&mid=2247551850&idx=2&sn=2b7ed5d9240828657b2ad05fa9ed165c",
+        "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12098772.html"
+      ]
+    },
+    {
+      "name": "深中科技",
+      "cls": "北理工-深中理工实验班（4个班，2024年自招遴选180人单独编班）、深中班、强基班（2个，面向竞赛/强基学科资优生）、天文数理学院（0班，短期班）；另有港澳班、特色高考班",
+      "mgmt": "允许学生携带手机和iPad到校，但进校门后统一收起来管理（与深中本部政策不同）；高中园统一作息、精细化管理（作息时间、晨跑要求、手机管理、晚自习规范均设红线）；周考/月考频率未公开",
+      "metro": "无地铁直达：乘高铁至鲘门站后自行前往（校址深汕特别合作区赤石镇科教大道南段东侧与桃园路南侧交汇处）",
+      "src": "https://www.sz.gov.cn/school/ssxx/content/post_12313702.html",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484337&idx=2&sn=445e5535f97a5286560a20ccb4e8818f",
+        "https://www.szzxgzy.net/research/%e6%b7%b1%e8%80%95%e7%ac%83%e8%a1%8c%e6%b7%ac%e5%b8%88%e8%83%bd-%e8%b5%8b%e8%83%bd%e6%8f%90%e8%b4%a8%e5%90%af%e6%96%b0%e7%a8%8b-%e6%b7%b1%e5%9c%b3%e4%b8%ad%e5%ad%a6%e9%ab%98%e4%b8%ad/"
+      ]
+    },
+    {
+      "name": "深中实验",
+      "cls": "哈工大-深中创新实验班（1-4班；2026年一类自招150人，中文/英语/历史各50人）、深中班（5-6班）、强基班（7-8班）、国际课程班（9-12班）；育人目标'多元发展国际接轨，学术领导才能突出'",
+      "mgmt": "允许学生携带手机和iPad到校，进校门后统一收起来管理（与深中本部政策不同）；高中园统一作息、精细化管理（作息、晨跑、手机管理、晚自习规范均设红线）；周考/月考频率未公开",
+      "metro": "无地铁直达：乘高铁至鲘门站后自行前往（校址深汕特别合作区赤石镇科教大道南段东侧与桃园路南侧交汇处）",
+      "src": "https://www.sz.gov.cn/school/ssxx/content/mpost_12313710.html",
+      "src_extra": [
+        "https://www.szzxgzy.net/overview/news/%e6%b7%b1%e5%9c%b3%e4%b8%ad%e5%ad%a6%e5%ae%9e%e9%aa%8c%e9%ab%98%e4%b8%ad%e4%b8%80%e7%b1%bb%e8%87%aa%e4%b8%bb%e6%8b%9b%e7%94%9f150%e4%ba%ba%ef%bc%81/",
+        "http://mp.weixin.qq.com/s?__biz=MzkwNzM5NDkzMw==&mid=2247520291&idx=3&sn=77366b28b5f16bb769521a56a308037b"
+      ]
+    },
+    {
+      "name": "曙光中学",
+      "cls": "严复班（物理类第一层次）、伯苓班（历史类第一层次）、曙光班（平行班）；2026年首招770人（住宿600、走读170），规划60个教学班、3000个学位",
+      "mgmt": "管理严格，学生在校一律不允许使用手机，入校时手机交班主任代管、离校时取回；作息时间与周考/月考频率未公开",
+      "metro": "2026-2027学年借址龙华区福城街道勤思路1号深圳益新中学：地铁4号线长湖站D口，沿福前路步行约1.7公里；永久校区在坪山区龙田街道（毗邻外环高速龙田出入口）",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzIwNzcxNzIzOA==&mid=2247497533&idx=1&sn=b00ac6990f674ccf525315bb9bacedef",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzY5NzI5NDgzOQ==&mid=2247486514&idx=1&sn=ba5abb978d2ce1dbca7f96a77490d588",
+        "https://www.sz.gov.cn/school/ssxx/content/mpost_12846464.html"
+      ]
+    },
+    {
+      "name": "美术学校",
+      "cls": "全部为艺考生、不提供纯文化高考课程：设创新班、美术班，含美术、音乐、传媒等专业课程；针对创新班学生文专双强、文强专弱、专强文弱等情况集中优质资源点对点培养",
+      "mgmt": "禁止携带任何形式的手机、掌上游戏机、视频播放器等娱乐电子设备入校，严禁快递、外卖进校园；教学区和宿舍区安装足量公共电话，允许佩戴家长可后台管控的儿童类电话手表；作息时间与周考/月考频率未公开",
+      "metro": "地铁3号线水贝站A出口步行约859米；5号线布心站B出口亦近；公交'太白路中'/'松泉公寓'站（83、2、B698、62、M329、M559、203、高峰专线225）",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484378&idx=2&sn=7498f1d73c8b35de88672559082888f3",
+      "src_extra": [
+        "https://mp.weixin.qq.com/s?__biz=MzkyNTYxMjYwOQ==&mid=2247528425&idx=1&sn=c329d793ce25d7942481bb8bd1f1d085",
+        "http://www.szlh.gov.cn/dzfwdt/jyfw/gzjy/content/post_11722350.html"
+      ]
+    },
+    {
+      "name": "布吉中学",
+      "cls": "重点班、平行班、艺术班；高一上学期按中考成绩分班；全走读、无住宿，另开设晚自习",
+      "mgmt": "管理严格，禁止学生将个人手机（及平板电脑等）带入校园，因特殊原因确需携带须按规定申请；作息时间与周考/月考频率未公开",
+      "metro": "地铁5号线长龙站C出口与学校无缝对接（出站即到）；20多条公交线路至'布吉中学'站、'大坡头'站",
+      "src": "https://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484428&idx=2&sn=4fb262049af214b8ce566fe1d151750e",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=Mzg2NzYxOTI4OA==&mid=2247502086&idx=1&sn=67111e03c88e1a99dfbc8ade5942db71",
+        "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12096982.html"
+      ]
+    },
+    {
+      "name": "深中数理",
+      "cls": "中科大-深中数理实验班（1-4班）、深中班（5-6班）、强基班（7-8班）、少年班冲刺班（0班，短期开班，面向高一未满16岁、高二未满17岁有意报考少年班的学生）；另有港澳班、特色高考班",
+      "mgmt": "允许学生携带手机和iPad到校，进校门后统一收起来管理（与深中本部政策不同）；高中园统一作息、精细化管理（作息、晨跑、手机管理、晚自习规范均设红线）；周考/月考频率未公开",
+      "metro": "无地铁直达：乘高铁至鲘门站后自行前往（校址深汕特别合作区赤石镇科教大道南段东侧与桃园路南侧交汇处，与科技、实验高中同园区）",
+      "src": "https://www.sz.gov.cn/school/ssxx/content/mpost_11024108.html",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=MzE5MTUwMzUwMQ==&mid=2247484324&idx=1&sn=00390742c11951e8ef1a77c3a1ac0b35",
+        "http://mp.weixin.qq.com/s?__biz=MzkxNTg1OTMwOQ==&mid=2247497546&idx=4&sn=121625de406f0fa9fb0804fb7f9c4136"
+      ]
+    },
+    {
+      "name": "创新高级",
+      "cls": "新型综合高中：学生入校均为普通高中学籍，前两年接受完整普高课程＋工程教育职业启蒙，构建'1（高中学术课程）＋N（前沿技术课程）＋T（拓展课程）'体系，设'未来教育实验班'试点；2026首届招700人、规划48个教学班2400个学位；具体班型层级与班数未公布",
+      "mgmt": "2026-2027学年借址深圳益新中学办学，手机管理、作息等细则未公开；首届招生简章未公布周考/月考频率",
+      "metro": "过渡校区（借址深圳益新中学）：地铁4号线长湖站D出口，沿福前路步行1.7公里；2027年9月启用深汕校本部（深汕特别合作区科教大道1688号）",
+      "src": "https://www.sz.gov.cn/school/ssxx/content/mpost_12846464.html",
+      "src_extra": [
+        "https://sztqb.sznews.com/MB/content/202605/19/content_3448379.html"
+      ]
+    },
+    {
+      "name": "行知职校",
+      "cls": "综合高中（普高方向）与中职方向并行：普高方向2026年招165人，不开设普通文化课班，只设美术、音乐（含舞蹈）两个艺术类普高特长方向，按美术/音乐艺术高考培养；职高方向设艺术设计与制作、动漫与游戏制作、电子商务、数字影像技术等专业班（往届约15个班）",
+      "mgmt": "明文规定在校内不得使用手机，带入须放手机柜或交班主任/宿管保管，老师与教官全天巡逻，违规收走并通知家长；作息时间与周考/月考频率未公开",
+      "metro": "地铁2号线、5号线黄贝岭站C出口，穿过海富花园即到（罗湖区北斗路20号西北门）；9号线文锦站C口亦近",
+      "src": "http://mp.weixin.qq.com/s?__biz=Mzg2MTkxMTE3MQ==&mid=2247504928&idx=1&sn=3c596c4f0fd13b1f143d41ed1dcd11e7",
+      "src_extra": [
+        "http://mp.weixin.qq.com/s?__biz=Mzg2MTkxMTE3MQ==&mid=2247508224&idx=1&sn=559e7192db64076ed0ad7cdc6a755560",
+        "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbzz/content/post_12728611.html"
+      ]
+    },
+    {
+      "name": "三高留学班",
+      "cls": "国际部（出国留学班）单独编班：新高一约招1000人，其中高考班650-700人、国际班300-350人，国际部在9号楼相对独立；国际课程分AP班、A-Level班（英国3+0／新加坡2+1.5），小班制每班约25人、分层教学；高考班分强基、鹏程、行知三体系（比例约2:5:7），按中考成绩＋入学考试成绩＋签约加分编班，按期末成绩动态调整",
+      "mgmt": "严禁学生手机及游戏电子产品入校，教学楼走廊和每间宿舍装配免费固定电话；早6:30起床、晚22:50熄灯，每天安排1小时体育运动，晚自习每班老师全程管理；周考/月考频率未公开",
+      "metro": "地铁3号线爱联站；或乘3号线至大运站转16号线到龙城西站，步行至如意路500号校门",
+      "src": "https://www.sz3gao.com/Category_1282/Index.aspx",
+      "src_extra": [
+        "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs2026/gbpg/content/post_12726927.html",
+        "https://m.dutenews.com/n/article/15619988"
+      ]
+    }
+  ]
+}
