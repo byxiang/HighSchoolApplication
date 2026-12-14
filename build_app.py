@@ -382,6 +382,25 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     </div>
   </div>
 
+  <div class="card" id="baseCard">
+    <h2>学校概况 <span class="tag">下拉选校 · 2–5 所对比</span></h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+      <select id="baseSel" onchange="onBaseSel()" style="max-width:340px;flex:0 1 340px">
+        <option value="">— 选择学校（按 2026 排名）—</option>
+      </select>
+      <span class="meta" id="baseHint" style="font-size:11px">选中即在下方显示画像</span>
+    </div>
+    <div id="baseInline" style="margin-top:10px"></div>
+    <div class="rowbar" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+      <button class="wbtn ghost" onclick="openPicker('cmp',0)" style="height:30px;font-size:12px">＋ 加入对比</button>
+      <button class="wbtn ghost" onclick="clearCmp()" style="height:30px;font-size:12px">清空对比</button>
+      <button class="wbtn" onclick="toggleCmpTable()" id="cmpBtn" style="height:30px;font-size:12px;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600">开始对比</button>
+      <span class="meta" id="cmpTip">已选 0 所 · 选 2–5 所</span>
+    </div>
+    <div id="cmpChips" style="display:flex;gap:6px;flex-wrap:wrap;min-height:18px;margin-top:8px"></div>
+    <div id="cmpInline" style="margin-top:10px"></div>
+  </div>
+
   <div class="card">
     <h2>① 输入 <span class="tag">改数字即时重算</span></h2>
     <div id="deadlineBar" style="margin-bottom:10px"></div>
@@ -567,6 +586,17 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
 
 </div>
 
+<div class="modal" id="cmpModal" onclick="if(event.target===this)closeCmpTable()">
+  <div class="sheet" style="max-width:1100px">
+    <div class="sheet-h">
+      <b style="font-size:14px">学校对比</b>
+      <span class="meta" id="cmpSub" style="margin-left:8px"></span>
+      <button class="x" onclick="closeCmpTable()">关闭</button>
+    </div>
+    <div id="cmpBody" style="padding:12px 14px;overflow:auto"></div>
+  </div>
+</div>
+
 <div class="modal" id="lyModal" onclick="if(event.target===this)closeLiyong()">
   <div class="sheet" style="max-width:1000px">
     <div class="sheet-h">
@@ -592,10 +622,8 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
 <div class="modal" id="modal" onclick="if(event.target===this)closePicker()">
   <div class="sheet">
     <div class="sheet-h">
-      <button class="x" id="backBtn" onclick="backToPicker()"
-        style="display:none;width:auto;padding:0 14px;white-space:nowrap">‹ 返回学校列表</button>
       <input id="q" type="search" placeholder="输入学校名 / 区域 / 分数筛选…" oninput="renderPicker(this.value)">
-      <button class="x" id="exitBtn" onclick="closePicker()">退出</button>
+      <button class="x" id="exitBtn" onclick="closePicker()">返回</button>
     </div>
     <div class="plist" id="plist"></div>
     <div class="ppanel" id="ppanel" style="display:none"></div>
@@ -714,6 +742,7 @@ function bucketOf(d){
   const sg = state.sigma || 9;
   return d < 0 ? 0 : d < 0.7*sg ? 1 : d < 2*sg ? 2 : 3;
 }
+const RANK_TAG = (n) => n ? `<span style="display:inline-block;background:#EEF3FF;color:var(--pri);border:1px solid #D6E4FF;border-radius:6px;padding:1px 6px;font-size:10.5px;font-weight:700;margin-right:6px;vertical-align:2px">第 ${n}</span>` : '';
 const BUCKET_NAME = ['冲','稳','保','兜'];
 // 各档位的四档配比（合计必须 = 12）：每档都必须有冲和兜
 const MIX = {
@@ -1462,8 +1491,12 @@ function openPlanData(){
     const rank = p.rank || {};
     const rk = yrs.map(y => rank[y] || '—');
     const rkStr = rk.map((x, i) => {
-      const col = (i === rk.length - 1) ? 'var(--ink)' : 'var(--ink3)';
-      return `<span style="color:${col};font-weight:${i === rk.length - 1 ? 700 : 400}">${x}</span>`;
+      const yr = yrs[i];
+      // 2023 年蓝色着重；最后一列（2026）深色加粗
+      const col = yr === '2023' ? 'var(--pri)' : (i === rk.length - 1 ? 'var(--ink)' : 'var(--ink3)');
+      const bold = (yr === '2023' || i === rk.length - 1) ? 700 : 400;
+      const bg = yr === '2023' ? 'background:#EEF3FF;border-radius:4px;padding:0 3px;' : '';
+      return `<span style="color:${col};font-weight:${bold};${bg}">${x}</span>`;
     }).join('<span style="color:var(--ink3)">→</span>');
     const tk = p.tk == null ? '—' : p.tk.toFixed(1) + '%';
     const p6 = p.p600 == null ? '—' : p.p600.toFixed(1) + '%';
@@ -1580,7 +1613,14 @@ function renderPicker(qraw){
   }
   const box = document.getElementById('plist');
   if (!list.length){ box.innerHTML = '<div class="empty">没找到匹配的学校，换个关键字试试</div>'; return; }
-  box.innerHTML = list.map(r=>{
+  const cmpSel = (mode === 'cmp') ? (state.cmp || []) : [];
+  const cmpBar = (mode === 'cmp')
+    ? `<div style="position:sticky;top:0;z-index:2;background:#fff;padding:6px 2px 8px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink2)">
+         已选 <b style="color:var(--pri)">${cmpSel.length}</b>/5：${cmpSel.length ? cmpSel.join('、') : '未选择（点学校名加入或移除）'}
+         ${cmpSel.length ? '<span onclick="state.cmp=[];renderCmpChips();renderPicker(document.getElementById(\'q\').value||\'\')" style="float:right;color:var(--ink3);cursor:pointer">清空</span>' : ''}
+       </div>`
+    : '';
+  box.innerHTML = cmpBar + list.map(r=>{
     const d = est - r[2];
     const inPlan = chosen.has(r[0]);
     let right;
@@ -1589,12 +1629,14 @@ function renderPicker(qraw){
     } else {
       right = `<b>${r[2]}</b><span class="s">${d>0?'+':''}${d}${r[3]?' · 走读 '+r[3]:''}${r[3]?' · 占比 '+((r[4]||WR_FALLBACK)*100).toFixed(1)+'%'+(r[4]?'':'*'):''}</span>`;
     }
+    const inCmp = (mode === 'cmp') && (state.cmp || []).indexOf(r[0]) >= 0;
+    const noPlanTag = (mode === 'cmp' || mode === 'base');   // 对比/详情模式不需要志愿标识
     const isCur = state.pickCur && r[0] === state.pickCur;
     const planIdx = (state.vols || []).findIndex(v => v[0] === r[0]);
     const walkOn = planIdx >= 0 && state.walk && state.walk.has(planIdx);
     return `<div class="prow${isCur?' cur':''}" onclick="choose('${r[0].replace(/'/g,"\\'")}')">
-      <div class="l"><div class="t">${r[0]}${isCur?' <span class="pill" style="font-size:9.5px;background:var(--pri);color:#fff">当前</span>':(inPlan?' <span class="pill" style="font-size:9.5px;background:var(--safe);color:#fff;font-weight:600">已选</span>':'')}${planIdx>=0 && walkOn?' <span class="pill" style="font-size:9.5px;background:#EDF2FF;color:var(--pri);border:1px solid #D6E4FF">走读</span>':''}</div>
-      <div class="s">全市第 ${r[1]} 名${PROF[r[0]] && PROF[r[0]].y ? ' · ' + PROF[r[0]].y + ' 年建校' : ''}${PROF[r[0]] && PROF[r[0]].d ? ' · ' + dName(PROF[r[0]]) : ''}</div></div>
+      <div class="l"><div class="t">${RANK_TAG(r[1])}${r[0]}${inCmp?' <span class="pill" style="font-size:9.5px;background:var(--safe);color:#fff;font-weight:600">已加入</span>':''}${noPlanTag?'':(isCur?' <span class="pill" style="font-size:9.5px;background:var(--pri);color:#fff">当前</span>':(inPlan?' <span class="pill" style="font-size:9.5px;background:var(--safe);color:#fff;font-weight:600">已选</span>':''))}${(!noPlanTag && planIdx>=0 && walkOn)?' <span class="pill" style="font-size:9.5px;background:#EDF2FF;color:var(--pri);border:1px solid #D6E4FF">走读</span>':''}</div>
+      <div class="s">${PROF[r[0]] && PROF[r[0]].y ? PROF[r[0]].y + ' 年建校' : ''}${PROF[r[0]] && PROF[r[0]].d ? ' · ' + dName(PROF[r[0]]) : ''}</div></div>
       <div class="r">${right}</div>
       <span onclick="event.stopPropagation();showProfile('${r[0].replace(/'/g,"\\'")}')"
         style="font-size:10.5px;color:var(--pri);border:1px solid var(--line);border-radius:7px;padding:3px 7px;white-space:nowrap">详情</span></div>`;
@@ -1602,6 +1644,13 @@ function renderPicker(qraw){
 }
 function choose(name){
   const r = byName.get(name); if (!r) return;
+  const _t = state.pick ? state.pick.type : 'vol';
+  if (_t === 'cmp'){ toggleCmp(name); return; }
+  if (_t === 'base'){
+    const el = document.getElementById('baseName');
+    if (el) el.innerHTML = '已选 <b>' + name + '</b> · 详情已弹出';
+    closePicker(); showProfile(name); return;
+  }
   if (state.pick.type === 'ind'){ state.ind = r; }
   else {
     const i = state.pick.idx;
@@ -1770,11 +1819,11 @@ function bandCompare(name){
       <b>「23排名」= 2023 年 AC 录取排名</b>。特控率 / 600 分率 是 2026 年高考成绩，对应的正是 <b>2023 年入学</b>那批学生——
       把入口排名和出口成绩放在一起看，才能判断这所学校是「加工能力强」还是「当年生源本来就强」。</div>`;
 }
-function showProfile(name){
+function showProfile(name, targetId){
   // 详情页：隐藏搜索框与退出，只在最左侧保留「返回学校列表」
   const bb = document.getElementById('backBtn'); if (bb) bb.style.display = '';
   const q = document.getElementById('q'); if (q) q.style.display = 'none';
-  const ex = document.getElementById('exitBtn'); if (ex) ex.style.display = 'none';
+  const ex = document.getElementById('exitBtn'); if (ex) ex.style.display = '';   // 详情视图里保留「返回」
   const r = byName.get(name); if (!r) return;
   const p = PROF[name] || {};
   const hist = p.hist || {}, rk = p.rank || {};
@@ -1787,11 +1836,18 @@ function showProfile(name){
       <span>${v ? '<b>'+v+'</b> 分 · 全市第 '+((rk[String(y)])||'—')+' 位' : '—'}</span></div>`;
   }).join('');
   const cell = (k,v)=>`<div class="pcell"><div class="k">${k}</div><div class="v">${v||'待补'}</div></div>`;
-  document.getElementById('plist').style.display = 'none';
-  const box = document.getElementById('ppanel');
-  box.style.display = 'block';
+  let box;
+  if (targetId){
+    box = document.getElementById(targetId);
+    if (!box) return;
+    box.style.display = 'block';
+  } else {
+    document.getElementById('plist').style.display = 'none';
+    box = document.getElementById('ppanel');
+    box.style.display = 'block';
+  }
   box.innerHTML = `
-    <h3>${name}</h3>
+    <h3>${RANK_TAG(r[1])}${name}</h3>
     <div class="sub2">${p.d ? dName(p) + (p.perm ? '<b style="color:#B45309">（借址）*</b>' : '') + ' · ' : ''}公办${p.y ? ' · ' + p.y + ' 年建校' : ''}${p.scale ? ' · ' + p.scale : ''}</div>
     ${p.perm ? '<div class="meta" style="margin-top:4px;color:#B45309">* 现借址办学，永久校区：' + p.perm + '</div>' : ''}
     <div class="pgrid">
@@ -2550,8 +2606,144 @@ function closeLiyong(){
   if (m) m.classList.remove('on');
 }
 
+// ===== 学校概况：单校详情 + 2–5 所对比 =====
+if (!state.cmp) state.cmp = [];
+function toggleCmp(name){
+  const i = state.cmp.indexOf(name);
+  if (i >= 0) state.cmp.splice(i, 1);
+  else if (state.cmp.length >= 5){ renderCmpChips(); return; }
+  else state.cmp.push(name);
+  renderCmpChips();
+  if (typeof renderCmpInline === 'function') renderCmpInline();
+  // 选择页开着时同步刷新「已加入」标记
+  const modal = document.getElementById('modal');
+  const q = document.getElementById('q');
+  if (modal && modal.classList.contains('on') && state.pick && state.pick.type === 'cmp'){
+    renderPicker(q ? q.value : '');
+  }
+}
+// ===== 学校概况：下拉选校 + 页内画像 + 页内对比 =====
+if (!state.cmp) state.cmp = [];
+function renderBaseSelect(){
+  const sel = document.getElementById('baseSel');
+  if (!sel || sel.dataset.filled === '1') return;
+  const list = DATA.filter(r => !isVoc(r[0])).slice().sort((a, b) => (a[1] || 999) - (b[1] || 999));
+  sel.innerHTML = '<option value="">— 请选择 —</option>' + list.map(r =>
+    `<option value="${r[0]}">第 ${r[1] || '—'} 名 · ${r[0]}</option>`).join('');
+  sel.dataset.filled = '1';
+}
+function onBaseSel(){
+  const sel = document.getElementById('baseSel');
+  const nm = sel ? sel.value : '';
+  const box = document.getElementById('baseInline');
+  if (!box) return;
+  if (!nm){ box.innerHTML = ''; return; }
+  showProfile(nm, 'baseInline');
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function addCmpFromSel(){
+  const sel = document.getElementById('baseSel');
+  const nm = sel ? sel.value : '';
+  if (!nm) return;
+  if (!state.cmp.includes(nm)) toggleCmp(nm);
+  if (state.showCmp) renderCmpInline();
+}
+function toggleCmpTable(){
+  state.showCmp = !state.showCmp;
+  const b = document.getElementById('cmpBtn');
+  if (b) b.textContent = state.showCmp ? '收起对比' : '开始对比';
+  renderCmpInline();
+}
+function clearCmp(){
+  state.cmp = [];
+  state.showCmp = false;
+  const b = document.getElementById('cmpBtn');
+  if (b) b.textContent = '开始对比';
+  renderCmpChips();
+  renderCmpInline();
+}
+function renderCmpInline(){
+  const box = document.getElementById('cmpInline');
+  if (!box) return;
+  const names = (state.cmp || []).slice(0, 5);
+  const tip = document.getElementById('cmpTip');
+  if (!state.showCmp || names.length < 2){ box.innerHTML = ''; }
+  else box.innerHTML = buildCmpTable(names);
+  if (tip) tip.textContent = names.length
+    ? `已选 ${names.length} 所${names.length < 2 ? '（至少 2 所才能对比）' : (state.showCmp ? '' : ' · 点「开始对比」展开')}`
+    : '已选 0 所 · 选 2–5 所';
+}
+
+function renderCmpChips(){
+  const box = document.getElementById('cmpChips');
+  const tip = document.getElementById('cmpTip');
+  if (!box) return;
+  box.innerHTML = state.cmp.map(n =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;background:#EDF2FF;border:1px solid #D6E4FF;border-radius:14px;padding:3px 9px;font-size:11.5px;color:var(--pri)">
+       ${n}<span onclick="toggleCmp('${n.replace(/'/g, "\\'")}')" style="cursor:pointer;font-weight:700;font-size:13px">×</span>
+     </span>`).join('');
+  if (tip) tip.textContent = state.cmp.length
+    ? `已选 ${state.cmp.length} 所${state.cmp.length < 2 ? '（至少 2 所）' : ' · 可生成对比'}` : '已选 0 所 · 选 2–5 所';
+}
+function buildCmpTable(namesIn){
+  const names = namesIn;
+  const cell = (fn) => names.map(n => `<td>${fn(n)}</td>`).join('');
+  const row = (label, fn, opt) => `<tr><th style="text-align:left;white-space:nowrap;background:#F8FAFD;font-weight:600;color:var(--ink2)">${label}</th>${cell(fn)}</tr>`;
+  const P = n => PROF[n] || {};
+  const F = n => (typeof FACTS === 'object' && FACTS[n]) ? FACTS[n] : {};
+  const yn = v => v === true ? '有' : v === false ? '无' : '待补';
+  const dscore = n => { try { const r = dormScore(n); return r ? Math.round(r.score) : null; } catch(e){ return null; } };
+  const cscore = n => { try { const r = ctScore(n); return r ? Math.round(r.score) : null; } catch(e){ return null; } };
+
+  return `
+    <div class="tscroll"><table style="font-size:12px;min-width:${160 + names.length * 190}px">
+      <thead><tr>
+        <th style="text-align:left;background:#F8FAFD">维度</th>
+        ${names.map(n => `<th style="font-size:12.5px">${n}<div class="meta" style="font-weight:400;font-size:10px">${(P(n).d || '') + (P(n).d ? '区' : '')}</div></th>`).join('')}
+      </tr></thead>
+      <tbody>
+        ${row('2026 住宿线', n => `<b>${byName.get(n) ? byName.get(n)[2] : '—'}</b>`)}
+        ${row('2026 走读线', n => { const r = byName.get(n); return r && r[3] ? r[3] : '—'; })}
+        ${row('名额分配控制线', n => { const r = byName.get(n); return r && r[5] ? r[5] : '—'; })}
+        ${row('5 年排名（22→26）', n => {
+          const rk = P(n).rank || {};
+          const ys = [2022, 2023, 2024, 2025, 2026];
+          const vals = ys.map(y => {
+            const v = rk[String(y)] || '—';
+            if (y === 2023)
+              return `<span style="color:var(--pri);font-weight:700;background:#EEF3FF;border-radius:4px;padding:0 3px">${v}</span>`;
+            return `<span style="font-weight:${y === 2026 ? 700 : 400};color:${y === 2026 ? 'var(--ink)' : 'var(--ink2)'}">${v}</span>`;
+          });
+          return `${vals.join(' <span style="color:var(--ink3)">/</span> ')}<div class="meta" style="font-size:9.5px">2022 → 2026（<span style="color:var(--pri)">2023 加亮</span>）</div>`;
+        })}
+        ${row('特控率', n => P(n).tk != null ? '<b>' + P(n).tk + '%</b>' : '—')}
+        ${row('600 分率', n => P(n).p600 != null ? '<b>' + P(n).p600 + '%</b>' : '—')}
+        ${row('2026 招生（AC/D）', n => { const r = byName.get(n); return r ? `${r[9] || '—'} / ${r[20] || '—'}` : '—'; })}
+        ${row('本校指标名额', n => { const r = byName.get(n); return r ? (r[6] || '—') : '—'; })}
+        ${row('宿舍', n => `<div style="max-width:230px;white-space:normal;line-height:1.55">${P(n).dorm || '待补'}</div>`)}
+        ${row('食堂', n => `<div style="max-width:230px;white-space:normal;line-height:1.55">${P(n).canteen || '待补'}</div>`)}
+        ${row('建校年份', n => P(n).y || '—')}
+        ${row('班型 / 分班', n => `<div style="max-width:200px;white-space:normal;line-height:1.5">${P(n).cls || '待补'}</div>`)}
+        ${row('管理风格', n => `<div style="max-width:200px;white-space:normal;line-height:1.5">${P(n).mgmt || '待补'}</div>`)}
+        ${row('最近站点', n => `<div style="max-width:200px;white-space:normal;line-height:1.5">${P(n).metro || '待补'}</div>`)}
+        ${row('地址', n => `<div style="max-width:200px;white-space:normal;line-height:1.5">${P(n).addr || '—'}</div>`)}
+      </tbody>
+    </table></div>
+    <div class="note" style="margin-top:10px">分数线与排名为 2026 年口径；宿舍/食堂评分为本站多因子评分（满分 100），仅用于横向比较；「本校指标名额」随考生所在初中变化。</div>`;
+}
+function openCmpTable(){
+  renderCmpInline();
+  const box = document.getElementById('cmpInline');
+  if (box && box.innerHTML) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function closeCmpTable(){
+  const m = document.getElementById('cmpModal');
+  if (m) m.classList.remove('on');
+}
+
 function render(){
   recompute();
+  if (typeof renderBaseSelect === 'function'){ renderBaseSelect(); renderCmpChips(); renderCmpInline(); }
   const ft = document.getElementById('finalTip');
   if (ft){
     const rf = readFinal();
@@ -3201,7 +3393,8 @@ function save(){
   try{ localStorage.setItem('zk_plan', JSON.stringify({
     b:BUILD, k:state.kSchool, v:state.vols, w:[...state.walk], e:state.estRaw||state.est,
     ind: state.ind? state.ind[0]: null,
-    sch: state.school, sz: state.size, rk: state.rank, cat: state.cat })); }catch(e){}
+    sch: state.school, sz: state.size, rk: state.rank, cat: state.cat,
+    cmp: (state.cmp || []).slice() })); }catch(e){}
 }
 function load(){
   try{
@@ -3211,7 +3404,7 @@ function load(){
     try {
       const fin = JSON.parse(localStorage.getItem('zk_final') || 'null');
       if (fin && fin.v && fin.v.length === 12){
-        s = { v: fin.v, w: fin.w, e: fin.e, ind: fin.ind,
+        s = { v: fin.v, w: fin.w, e: fin.e, ind: fin.ind, cmp: fin.cmp,
               sch: fin.sc, sz: fin.sz, rk: fin.r, cat: fin.cat, sg: fin.sg, from: 'final' };
       }
     } catch(e){}
@@ -3258,6 +3451,8 @@ function load(){
     state.estRaw = s.e || 600; state.est = state.estRaw;
     document.getElementById('est').value = state.estRaw;
     state.ind = s.ind ? (byName.get(s.ind)||null) : null;
+    if (s.cmp && s.cmp.length){ state.cmp = s.cmp.slice(0,5); }
+    if (typeof renderCmpChips === 'function'){ renderCmpChips(); renderCmpInline(); renderBaseSelect(); }
     return true;
   }catch(e){}
   return false;
