@@ -392,7 +392,7 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
     </div>
     <div id="baseInline" style="margin-top:10px"></div>
     <div class="rowbar" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
-      <button class="wbtn ghost" onclick="openPicker('cmp',0)" style="height:30px;font-size:12px">＋ 加入对比</button>
+      <button class="wbtn" onclick="openPicker('cmp',0)" style="height:30px;font-size:12px;background:var(--safe);border-color:var(--safe);color:#fff;font-weight:600">＋ 加入对比</button>
       <button class="wbtn ghost" onclick="clearCmp()" style="height:30px;font-size:12px">清空对比</button>
       <button class="wbtn" onclick="toggleCmpTable()" id="cmpBtn" style="height:30px;font-size:12px;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600">开始对比</button>
       <span class="meta" id="cmpTip">已选 0 所 · 选 2–5 所</span>
@@ -2688,7 +2688,7 @@ function renderCmpChips(){
 function buildCmpTable(namesIn){
   const names = namesIn;
   const cell = (fn) => names.map(n => `<td>${fn(n)}</td>`).join('');
-  const row = (label, fn, opt) => `<tr><th style="text-align:left;white-space:nowrap;background:#F8FAFD;font-weight:600;color:var(--ink2)">${label}</th>${cell(fn)}</tr>`;
+  const row = (label, fn, opt) => `<tr><th style="text-align:left;white-space:nowrap;background:#F8FAFD;font-weight:600;color:var(--ink)">${label}</th>${cell(fn)}</tr>`;
   const P = n => PROF[n] || {};
   const F = n => (typeof FACTS === 'object' && FACTS[n]) ? FACTS[n] : {};
   const yn = v => v === true ? '有' : v === false ? '无' : '待补';
@@ -2698,8 +2698,8 @@ function buildCmpTable(namesIn){
   return `
     <div class="tscroll"><table style="font-size:12px;min-width:${160 + names.length * 190}px">
       <thead><tr>
-        <th style="text-align:left;background:#F8FAFD">维度</th>
-        ${names.map(n => `<th style="font-size:12.5px">${n}<div class="meta" style="font-weight:400;font-size:10px">${(P(n).d || '') + (P(n).d ? '区' : '')}</div></th>`).join('')}
+        <th style="text-align:left;background:#F8FAFD;color:var(--ink)">学校名</th>
+        ${names.map(n => `<th style="font-size:12.5px;color:var(--ink);font-weight:700">${n}<div style="font-weight:400;font-size:10px;color:var(--ink3);margin-top:1px">${(P(n).d || '') + (P(n).d ? '区' : '')}</div></th>`).join('')}
       </tr></thead>
       <tbody>
         ${row('2026 住宿线', n => `<b>${byName.get(n) ? byName.get(n)[2] : '—'}</b>`)}
