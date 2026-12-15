@@ -318,11 +318,17 @@ display:flex;align-items:center;justify-content:center}
   .vtab th, .vtab td{font-size:11px}
 }
 @media print{
-  body *{visibility:hidden}
-  #cmpInline, #cmpInline *{visibility:visible}
-  #cmpInline{position:absolute;left:0;top:0;width:100%;margin:0}
-  #cmpInline table{font-size:10px}
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff}
+  body > *:not(.wrap){display:none !important}
+  .wrap > *:not(#baseCard){display:none !important}
+  #baseCard > *:not(#cmpInline){display:none !important}
+  #baseCard{box-shadow:none;border:none;padding:0;margin:0;background:#fff}
+  #cmpInline{display:block !important;margin:0}
+  #cmpInline .tscroll{overflow:visible;max-height:none}
+  #cmpInline table{font-size:10px;min-width:0!important;width:100%}
   #cmpInline thead th:first-child, #cmpInline tbody th:first-child{position:static}
+  #cmpInline th,#cmpInline td{padding:4px 6px}
 }
 .rowbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--ink3)}
 .wbtn{height:30px;padding:0 12px;border-radius:9px;border:none;background:linear-gradient(135deg,#2C63E8,#4B8BFF);
@@ -415,7 +421,6 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <button class="wbtn" onclick="openPicker('cmp',0)" style="height:30px;font-size:12px;background:var(--safe);border-color:var(--safe);color:#fff;font-weight:600">＋ 加入对比</button>
       <button class="wbtn ghost" onclick="clearCmp()" style="height:30px;font-size:12px">清空对比</button>
       <button class="wbtn" onclick="toggleCmpTable()" id="cmpBtn" style="height:30px;font-size:12px;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600">开始对比</button>
-      <button class="wbtn ghost" onclick="copyCmpTable()" style="height:30px;font-size:12px">复制表格</button>
       <button class="wbtn ghost" onclick="printCmpTable()" style="height:30px;font-size:12px">打印 / 存 PDF</button>
       <span class="meta" id="cmpTip">已选 0 所 · 选 2–5 所</span>
     </div>

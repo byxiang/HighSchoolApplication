@@ -1886,50 +1886,6 @@ function clearCmp(){
   renderCmpInline();
 }
 // 对比表导出
-function showCopyBox(txt){
-  const old = document.getElementById('copyBox');
-  if (old) old.remove();
-  const wrap = document.createElement('div');
-  wrap.id = 'copyBox';
-  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
-  wrap.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px;width:min(680px,100%);max-height:80vh;display:flex;flex-direction:column;gap:8px">'
-    + '<div style="font-size:13px;font-weight:700">复制对比表</div>'
-    + '<div style="font-size:11.5px;color:#64748B">已选中下方内容，按 <b>Ctrl+C</b>（Mac 为 ⌘C）复制；点空白处关闭</div>'
-    + '<textarea id="copyTa" style="width:100%;min-height:200px;font-size:11px;line-height:1.5;padding:8px;border:1px solid #E2E8F0;border-radius:8px;white-space:pre"></textarea>'
-    + '</div>';
-  wrap.addEventListener('click', function(e){ if (e.target === wrap) wrap.remove(); });
-  document.body.appendChild(wrap);
-  const ta = document.getElementById('copyTa');
-  ta.value = txt; ta.focus(); ta.select();
-}
-function copyCmpTable(){
-  const box = document.getElementById('cmpInline');
-  if (!box || !box.innerText.trim()) return;
-  const rows = [];
-  box.querySelectorAll('table tr').forEach(tr => {
-    rows.push(Array.from(tr.children).map(td => td.innerText.replace(/\s+/g, ' ').trim()).join('\t'));
-  });
-  const txt = rows.join('\n');
-  const done = (ok) => {
-    const tip = document.getElementById('cmpTip');
-    if (tip) tip.textContent = ok ? '已复制到剪贴板（可直接粘到微信）' : '复制失败，请手动选择表格';
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => fallback());
-  } else fallback();
-  function fallback(){
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      if (ok) return done(true);
-    } catch(e){}
-    done(false);
-    showCopyBox(txt);
-  }
-}
 function printCmpTable(){
   const box = document.getElementById('cmpInline');
   if (!box || !box.innerText.trim()) return;

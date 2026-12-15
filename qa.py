@@ -281,7 +281,8 @@ def main():
     # 与上一个提交比对：HEAD 有的函数不允许凭空消失
     miss_head = []
     REMOVED_OK = {"addCmpFromSel", "openCmpTable", "closeCmpTable", "toggleLiyong",
-                  "renderLiyong", "renderLiyongLocal", "backToPicker"}
+                  "renderLiyong", "renderLiyongLocal", "backToPicker",
+                  "copyCmpTable", "showCopyBox"}
     try:
         r = run(["git", "show", "HEAD:build_app.py"])
         if r.returncode == 0:
