@@ -8,6 +8,7 @@ const IND26 = __IND26__;
 const IND25 = __IND25__;
 const IND25T = __IND25T__;
 // 2027 年深圳中考文化课考试首日（预计，官方公布后修改此常量即可）
+const GAP26 = __GAP26__;
 const EXAM_DATE = '2027-06-26';
 // 志愿填报截止（预计）
 const PLAN_DEADLINE = '2027-05-28';
@@ -1226,6 +1227,7 @@ function showProfile(name, targetId){
       标注「纯文化」的学校只统计文化类考生。带 <b>*</b> 的数值为推算值，非校方公布。
     </div>
     <div class="prow2"><span style="line-height:1.6;color:var(--ink2)">${p.gk || p.mnote || '待补'}</span></div>
+    ${p.tk == null && p.p600 == null && (typeof GAP26 !== 'undefined') && GAP26[name] ? `<div class="note" style="margin-top:6px;color:#B45309">出口数据缺失原因：${GAP26[name]}</div>` : ''}
     ${(p.cls || p.mgmt) ? `<div class="psec">班型与管理</div>
     <div class="prow2"><span class="c3">班型 / 分班</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.cls || '待补'}</span></div>
     <div class="prow2"><span class="c3">管理风格</span><span style="text-align:right;max-width:72%;line-height:1.5">${p.mgmt || '待补'}</span></div>` : ''}
@@ -1883,6 +1885,57 @@ function clearCmp(){
   renderCmpChips();
   renderCmpInline();
 }
+// 对比表导出
+function showCopyBox(txt){
+  const old = document.getElementById('copyBox');
+  if (old) old.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'copyBox';
+  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  wrap.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px;width:min(680px,100%);max-height:80vh;display:flex;flex-direction:column;gap:8px">'
+    + '<div style="font-size:13px;font-weight:700">复制对比表</div>'
+    + '<div style="font-size:11.5px;color:#64748B">已选中下方内容，按 <b>Ctrl+C</b>（Mac 为 ⌘C）复制；点空白处关闭</div>'
+    + '<textarea id="copyTa" style="width:100%;min-height:200px;font-size:11px;line-height:1.5;padding:8px;border:1px solid #E2E8F0;border-radius:8px;white-space:pre"></textarea>'
+    + '</div>';
+  wrap.addEventListener('click', function(e){ if (e.target === wrap) wrap.remove(); });
+  document.body.appendChild(wrap);
+  const ta = document.getElementById('copyTa');
+  ta.value = txt; ta.focus(); ta.select();
+}
+function copyCmpTable(){
+  const box = document.getElementById('cmpInline');
+  if (!box || !box.innerText.trim()) return;
+  const rows = [];
+  box.querySelectorAll('table tr').forEach(tr => {
+    rows.push(Array.from(tr.children).map(td => td.innerText.replace(/\s+/g, ' ').trim()).join('\t'));
+  });
+  const txt = rows.join('\n');
+  const done = (ok) => {
+    const tip = document.getElementById('cmpTip');
+    if (tip) tip.textContent = ok ? '已复制到剪贴板（可直接粘到微信）' : '复制失败，请手动选择表格';
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => fallback());
+  } else fallback();
+  function fallback(){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) return done(true);
+    } catch(e){}
+    done(false);
+    showCopyBox(txt);
+  }
+}
+function printCmpTable(){
+  const box = document.getElementById('cmpInline');
+  if (!box || !box.innerText.trim()) return;
+  window.print();
+}
+
 function renderCmpInline(){
   const box = document.getElementById('cmpInline');
   if (!box) return;
@@ -1905,6 +1958,10 @@ function renderCmpChips(){
      </span>`).join('');
   if (tip) tip.textContent = state.cmp.length
     ? `已选 ${state.cmp.length} 所${state.cmp.length < 2 ? '（至少 2 所）' : ' · 可生成对比'}` : '已选 0 所 · 选 2–5 所';
+}
+function gapNote(n){
+  const g = (typeof GAP26 !== 'undefined' && GAP26[n]) ? GAP26[n] : '';
+  return g ? '<div style="font-size:9.5px;color:#B45309;line-height:1.3;margin-top:1px">' + g + '</div>' : '';
 }
 function buildCmpTable(namesIn){
   const names = namesIn;
@@ -1937,8 +1994,10 @@ function buildCmpTable(namesIn){
           });
           return `${vals.join(' <span style="color:var(--ink3)">/</span> ')}<div class="meta" style="font-size:9.5px">2022 → 2026（<span style="color:var(--pri)">2023 加亮</span>）</div>`;
         })}
-        ${row('特控率', n => P(n).tk != null ? '<b>' + P(n).tk + '%</b>' : '—')}
-        ${row('600 分率', n => P(n).p600 != null ? '<b>' + P(n).p600 + '%</b>' : '—')}
+        ${row('特控率', n => P(n).tk != null ? '<b>' + P(n).tk + '%</b>'
+            : '<span style="color:var(--ink3)">未公开</span>' + gapNote(n))}
+        ${row('600 分率', n => P(n).p600 != null ? '<b>' + P(n).p600 + '%</b>'
+            : '<span style="color:var(--ink3)">未公开</span>' + gapNote(n))}
         ${row('2026 招生（AC/D）', n => { const r = byName.get(n); return r ? `${r[9] || '—'} / ${r[20] || '—'}` : '—'; })}
         ${row('本校指标名额', n => { const r = byName.get(n); return r ? (r[6] || '—') : '—'; })}
         ${row('宿舍', n => `<div style="max-width:230px;white-space:normal;line-height:1.55">${P(n).dorm || '待补'}</div>`)}

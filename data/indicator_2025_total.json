@@ -184,5 +184,47 @@
   "used": 249,
   "scope": "ACD",
   "rate": 53.8
+ },
+ "深实验": {
+  "plan": 250,
+  "used": 152,
+  "scope": "AC",
+  "rate": 60.8
+ },
+ "深中科技": {
+  "plan": 353,
+  "used": 289,
+  "scope": "AC",
+  "rate": 81.9
+ },
+ "育才一中": {
+  "plan": 370,
+  "used": 307,
+  "scope": "AC",
+  "rate": 83.0
+ },
+ "新安中学": {
+  "plan": 340,
+  "used": 192,
+  "scope": "AC",
+  "rate": 56.5
+ },
+ "东师附深": {
+  "plan": 268,
+  "used": 195,
+  "scope": "AC",
+  "rate": 72.8
+ },
+ "深理工附中": {
+  "plan": 291,
+  "used": 281,
+  "scope": "AC",
+  "rate": 96.6
+ },
+ "横岗高级": {
+  "plan": 297,
+  "used": 108,
+  "scope": "AC",
+  "rate": 36.4
  }
 }

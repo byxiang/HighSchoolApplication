@@ -9,6 +9,7 @@ _IND26_JS = _json.dumps(_json.load(open("data/indicator_2026.json", encoding="ut
 _IND25_JS = _json.dumps(_json.load(open("data/indicator_2025.json", encoding="utf-8")), ensure_ascii=False)
 _IND25T_JS = _json.dumps(_json.load(open("data/indicator_2025_total.json", encoding="utf-8")), ensure_ascii=False)
 _UI_JS = open("app_ui.js", encoding="utf-8").read()
+_GAP_JS = _json.dumps(_json.load(open("data/export_gaps.json", encoding="utf-8")), ensure_ascii=False)
 
 import json, io
 from school_profiles import PROFILES
@@ -316,6 +317,13 @@ display:flex;align-items:center;justify-content:center}
   .card h2{font-size:15px}
   .vtab th, .vtab td{font-size:11px}
 }
+@media print{
+  body *{visibility:hidden}
+  #cmpInline, #cmpInline *{visibility:visible}
+  #cmpInline{position:absolute;left:0;top:0;width:100%;margin:0}
+  #cmpInline table{font-size:10px}
+  #cmpInline thead th:first-child, #cmpInline tbody th:first-child{position:static}
+}
 .rowbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--ink3)}
 .wbtn{height:30px;padding:0 12px;border-radius:9px;border:none;background:linear-gradient(135deg,#2C63E8,#4B8BFF);
 color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
@@ -407,6 +415,8 @@ border:1px solid var(--line);background:#fff;color:var(--pri);font:600 12.5px in
       <button class="wbtn" onclick="openPicker('cmp',0)" style="height:30px;font-size:12px;background:var(--safe);border-color:var(--safe);color:#fff;font-weight:600">＋ 加入对比</button>
       <button class="wbtn ghost" onclick="clearCmp()" style="height:30px;font-size:12px">清空对比</button>
       <button class="wbtn" onclick="toggleCmpTable()" id="cmpBtn" style="height:30px;font-size:12px;background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600">开始对比</button>
+      <button class="wbtn ghost" onclick="copyCmpTable()" style="height:30px;font-size:12px">复制表格</button>
+      <button class="wbtn ghost" onclick="printCmpTable()" style="height:30px;font-size:12px">打印 / 存 PDF</button>
       <span class="meta" id="cmpTip">已选 0 所 · 选 2–5 所</span>
     </div>
     <div id="cmpChips" style="display:flex;gap:6px;flex-wrap:wrap;min-height:18px;margin-top:8px"></div>
@@ -672,7 +682,7 @@ BUILD_ID = datetime.datetime.now().strftime("%Y%m%d-%H%M")
 
 out_html = (HTML.replace("__APP_UI__", _UI_JS).replace("__DATA__", DATA).replace("__PROF__", PROF)
                 .replace("__BUILD__", BUILD_ID).replace("__BUILD_ID__", BUILD_ID)
-                .replace("__FACTS__", _FACTS_JS).replace("__LIYONG__", _LIYONG_JS).replace("__IND26__", _IND26_JS).replace("__IND25__", _IND25_JS).replace("__IND25T__", _IND25T_JS))
+                .replace("__FACTS__", _FACTS_JS).replace("__LIYONG__", _LIYONG_JS).replace("__IND26__", _IND26_JS).replace("__IND25__", _IND25_JS).replace("__IND25T__", _IND25T_JS).replace("__GAP26__", _GAP_JS))
 io.open("志愿参谋.html", "w", encoding="utf-8").write(out_html)
 io.open("app.html", "w", encoding="utf-8").write(out_html)
 
