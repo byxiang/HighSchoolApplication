@@ -161,6 +161,44 @@ PROBE = r"""
 
     } catch(e) { out.fatal = (e && e.message) ? e.message : String(e); }
 
+    // ---- 6. 新功能 ----
+    out.feat = { bad: [], n: 0 };
+    try {
+      const sz = document.getElementById('baseSel');
+      out.feat.dropdown = sz ? sz.options.length : 0; out.feat.n++;
+      if (out.feat.dropdown < 50) out.feat.bad.push('下拉选项=' + out.feat.dropdown);
+      if (sz){
+        sz.value = '深中'; onBaseSel(); out.feat.n++;
+        if (!document.querySelector('#baseInline h3')) out.feat.bad.push('单校画像未展开');
+        state.cmp = ['深中','深实验']; state.showCmp = true;
+        renderCmpChips(); renderCmpInline(); out.feat.n++;
+        const nrows = document.querySelectorAll('#cmpInline tbody tr').length;
+        if (nrows !== 15) out.feat.bad.push('对比维度=' + nrows);
+      }
+      openLiyong(); out.feat.n++;
+      const lm = document.getElementById('lyModal');
+      if (!lm.classList.contains('on')) out.feat.bad.push('指标弹层未打开');
+      const lr = document.querySelectorAll('#lyBody tbody tr').length;
+      if (lr !== 95) out.feat.bad.push('指标弹层行数=' + lr);
+      closeLiyong(); out.feat.n++;
+      if (lm.classList.contains('on')) out.feat.bad.push('指标弹层关不掉');
+      const dl = document.getElementById('deadlineBar');
+      out.feat.n++;
+      if (!dl || dl.innerText.indexOf('距中考') < 0) out.feat.bad.push('倒计时');
+      // 2023 高亮
+      const hl = document.querySelectorAll('#cmpInline span[style*="--pri"]').length;
+      out.feat.n++;
+      if (hl < 2) out.feat.bad.push('2023 高亮缺失=' + hl);
+      // 定稿带 cmp
+      state.cmp = ['深中','宝安中学']; saveFinal(); out.feat.n++;
+      state.cmp = []; load();
+      if ((state.cmp || []).join() !== '深中,宝安中学') out.feat.bad.push('定稿未存 cmp=' + (state.cmp||[]).join());
+      // 加权明细
+      out.feat.n++;
+      if (!document.getElementById('pickTrace') ||
+          !document.getElementById('pickTrace').innerText.trim()) out.feat.bad.push('加权明细为空');
+    } catch(e){ out.feat.bad.push('异常 ' + e.message); }
+
     out.err = window.__err;
     const pre = document.createElement('pre');
     pre.textContent = '@@' + JSON.stringify(out) + '@@';
@@ -242,11 +280,17 @@ def main():
     miss_handler = sorted(u for u in used if u not in defined and u not in BUILTIN)
     # 与上一个提交比对：HEAD 有的函数不允许凭空消失
     miss_head = []
+    REMOVED_OK = {"addCmpFromSel", "openCmpTable", "closeCmpTable", "toggleLiyong",
+                  "renderLiyong", "renderLiyongLocal", "backToPicker"}
     try:
         r = run(["git", "show", "HEAD:build_app.py"])
         if r.returncode == 0:
             old_fns = set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", r.stdout))
-            miss_head = sorted(old_fns - set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", io.open(os.path.join(ROOT, "build_app.py"), encoding="utf-8").read())))
+            cur_src = io.open(os.path.join(ROOT, "build_app.py"), encoding="utf-8").read()
+            ui_path = os.path.join(ROOT, "app_ui.js")
+            if os.path.exists(ui_path):
+                cur_src += io.open(ui_path, encoding="utf-8").read()
+            miss_head = sorted(f for f in (old_fns - set(re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", cur_src))) if f not in REMOVED_OK)
     except Exception:
         pass
     if miss_critical:
@@ -305,6 +349,8 @@ def main():
 
     line("", d["sweep"]["bad"], d["sweep"]["n"], "志愿结构扫描")
     line("", d["uptune"]["bad"], d["uptune"]["n"], "上修方向")
+    ft = d.get("feat") or {"bad": ["未执行"], "n": 0}
+    line("", ft["bad"], ft["n"], "新功能（概况/对比/指标弹层/倒计时/2023高亮/定稿cmp/加权明细）")
     if not quick:
         line("", d["prof"]["bad"], d["prof"]["n"], "学校详情页")
 
